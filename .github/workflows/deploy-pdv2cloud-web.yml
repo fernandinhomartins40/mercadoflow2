@@ -177,8 +177,20 @@ jobs:
           push: true
           tags: ${{ steps.image.outputs.name }}:sha-${{ github.sha }}
 
+  # O deploy-web.sh volta sozinho para as imagens anteriores quando a nova
+  # versao nao fica saudavel. Este teste roda essa volta com docker e curl
+  # simulados, antes de qualquer imagem ir para a VPS.
+  test-deploy-script:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Testar a volta automatica do deploy-web.sh
+        run: bash deploy/testes/deploy-web-rollback.test.sh
+
   deploy:
-    needs: [build-backend, build-frontend, build-collectors]
+    needs: [build-backend, build-frontend, build-collectors, test-deploy-script]
     runs-on: ubuntu-latest
     timeout-minutes: 40
     permissions:

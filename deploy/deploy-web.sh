@@ -43,6 +43,16 @@ POSTGRES_VOLUME_NAME="${MERCADOFLOW_POSTGRES_VOLUME:-${PROJECT_NAME}_mercadoflow
 HEALTH_URL="${HEALTH_URL:-http://127.0.0.1:3300/health}"
 HEALTH_ATTEMPTS="${HEALTH_ATTEMPTS:-24}"
 HEALTH_SLEEP_SECONDS="${HEALTH_SLEEP_SECONDS:-10}"
+# Servicos da aplicacao recriados a cada deploy (e na volta para a anterior).
+APP_SERVICES=(
+  mercadoflow-postgres
+  mercadoflow-backend
+  mercadoflow-frontend
+  mercadoflow-cron
+  mercadoflow-nginx
+  mercadoflow-catalog-harvester
+  mercadoflow-barcode-enricher
+)
 POSTGRES_DB="${POSTGRES_DB:-pdv2cloud}"
 POSTGRES_USER="${POSTGRES_USER:-pdv2cloud}"
 # Role com que a APLICACAO conecta: sem superuser e sem bypassrls, para que o
@@ -544,7 +554,64 @@ wait_for_health() {
   echo "ERRO: aplicaÃ§Ã£o nÃ£o ficou saudÃ¡vel apÃ³s o deploy" >&2
   compose ps || true
   compose logs --tail=120 || true
-  exit 1
+  return 1
+}
+
+# Chamada quando a versao nova sobe e nao fica saudavel. Sem isto, a quebrada
+# ficava no ar ate o proximo deploy. Reaproveita o .env novo (segredos e
+# configuracao) e troca so as tres imagens pelas do .env.previous, que guarda as
+# do deploy anterior. Flyway nao e desfeito: as migrations precisam seguir
+# compativeis com a versao anterior (o Flyway ignora as "futuras" por padrao).
+restore_previous_images() {
+  local anterior=.env.previous
+  [[ -f "$anterior" ]] || { log "Sem .env.previous: nao ha versao anterior para religar"; return 1; }
+
+  local prev_backend prev_frontend prev_collectors
+  prev_backend="$(awk -F= '$1=="MERCADOFLOW_BACKEND_IMAGE"{sub(/^[^=]*=/,"");print;exit}' "$anterior")"
+  prev_frontend="$(awk -F= '$1=="MERCADOFLOW_FRONTEND_IMAGE"{sub(/^[^=]*=/,"");print;exit}' "$anterior")"
+  prev_collectors="$(awk -F= '$1=="MERCADOFLOW_COLLECTORS_IMAGE"{sub(/^[^=]*=/,"");print;exit}' "$anterior")"
+
+  if [[ -z "$prev_backend" || -z "$prev_frontend" || -z "$prev_collectors" ]]; then
+    log "O .env.previous nao tem as tres imagens: nao ha versao anterior para religar"
+    return 1
+  fi
+  if [[ "$prev_backend" == "$MERCADOFLOW_BACKEND_IMAGE" && "$prev_frontend" == "$MERCADOFLOW_FRONTEND_IMAGE" \
+        && "$prev_collectors" == "$MERCADOFLOW_COLLECTORS_IMAGE" ]]; then
+    log "A versao anterior usa as mesmas imagens: nada a religar"
+    return 1
+  fi
+
+  log "Religando a versao anterior: $prev_backend"
+  docker pull "$prev_backend" >/dev/null 2>&1 || true
+  docker pull "$prev_frontend" >/dev/null 2>&1 || true
+  docker pull "$prev_collectors" >/dev/null 2>&1 || true
+
+  MERCADOFLOW_BACKEND_IMAGE="$prev_backend"
+  MERCADOFLOW_FRONTEND_IMAGE="$prev_frontend"
+  MERCADOFLOW_COLLECTORS_IMAGE="$prev_collectors"
+  export MERCADOFLOW_BACKEND_IMAGE MERCADOFLOW_FRONTEND_IMAGE MERCADOFLOW_COLLECTORS_IMAGE
+
+  compose up -d --force-recreate --remove-orphans "${APP_SERVICES[@]}" || return 1
+
+  local attempt=1
+  while (( attempt <= HEALTH_ATTEMPTS )); do
+    if curl -fsS "$HEALTH_URL" >/dev/null 2>&1; then
+      # O .env passa a apontar as imagens que estao no ar, para que um
+      # `compose up` manual depois nao volte para a versao quebrada.
+      sed -i \
+        -e "s|^MERCADOFLOW_BACKEND_IMAGE=.*|MERCADOFLOW_BACKEND_IMAGE=${prev_backend}|" \
+        -e "s|^MERCADOFLOW_FRONTEND_IMAGE=.*|MERCADOFLOW_FRONTEND_IMAGE=${prev_frontend}|" \
+        -e "s|^MERCADOFLOW_COLLECTORS_IMAGE=.*|MERCADOFLOW_COLLECTORS_IMAGE=${prev_collectors}|" \
+        .env
+      log "Versao anterior de volta ao ar ($prev_backend)"
+      return 0
+    fi
+    sleep "$HEALTH_SLEEP_SECONDS"
+    ((attempt++))
+  done
+
+  log "A versao anterior tambem nao ficou saudavel"
+  return 1
 }
 
 cleanup_project_containers() {
@@ -808,14 +875,7 @@ main() {
   ensure_app_role
 
   log "Aplicando atualizaÃ§Ã£o sem remover volumes"
-  compose up -d --force-recreate --remove-orphans \
-    mercadoflow-postgres \
-    mercadoflow-backend \
-    mercadoflow-frontend \
-    mercadoflow-cron \
-    mercadoflow-nginx \
-    mercadoflow-catalog-harvester \
-    mercadoflow-barcode-enricher
+  compose up -d --force-recreate --remove-orphans "${APP_SERVICES[@]}"
 
   log "Status dos containers apÃ³s atualizaÃ§Ã£o"
   compose ps
@@ -831,7 +891,14 @@ main() {
 
   ensure_host_nginx_proxy
 
-  wait_for_health
+  if ! wait_for_health; then
+    if restore_previous_images; then
+      echo "ERRO: a versao nova nao ficou saudavel; a anterior voltou ao ar" >&2
+    else
+      echo "ERRO: a versao nova nao ficou saudavel e nao foi possivel religar a anterior" >&2
+    fi
+    exit 1
+  fi
 
   # Depois do boot: o Flyway acabou de rodar e pode ter criado tabelas nesta
   # execucao. O GRANT anterior nao as alcanca (ALTER DEFAULT PRIVILEGES so vale
