@@ -529,7 +529,7 @@ verificar_containers_parados() {
     printf '  - %s
 ' "${ainda[@]}" >&2
     compose ps || true
-    exit 1
+    return 1
   fi
 
   log "Containers recuperados: ${parados[*]}"
@@ -875,10 +875,15 @@ main() {
   ensure_app_role
 
   log "Aplicando atualizaÃ§Ã£o sem remover volumes"
-  compose up -d --force-recreate --remove-orphans "${APP_SERVICES[@]}"
+  # Com "depends_on: service_healthy", um backend que nao fica saudavel faz o
+  # proprio up devolver erro. Com set -e o script saia aqui, sem passar pela
+  # recuperacao abaixo nem voltar para as imagens anteriores.
+  if ! compose up -d --force-recreate --remove-orphans "${APP_SERVICES[@]}"; then
+    log "O compose up devolveu erro; conferindo os containers antes de decidir"
+  fi
 
   log "Status dos containers apÃ³s atualizaÃ§Ã£o"
-  compose ps
+  compose ps || true
 
   # ANTES do wait_for_health, nao depois. Quem publica a porta 3300 e o
   # container mercadoflow-nginx, e ele depende de "backend: service_healthy" +
@@ -887,11 +892,13 @@ main() {
   # sem nunca chegar na recuperacao, se ela viesse depois. A dependencia e
   # circular: o health check testa a porta que so existe se os containers
   # subiram.
-  verificar_containers_parados
+  local nova_no_ar=0
+  if verificar_containers_parados; then
+    ensure_host_nginx_proxy
+    wait_for_health && nova_no_ar=1
+  fi
 
-  ensure_host_nginx_proxy
-
-  if ! wait_for_health; then
+  if (( nova_no_ar == 0 )); then
     if restore_previous_images; then
       echo "ERRO: a versao nova nao ficou saudavel; a anterior voltou ao ar" >&2
     else
