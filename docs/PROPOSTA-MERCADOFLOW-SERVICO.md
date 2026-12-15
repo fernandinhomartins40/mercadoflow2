@@ -1,4 +1,4 @@
-# MercadoFlow como serviço: o "departamento de compras e ofertas" do supermercado
+# MercadoFlow como serviço: o "departamento de compras e ofertas" do supermercado (com o Avisaê)
 
 Versão 1 · 15/12/2026 · proposta para decisão do dono do produto
 
@@ -16,7 +16,8 @@ Hoje o MercadoFlow vende **um painel com inteligência**. A proposta é vender *
 - **Prova.** O caixa (NFC-e, item a item) mostra quanto cada oferta vendeu a mais. Esse número
   sustenta a parte variável da cobrança.
 
-O WhatsApp entra pelo **motor do Zap Fuse**, copiado para dentro do MercadoFlow. A API oficial da
+O WhatsApp, as campanhas e o atendimento ficam no **Avisaê**, um subproduto do MercadoFlow, como o
+Bipaê. Ele tem motor próprio de WhatsApp, e a API oficial da
 Meta, que já está pronta no código, fica como reserva.
 
 **Por que isso e não mais funcionalidades:** construir software ficou barato, e qualquer interface
@@ -60,7 +61,7 @@ O trabalho agora é **empacotar o que existe em entregas com dia e hora marcados
 | Produção: 100% dos produtos sem custo e nenhum com estoque conhecido | Não dá para prometer resultado de **margem**. Dá para medir **venda** (unidades e faturamento). |
 | Não há dado de uso real (D-009) | O piloto precisa medir uso desde o primeiro dia. |
 | Produto com 14 destinos no menu, "informação, não fluxo" | O serviço chega ao dono **pelo WhatsApp**; o painel vira o lugar de conferir. |
-| Canal de WhatsApp pronto ([WhatsAppChannel.java](../backend/src/main/java/com/pdv2cloud/service/ai/agents/WhatsAppChannel.java)), mas na API oficial da Meta | É preciso modelo aprovado e há custo por mensagem. O motor do Zap Fuse resolve isso. |
+| Canal de WhatsApp pronto ([WhatsAppChannel.java](../backend/src/main/java/com/pdv2cloud/service/ai/agents/WhatsAppChannel.java)), mas na API oficial da Meta | É preciso modelo aprovado e há custo por mensagem. O Avisaê resolve isso. |
 
 ---
 
@@ -74,7 +75,7 @@ O trabalho agora é **empacotar o que existe em entregas com dia e hora marcados
 | O que o dono recebe | No dia de pedir de cada fornecedor: o pedido sugerido pronto. Todo dia: alerta de ruptura provável e resumo do dia | Toda semana: o encarte pronto, com os produtos escolhidos e o motivo de cada um |
 | O que o dono faz | Responde "sim" (vai para o rascunho e segue para o fornecedor) ou ajusta no painel | Responde "sim" e o encarte é publicado sozinho no grupo, no canal, no status, no Instagram e no Facebook |
 | Peça que já existe | previsão de demanda, reposição pelo vendido, `SupplierOrder`, detector de anomalia | escolha de produtos (capital parado, sazonal, cesta e halo), gerador de encartes e temas, `PromoEffectivenessService` |
-| Peça que o Zap Fuse traz | conversa individual com o dono | grupos, canais, status, Instagram e Facebook, envio individual com ritmo seguro, atendimento por IA |
+| Peça que o Avisaê traz | conversa individual com o dono | grupos, canais, status, Instagram e Facebook, envio individual com ritmo seguro, atendimento por IA |
 
 **Relatório do mês: "quanto você ganhou com a gente"**, nos números do próprio caixa:
 - venda recuperada nos itens que estavam em ruptura;
@@ -120,31 +121,40 @@ A visita de venda não é uma demonstração; é um serviço:
 
 ---
 
-## 5. WhatsApp: o motor do Zap Fuse dentro do MercadoFlow
+## 5. Avisaê: WhatsApp, campanhas e atendimento do MercadoFlow
 
-### 5.1 Decisão: copiar tudo para dentro do MercadoFlow
+### 5.1 O que é o Avisaê
 
-O código do Zap Fuse (zapfuselink, que é multiusuário) com o que o Campanhas acrescentou no
-fuse-control vem para este repositório, numa pasta própria (`whatsapp/`). Ele roda como **mais um
-contêiner do MercadoFlow** (`mercadoflow-whatsapp`), na rede interna do Docker, como o Bipaê já faz.
+O **Avisaê** é o subproduto do MercadoFlow que avisa:
+- o dono, com pedido, ruptura e encarte para aprovar;
+- o cliente da loja, com o encarte e as ofertas;
+- e atende quem escreve para a loja.
+
+O Bipaê bipa; o Avisaê avisa.
+
+**Decisão: a estrutura inteira vem para dentro do MercadoFlow, com nome próprio.**
+- O código fica numa pasta própria deste repositório (`avisae/`).
+- Roda como **mais um contêiner do MercadoFlow** (`mercadoflow-avisae`), na rede interna do Docker,
+  como o Bipaê já faz.
+- Nenhum nome de origem aparece no produto, nas telas, nas mensagens ou no código novo.
 
 - **Por que copiar o código e não reescrever em Java:** o motor (Rust), o ritmo seguro, o
   atendimento, as conversas, os agendamentos, as redes sociais e o MCP somam meses de ajuste fino.
   Reescrever joga isso fora. Copiado, ele vira parte do MercadoFlow: mesmo repositório, mesmo
   deploy, mesma VPS.
 - **Cada supermercado é um usuário do motor.** Cada um tem o próprio WhatsApp, contatos, grupos,
-  agendamentos e atendimento. O isolamento entre usuários do Zap Fuse original já existe.
-- **O lojista não vê o Zap Fuse.** Ele conecta o WhatsApp lendo o QR Code **dentro do painel do
-  MercadoFlow**, e o resto ele usa pelo próprio MercadoFlow.
+  agendamentos e atendimento. O isolamento entre usuários já existe no código-base.
+- **O lojista vê o Avisaê dentro do MercadoFlow.** Ele conecta o WhatsApp lendo o QR Code no painel
+  do mercado, e o Avisaê pode ser vendido também como marca própria, como o Bipaê.
 - **Fica desligado:** o Estúdio de agentes (logins do Claude e do Antigravity CLI). É ferramenta de
   desenvolvimento, não de supermercado.
-- **Divergência daqui para a frente:** a cópia passa a evoluir aqui. As melhorias do Zap Fuse que
+- **Divergência daqui para a frente:** a cópia passa a evoluir aqui. As melhorias do código-base que
   interessarem são trazidas de propósito, sem sincronia automática.
 
 ### 5.2 Como as peças conversam
 
 ```
-MercadoFlow (Spring)                               mercadoflow-whatsapp (Node + motor Rust)
+MercadoFlow (Spring)                               mercadoflow-avisae (Node + motor Rust)   
 ─────────────────────                              ────────────────────────────────────────
 WhatsAppSender ── nova implementação ──────────►  API interna (chave por mercado)
   (aviso de decisão, resumo, pedido)                 envio individual, grupo, canal, status
@@ -217,7 +227,7 @@ a item, no caixa.
 | CPU da VPS (limite da Hostinger) com uma sessão por loja | médio | o motor em Rust é leve, mas é preciso medir com 5 sessões antes do piloto; healthcheck de 60 s, como nos outros contêineres |
 | Encarte com preço errado chega ao cliente | médio | o preço vem do MercadoFlow; o dono aprova; o atendente só responde com a base |
 | Parte variável contestada pelo dono | médio | fórmula simples e escrita no contrato; números conferíveis no painel; teto |
-| Duas cópias do Zap Fuse divergindo | baixo | aceito; melhorias trazidas de propósito |
+| O Avisaê e o código-base divergindo | baixo | aceito; melhorias trazidas de propósito |
 
 ---
 
@@ -228,8 +238,11 @@ a item, no caixa.
 2. Lista das primeiras 10 lojas para visitar; meta: **3 lojas piloto**.
 
 **Fase 1: motor dentro do MercadoFlow**
-1. Copiar o zapfuselink e as mudanças do Campanhas para `whatsapp/`; contêiner
-   `mercadoflow-whatsapp` no `docker-compose.vps.yml`, sem porta publicada, com healthcheck de 60 s.
+1. Trazer o código-base para `avisae/` e trocar todo nome de origem por Avisaê (telas, mensagens,
+   variáveis, guia e MCP); contêiner `mercadoflow-avisae` no `docker-compose.vps.yml`, sem porta
+   publicada, com healthcheck de 60 s.
+   *Nota técnica (não aparece no produto):* o código-base é o repositório `zapfuselink`
+   (multiusuário), mais o que o módulo Campanhas do `fuse-control` acrescentou.
 2. Ligação mercado ↔ usuário do motor e chave de API por mercado, guardada cifrada no backend.
 3. Tela "Conectar WhatsApp" no painel do mercado (QR Code), com o aviso de risco.
 4. Medir a CPU com 5 sessões conectadas.
@@ -266,7 +279,7 @@ a item, no caixa.
 | S-2 | Entrada de venda: diagnóstico grátis de 90 dias |
 | S-3 | Só IA, sem revisão humana; nada sai sem o "sim" do dono |
 | S-4 | Cobrança fixo + variável, medida no caixa, com teto; margem fora até haver custo real |
-| S-5 | Motor de WhatsApp: copiar o Zap Fuse e o Campanhas para dentro do MercadoFlow |
+| S-5 | WhatsApp, campanhas e atendimento: Avisaê, subproduto do MercadoFlow, com a estrutura inteira do código-base dentro deste repositório e nome próprio |
 | S-6 | Encarte ao cliente: a loja escolhe grupo/canal, individual ou os dois (padrão: grupo/canal) |
 | S-7 | Comprador e Ofertas lançados juntos |
 
