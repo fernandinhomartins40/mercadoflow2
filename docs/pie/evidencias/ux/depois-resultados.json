@@ -1,0 +1,645 @@
+[
+  {
+    "name": "landing",
+    "vp": "m",
+    "url": "/",
+    "finalUrl": "/",
+    "ms": 9262,
+    "error": null,
+    "shot": "depois-landing-m.png",
+    "consoleErrors": [
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    ],
+    "title": "MercadoFlow — Inteligência para o varejo",
+    "h1": [
+      "Inteligência de verdade para o seu supermercado"
+    ],
+    "overflowX": null,
+    "height": 11597,
+    "unlabeled": [],
+    "smallTargets": [
+      "a \"Ver como funciona\" 150x20",
+      "a \"Ver como funciona\" 128x20",
+      "a \"Funcionalidades\" 108x17",
+      "a \"Planos\" 44x17",
+      "a \"Baixar agente\" 91x17",
+      "a \"Para a indústria\" 103x17",
+      "a \"Como funciona\" 101x17",
+      "a \"Administração\" 95x17"
+    ],
+    "smallCount": 8,
+    "nameless": [],
+    "imgsNoAlt": 0,
+    "alerts": []
+  },
+  {
+    "name": "login",
+    "vp": "m",
+    "url": "/login",
+    "finalUrl": "/login",
+    "ms": 2461,
+    "error": null,
+    "shot": "depois-login-m.png",
+    "consoleErrors": [
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    ],
+    "title": "MercadoFlow — Inteligência para o varejo",
+    "h1": [],
+    "overflowX": null,
+    "height": 844,
+    "unlabeled": [],
+    "smallTargets": [
+      "input \"\" 16x16",
+      "input \"\" 16x16",
+      "a \"Esqueci minha senha\" 149x17",
+      "a \"Criar conta grátis\" 122x17"
+    ],
+    "smallCount": 4,
+    "nameless": [
+      "<input type=\"checkbox\">",
+      "<input type=\"checkbox\">"
+    ],
+    "imgsNoAlt": 0,
+    "alerts": []
+  },
+  {
+    "name": "cadastro",
+    "vp": "m",
+    "url": "/register",
+    "finalUrl": "/register",
+    "ms": 2286,
+    "error": null,
+    "shot": "depois-cadastro-m.png",
+    "consoleErrors": [
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    ],
+    "title": "MercadoFlow — Inteligência para o varejo",
+    "h1": [],
+    "overflowX": null,
+    "height": 1073,
+    "unlabeled": [],
+    "smallTargets": [
+      "a \"Entrar\" 43x17"
+    ],
+    "smallCount": 1,
+    "nameless": [],
+    "imgsNoAlt": 0,
+    "alerts": []
+  },
+  {
+    "name": "encarte-ok",
+    "vp": "m",
+    "url": "/encarte/ofertas-teste",
+    "finalUrl": "/encarte/ofertas-teste",
+    "ms": 2573,
+    "error": null,
+    "shot": "depois-encarte-ok-m.png",
+    "consoleErrors": [
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    ],
+    "title": "Ofertas do fim de semana | Mercado Exemplo da Esquina com Nome Bem Comprido",
+    "h1": [
+      "Ofertas do fim de semana"
+    ],
+    "overflowX": null,
+    "height": 844,
+    "unlabeled": [],
+    "smallTargets": [
+      "a \"(11) 3333-4444\" 358x20",
+      "a \"@mercadoexemplo\" 358x20"
+    ],
+    "smallCount": 2,
+    "nameless": [],
+    "imgsNoAlt": 0,
+    "alerts": []
+  },
+  {
+    "name": "landing",
+    "vp": "d",
+    "url": "/",
+    "finalUrl": "/",
+    "ms": 3962,
+    "error": null,
+    "shot": "depois-landing-d.png",
+    "consoleErrors": [
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    ],
+    "title": "MercadoFlow — Inteligência para o varejo",
+    "h1": [
+      "Inteligência de verdade para o seu supermercado"
+    ],
+    "overflowX": null,
+    "height": 6034,
+    "unlabeled": [],
+    "smallTargets": [
+      "a \"Funcionalidades\" 109x20",
+      "a \"Como funciona\" 102x20",
+      "a \"Planos\" 45x20",
+      "a \"Para a indústria\" 105x20",
+      "a \"Ver como funciona\" 150x20",
+      "a \"Ver como funciona\" 128x20",
+      "a \"Funcionalidades\" 108x17",
+      "a \"Planos\" 44x17",
+      "a \"Baixar agente\" 91x17",
+      "a \"Para a indústria\" 103x17",
+      "a \"Como funciona\" 101x17",
+      "a \"Administração\" 95x17"
+    ],
+    "smallCount": 12,
+    "nameless": [],
+    "imgsNoAlt": 0,
+    "alerts": []
+  },
+  {
+    "name": "login",
+    "vp": "d",
+    "url": "/login",
+    "finalUrl": "/login",
+    "ms": 2708,
+    "error": null,
+    "shot": "depois-login-d.png",
+    "consoleErrors": [
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    ],
+    "title": "MercadoFlow — Inteligência para o varejo",
+    "h1": [],
+    "overflowX": null,
+    "height": 900,
+    "unlabeled": [],
+    "smallTargets": [
+      "input \"\" 16x16",
+      "input \"\" 16x16",
+      "a \"Esqueci minha senha\" 149x17",
+      "a \"Criar conta grátis\" 122x17"
+    ],
+    "smallCount": 4,
+    "nameless": [
+      "<input type=\"checkbox\">",
+      "<input type=\"checkbox\">"
+    ],
+    "imgsNoAlt": 0,
+    "alerts": []
+  },
+  {
+    "name": "cadastro",
+    "vp": "d",
+    "url": "/register",
+    "finalUrl": "/register",
+    "ms": 3438,
+    "error": null,
+    "shot": "depois-cadastro-d.png",
+    "consoleErrors": [
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    ],
+    "title": "MercadoFlow — Inteligência para o varejo",
+    "h1": [],
+    "overflowX": null,
+    "height": 1085,
+    "unlabeled": [],
+    "smallTargets": [
+      "a \"Entrar\" 43x17"
+    ],
+    "smallCount": 1,
+    "nameless": [],
+    "imgsNoAlt": 0,
+    "alerts": []
+  },
+  {
+    "name": "encarte-ok",
+    "vp": "d",
+    "url": "/encarte/ofertas-teste",
+    "finalUrl": "/encarte/ofertas-teste",
+    "ms": 2038,
+    "error": null,
+    "shot": "depois-encarte-ok-d.png",
+    "consoleErrors": [
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    ],
+    "title": "Ofertas do fim de semana | Mercado Exemplo da Esquina com Nome Bem Comprido",
+    "h1": [
+      "Ofertas do fim de semana"
+    ],
+    "overflowX": null,
+    "height": 900,
+    "unlabeled": [],
+    "smallTargets": [
+      "a \"(11) 3333-4444\" 544x20",
+      "a \"@mercadoexemplo\" 544x20"
+    ],
+    "smallCount": 2,
+    "nameless": [],
+    "imgsNoAlt": 0,
+    "alerts": []
+  },
+  {
+    "name": "landing-planos",
+    "vp": "m",
+    "url": "/#planos",
+    "finalUrl": "/#planos",
+    "ms": 2529,
+    "error": null,
+    "shot": "depois-landing-planos-m.png",
+    "consoleErrors": [
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    ],
+    "title": "MercadoFlow — Inteligência para o varejo",
+    "h1": [
+      "Inteligência de verdade para o seu supermercado"
+    ],
+    "overflowX": null,
+    "height": 11597,
+    "unlabeled": [],
+    "smallTargets": [
+      "a \"Ver como funciona\" 150x20",
+      "a \"Ver como funciona\" 128x20",
+      "a \"Funcionalidades\" 108x17",
+      "a \"Planos\" 44x17",
+      "a \"Baixar agente\" 91x17",
+      "a \"Para a indústria\" 103x17",
+      "a \"Como funciona\" 101x17",
+      "a \"Administração\" 95x17"
+    ],
+    "smallCount": 8,
+    "nameless": [],
+    "imgsNoAlt": 0,
+    "alerts": []
+  },
+  {
+    "name": "login-api-fora",
+    "vp": "m",
+    "url": "/login",
+    "finalUrl": "/login",
+    "ms": 3659,
+    "error": null,
+    "shot": "depois-login-api-fora-m.png",
+    "consoleErrors": [
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    ],
+    "title": "MercadoFlow — Inteligência para o varejo",
+    "h1": [],
+    "overflowX": null,
+    "height": 844,
+    "unlabeled": [],
+    "smallTargets": [
+      "input \"\" 16x16",
+      "input \"\" 16x16",
+      "a \"Esqueci minha senha\" 149x17",
+      "a \"Criar conta grátis\" 122x17"
+    ],
+    "smallCount": 4,
+    "nameless": [
+      "<input type=\"checkbox\">",
+      "<input type=\"checkbox\">"
+    ],
+    "imgsNoAlt": 0,
+    "alerts": [
+      "Não foi possível entrar agora. Tente de novo."
+    ]
+  },
+  {
+    "name": "login-502",
+    "vp": "m",
+    "url": "/login",
+    "finalUrl": "/login",
+    "ms": 3657,
+    "error": null,
+    "shot": "depois-login-502-m.png",
+    "consoleErrors": [
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: the server responded with a status of 502 (Bad Gateway)"
+    ],
+    "title": "MercadoFlow — Inteligência para o varejo",
+    "h1": [],
+    "overflowX": null,
+    "height": 844,
+    "unlabeled": [],
+    "smallTargets": [
+      "input \"\" 16x16",
+      "input \"\" 16x16",
+      "a \"Esqueci minha senha\" 149x17",
+      "a \"Criar conta grátis\" 122x17"
+    ],
+    "smallCount": 4,
+    "nameless": [
+      "<input type=\"checkbox\">",
+      "<input type=\"checkbox\">"
+    ],
+    "imgsNoAlt": 0,
+    "alerts": [
+      "Não foi possível entrar agora. Tente de novo."
+    ]
+  },
+  {
+    "name": "cadastro-api-fora",
+    "vp": "m",
+    "url": "/register",
+    "finalUrl": "/register",
+    "ms": 3844,
+    "error": null,
+    "shot": "depois-cadastro-api-fora-m.png",
+    "consoleErrors": [
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    ],
+    "title": "MercadoFlow — Inteligência para o varejo",
+    "h1": [],
+    "overflowX": null,
+    "height": 1285,
+    "unlabeled": [],
+    "smallTargets": [
+      "a \"Entrar\" 43x17"
+    ],
+    "smallCount": 1,
+    "nameless": [],
+    "imgsNoAlt": 0,
+    "alerts": [
+      "Sem conexão com o MercadoFlow. Confira a internet e tente de novo."
+    ]
+  },
+  {
+    "name": "cadastro-validacao",
+    "vp": "m",
+    "url": "/register",
+    "finalUrl": "/register",
+    "ms": 3916,
+    "error": null,
+    "shot": "depois-cadastro-validacao-m.png",
+    "consoleErrors": [
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    ],
+    "title": "MercadoFlow — Inteligência para o varejo",
+    "h1": [],
+    "overflowX": null,
+    "height": 1454,
+    "unlabeled": [],
+    "smallTargets": [
+      "a \"Entrar\" 43x17"
+    ],
+    "smallCount": 1,
+    "nameless": [],
+    "imgsNoAlt": 0,
+    "alerts": [
+      "Telefone deve ter DDD e número"
+    ]
+  },
+  {
+    "name": "encarte-api-fora",
+    "vp": "m",
+    "url": "/encarte/ofertas-teste",
+    "finalUrl": "/encarte/ofertas-teste",
+    "ms": 2088,
+    "error": null,
+    "shot": "depois-encarte-api-fora-m.png",
+    "consoleErrors": [
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    ],
+    "title": "MercadoFlow — Inteligência para o varejo",
+    "h1": [
+      "Não foi possível abrir as ofertas agora"
+    ],
+    "overflowX": null,
+    "height": 844,
+    "unlabeled": [],
+    "smallTargets": [],
+    "smallCount": 0,
+    "nameless": [],
+    "imgsNoAlt": 0,
+    "alerts": [
+      "Não foi possível abrir as ofertas agora\n\nConfira a internet e tente de novo.\n\nTentar de novo"
+    ]
+  },
+  {
+    "name": "encarte-404",
+    "vp": "m",
+    "url": "/encarte/nao-existe",
+    "finalUrl": "/encarte/nao-existe",
+    "ms": 1909,
+    "error": null,
+    "shot": "depois-encarte-404-m.png",
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "title": "MercadoFlow — Inteligência para o varejo",
+    "h1": [
+      "Estas ofertas não estão mais no ar"
+    ],
+    "overflowX": null,
+    "height": 844,
+    "unlabeled": [],
+    "smallTargets": [],
+    "smallCount": 0,
+    "nameless": [],
+    "imgsNoAlt": 0,
+    "alerts": []
+  },
+  {
+    "name": "app-sem-sessao",
+    "vp": "m",
+    "url": "/app",
+    "finalUrl": "/login",
+    "ms": 1973,
+    "error": null,
+    "shot": "depois-app-sem-sessao-m.png",
+    "consoleErrors": [
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    ],
+    "title": "MercadoFlow — Inteligência para o varejo",
+    "h1": [],
+    "overflowX": null,
+    "height": 844,
+    "unlabeled": [],
+    "smallTargets": [
+      "input \"\" 16x16",
+      "input \"\" 16x16",
+      "a \"Esqueci minha senha\" 149x17",
+      "a \"Criar conta grátis\" 122x17"
+    ],
+    "smallCount": 4,
+    "nameless": [
+      "<input type=\"checkbox\">",
+      "<input type=\"checkbox\">"
+    ],
+    "imgsNoAlt": 0,
+    "alerts": []
+  },
+  {
+    "name": "planos-logado-sem-sessao",
+    "vp": "m",
+    "url": "/app/planos",
+    "finalUrl": "/login",
+    "ms": 2101,
+    "error": null,
+    "shot": "depois-planos-logado-sem-sessao-m.png",
+    "consoleErrors": [
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    ],
+    "title": "MercadoFlow — Inteligência para o varejo",
+    "h1": [],
+    "overflowX": null,
+    "height": 844,
+    "unlabeled": [],
+    "smallTargets": [
+      "input \"\" 16x16",
+      "input \"\" 16x16",
+      "a \"Esqueci minha senha\" 149x17",
+      "a \"Criar conta grátis\" 122x17"
+    ],
+    "smallCount": 4,
+    "nameless": [
+      "<input type=\"checkbox\">",
+      "<input type=\"checkbox\">"
+    ],
+    "imgsNoAlt": 0,
+    "alerts": []
+  },
+  {
+    "name": "parear-agente",
+    "vp": "m",
+    "url": "/parear-agente?code=ABC123",
+    "finalUrl": "/parear-agente?code=ABC123",
+    "ms": 2042,
+    "error": null,
+    "shot": "depois-parear-agente-m.png",
+    "consoleErrors": [
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    ],
+    "title": "MercadoFlow — Inteligência para o varejo",
+    "h1": [
+      "Agente Mercado Flow"
+    ],
+    "overflowX": null,
+    "height": 844,
+    "unlabeled": [],
+    "smallTargets": [],
+    "smallCount": 0,
+    "nameless": [],
+    "imgsNoAlt": 0,
+    "alerts": [
+      "Sem conexão com o MercadoFlow\n\nSem conexão com o MercadoFlow. Confira a internet e tente de novo. O código vale só por alguns minutos: se vencer, gere outro no computador do caixa.\n\nTentar de novo"
+    ]
+  },
+  {
+    "name": "convite",
+    "vp": "m",
+    "url": "/aceitar-convite?token=abc",
+    "finalUrl": "/aceitar-convite?token=abc",
+    "ms": 2157,
+    "error": null,
+    "shot": "depois-convite-m.png",
+    "consoleErrors": [
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    ],
+    "title": "MercadoFlow — Inteligência para o varejo",
+    "h1": [],
+    "overflowX": null,
+    "height": 844,
+    "unlabeled": [],
+    "smallTargets": [
+      "a \"Ir para o login\" 95x17"
+    ],
+    "smallCount": 1,
+    "nameless": [],
+    "imgsNoAlt": 0,
+    "alerts": [
+      "Convite inválido."
+    ]
+  },
+  {
+    "name": "confere",
+    "vp": "m",
+    "url": "/confere/",
+    "finalUrl": "/confere/",
+    "ms": 2490,
+    "error": null,
+    "shot": "depois-confere-m.png",
+    "consoleErrors": [
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    ],
+    "title": "MercadoFlow Confere",
+    "h1": [
+      "Confira a nota e conte o estoque bipando."
+    ],
+    "overflowX": null,
+    "height": 1312,
+    "unlabeled": [],
+    "smallTargets": [
+      "input \"\" 24x24",
+      "button \"Ler os termos\" 106x24"
+    ],
+    "smallCount": 2,
+    "nameless": [
+      "<input type=\"checkbox\" class=\"mt-1 h-6 w-6 shrink-0 accent-[#157A3D]\">"
+    ],
+    "imgsNoAlt": 0,
+    "alerts": []
+  },
+  {
+    "name": "download-agente",
+    "vp": "m",
+    "url": "/download-agente",
+    "finalUrl": "/download-agente",
+    "ms": 2106,
+    "error": null,
+    "shot": "depois-download-agente-m.png",
+    "consoleErrors": [
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    ],
+    "title": "MercadoFlow — Inteligência para o varejo",
+    "h1": [
+      "Baixe o instalador do MercadoFlow Agent."
+    ],
+    "overflowX": null,
+    "height": 1751,
+    "unlabeled": [],
+    "smallTargets": [
+      "a \"Voltar\" 40x21"
+    ],
+    "smallCount": 1,
+    "nameless": [],
+    "imgsNoAlt": 0,
+    "alerts": []
+  }
+]

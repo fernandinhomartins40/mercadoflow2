@@ -1,0 +1,16 @@
+# Lote 3 — pol (políticas de privacidade e termos)
+
+**Data:** 22/10/2026 · Itens: LGPD-02 e LGPD-04 (`docs/pie/lotes/lgpd-agente-ia.md`). Sem commit, sem migration.
+
+| Item | Correção | Arquivos | Prova (teste/comando e resultado real) | Estado |
+|---|---|---|---|---|
+| LGPD-02 | Política do Bipaê preenchida: controlador FUSE AGENCIA LTDA (CNPJ, Guarapuava/PR, sem endereço completo), encarregado e privacidade@mercadoflow.com, servidor da Hostinger no Brasil, prazos aprovados (CPF 5 anos e depois mascarado; tokens/convites 90 dias; WhatsApp e IA 2 anos; auditoria 5 anos; exclusão com bloqueio na hora e 30 dias para desistir), resposta em 15 dias, IA só paga e sem treino, voz pelo Deepgram, Resend, parceiros autorizados, registros de segurança. A frase "restrito às pessoas da conta" foi trocada pela lista real de quem acessa (equipe da loja, suporte/administração, parceiros autorizados, operadores como Asaas e Hostinger). | `frontend/public/bipae/privacidade.html` | `grep -c PREENCHER` = 0 | CORRIGIDO |
+| LGPD-02 (guia) | Guia da Play Store: removidas as menções a "[PREENCHER] na página" e ao pedido de exclusão só por contato@; agora cita o botão e privacidade@mercadoflow.com. `textos-loja-pt-BR.md` não é rastreado pelo git: não foi editado. | `docs/BIPAE-PLAY-STORE.md` | `git diff --stat`: 5+/3- | CORRIGIDO |
+| LGPD-04 | Política de privacidade do painel e do agente do PDV em `/privacidade`: papéis (FUSE controladora dos dados da conta; mercado controlador e FUSE operadora dos dados do consumidor), o que o agente lê (XML das NFC-e nas pastas/banco configurados, inclusive CPF/CNPJ do consumidor), o que envia (campos de `watcher.py`), onde guarda (fila `C:\ProgramData\PDV2Cloud`, enviados saem em 30 dias), provedores, acessos, prazos, direitos e caminho do consumidor final. Termos de uso em `/termos`. | `frontend/src/screens/legal/LegalPage.tsx`, `Privacidade.tsx`, `Termos.tsx` (novos); `frontend/src/App.tsx` (2 imports lazy + 2 rotas) | `npm run typecheck` exit 0; `npm run build` exit 0 ("built in 30.67s") | CORRIGIDO |
+| LGPD-04 (links) | Links "Política de privacidade" e "Termos de uso" no rodapé da Landing (coluna Empresa) e texto "Ao criar a conta você concorda com os Termos de uso e a Política de privacidade" no cadastro. Na Bipaê, link para a política do MercadoFlow. | `frontend/src/screens/Landing.tsx` (2 linhas), `frontend/src/screens/Register.tsx` | mesmo typecheck/build | CORRIGIDO |
+
+## Pendências
+- As políticas citam o botão "Excluir minha conta" no painel e no Bipaê (decisão aprovada). Se o botão ainda não estiver no ar quando a página for publicada, o pedido por e-mail continua valendo; conferir antes do deploy. No Bipaê hoje existe a linha "Excluir minha conta e meus dados", que abre a política.
+- Os textos dependem dos jobs de retenção (CPF mascarado após 5 anos, 90 dias, 2 anos, 5 anos) e da desativação dos provedores de IA de camada gratuita (`AiProvider.java` ainda lista CEREBRAS, GROQ, NVIDIA_NIM, OPENROUTER e GEMINI marcados como free). Os dois precisam estar em produção para a política estar correta.
+- Contrato de operador (DPA) com os mercados e revisão jurídica: não feitos. As páginas não declaram conformidade total com a LGPD.
+- `docs/BIPAE-PLAY-STORE.md:79` mantém "[PREENCHER: confirmar]" no e-mail de contato do desenvolvedor da loja (não é o e-mail de exclusão).

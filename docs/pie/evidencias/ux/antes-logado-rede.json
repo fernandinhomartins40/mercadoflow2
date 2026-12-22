@@ -1,0 +1,302 @@
+[
+  {
+    "url": "/app",
+    "vp": "m",
+    "shot": "antes-logado-rede-app-m.png",
+    "final": "/app",
+    "overflowX": null,
+    "height": 1107,
+    "tecnico": [],
+    "erros": [
+      "Não foi possível carregar os números agora. Tentar de novo"
+    ],
+    "vazios": [],
+    "carregando": [],
+    "spinners": 3
+  },
+  {
+    "url": "/app/decidir",
+    "vp": "m",
+    "shot": "antes-logado-rede-app_decidir-m.png",
+    "final": "/app/decidir",
+    "overflowX": null,
+    "height": 844,
+    "tecnico": [],
+    "erros": [],
+    "vazios": [],
+    "carregando": [],
+    "spinners": 0
+  },
+  {
+    "url": "/app/lista-compras",
+    "vp": "m",
+    "shot": "antes-logado-rede-app_lista-compras-m.png",
+    "final": "/app/lista-compras",
+    "overflowX": null,
+    "height": 844,
+    "tecnico": [
+      "Network Error"
+    ],
+    "erros": [
+      "Network Error"
+    ],
+    "vazios": [],
+    "carregando": [],
+    "spinners": 0
+  },
+  {
+    "url": "/app/compras-digitais",
+    "vp": "m",
+    "shot": "antes-logado-rede-app_compras-digitais-m.png",
+    "final": "/app/compras-digitais",
+    "overflowX": null,
+    "height": 844,
+    "tecnico": [],
+    "erros": [],
+    "vazios": [],
+    "carregando": [
+      "Carregando…"
+    ],
+    "spinners": 0
+  },
+  {
+    "url": "/app/produtos",
+    "vp": "m",
+    "shot": "antes-logado-rede-app_produtos-m.png",
+    "final": "/app/produtos",
+    "overflowX": null,
+    "height": 844,
+    "tecnico": [],
+    "erros": [],
+    "vazios": [],
+    "carregando": [],
+    "spinners": 0
+  },
+  {
+    "url": "/app/contar",
+    "vp": "m",
+    "shot": "antes-logado-rede-app_contar-m.png",
+    "final": "/app/contar",
+    "overflowX": null,
+    "height": 844,
+    "tecnico": [],
+    "erros": [
+      "Não foi possível carregar os produtos."
+    ],
+    "vazios": [],
+    "carregando": [],
+    "spinners": 0
+  },
+  {
+    "url": "/app/promocoes",
+    "vp": "m",
+    "shot": "antes-logado-rede-app_promocoes-m.png",
+    "final": "/app/promocoes",
+    "overflowX": null,
+    "height": 1151,
+    "tecnico": [
+      "Network Error"
+    ],
+    "erros": [
+      "Network Error"
+    ],
+    "vazios": [
+      "Nenhuma campanha cadastrada"
+    ],
+    "carregando": [],
+    "spinners": 0
+  },
+  {
+    "url": "/app/encartes",
+    "vp": "m",
+    "shot": "antes-logado-rede-app_encartes-m.png",
+    "final": "/app/encartes",
+    "overflowX": null,
+    "height": 844,
+    "tecnico": [],
+    "erros": [
+      "Não foi possível carregar os encartes."
+    ],
+    "vazios": [],
+    "carregando": [],
+    "spinners": 0
+  },
+  {
+    "url": "/app/mapa-loja",
+    "vp": "m",
+    "shot": "antes-logado-rede-app_mapa-loja-m.png",
+    "final": "/app/mapa-loja",
+    "overflowX": null,
+    "height": 1910,
+    "tecnico": [],
+    "erros": [
+      "Não foi possível abrir a planta da loja."
+    ],
+    "vazios": [],
+    "carregando": [],
+    "spinners": 0
+  },
+  {
+    "url": "/app/pdvs",
+    "vp": "m",
+    "shot": "antes-logado-rede-app_pdvs-m.png",
+    "final": "/app/pdvs",
+    "overflowX": null,
+    "height": 978,
+    "tecnico": [
+      "Network Error"
+    ],
+    "erros": [
+      "Network Error"
+    ],
+    "vazios": [
+      "Nenhum caixa cadastrado. Ao conectar o agente, o caixa aparece aqui."
+    ],
+    "carregando": [],
+    "spinners": 0
+  },
+  {
+    "url": "/app/assinatura",
+    "vp": "m",
+    "shot": "antes-logado-rede-app_assinatura-m.png",
+    "final": "/app/assinatura",
+    "overflowX": null,
+    "height": 844,
+    "tecnico": [],
+    "erros": [
+      "Não foi possível carregar a assinatura."
+    ],
+    "vazios": [],
+    "carregando": [],
+    "spinners": 0
+  },
+  {
+    "url": "/app/planos",
+    "vp": "m",
+    "shot": "antes-logado-rede-app_planos-m.png",
+    "final": "/app/planos",
+    "overflowX": null,
+    "height": 844,
+    "tecnico": [],
+    "erros": [],
+    "vazios": [],
+    "carregando": [],
+    "spinners": 0
+  },
+  {
+    "url": "/app/equipe",
+    "vp": "m",
+    "shot": "antes-logado-rede-app_equipe-m.png",
+    "final": "/app/equipe",
+    "overflowX": null,
+    "height": 844,
+    "tecnico": [],
+    "erros": [
+      "Não foi possível carregar a equipe."
+    ],
+    "vazios": [],
+    "carregando": [],
+    "spinners": 0
+  },
+  {
+    "url": "/app/integracoes",
+    "vp": "m",
+    "shot": "antes-logado-rede-app_integracoes-m.png",
+    "final": "/app/integracoes",
+    "overflowX": null,
+    "height": 844,
+    "tecnico": [],
+    "erros": [
+      "Não foi possível carregar as integrações."
+    ],
+    "vazios": [],
+    "carregando": [],
+    "spinners": 1
+  },
+  {
+    "url": "/app/configuracoes",
+    "vp": "m",
+    "shot": "antes-logado-rede-app_configuracoes-m.png",
+    "final": "/app/configuracoes",
+    "overflowX": null,
+    "height": 1082,
+    "tecnico": [],
+    "erros": [],
+    "vazios": [],
+    "carregando": [],
+    "spinners": 2
+  },
+  {
+    "url": "/app/perguntar",
+    "vp": "m",
+    "shot": "antes-logado-rede-app_perguntar-m.png",
+    "final": "/app/perguntar",
+    "overflowX": null,
+    "height": 844,
+    "tecnico": [],
+    "erros": [],
+    "vazios": [],
+    "carregando": [],
+    "spinners": 0
+  },
+  {
+    "url": "/app",
+    "vp": "d",
+    "shot": "antes-logado-rede-app-d.png",
+    "final": "/app",
+    "overflowX": null,
+    "height": 900,
+    "tecnico": [],
+    "erros": [
+      "Não foi possível carregar os números agora. Tentar de novo"
+    ],
+    "vazios": [],
+    "carregando": [],
+    "spinners": 3
+  },
+  {
+    "url": "/app/decidir",
+    "vp": "d",
+    "shot": "antes-logado-rede-app_decidir-d.png",
+    "final": "/app/decidir",
+    "overflowX": null,
+    "height": 900,
+    "tecnico": [],
+    "erros": [],
+    "vazios": [],
+    "carregando": [],
+    "spinners": 0
+  },
+  {
+    "url": "/app/lista-compras",
+    "vp": "d",
+    "shot": "antes-logado-rede-app_lista-compras-d.png",
+    "final": "/app/lista-compras",
+    "overflowX": null,
+    "height": 900,
+    "tecnico": [
+      "Network Error"
+    ],
+    "erros": [
+      "Network Error"
+    ],
+    "vazios": [],
+    "carregando": [],
+    "spinners": 0
+  },
+  {
+    "url": "/app/assinatura",
+    "vp": "d",
+    "shot": "antes-logado-rede-app_assinatura-d.png",
+    "final": "/app/assinatura",
+    "overflowX": null,
+    "height": 900,
+    "tecnico": [],
+    "erros": [
+      "Não foi possível carregar a assinatura."
+    ],
+    "vazios": [],
+    "carregando": [],
+    "spinners": 0
+  }
+]

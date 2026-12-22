@@ -1,0 +1,4 @@
+interface:
+  display_name: "Encartes fiéis"
+  short_description: "Fundos elaborados, objetos separados e selo 3D recortado"
+  default_prompt: "Use $encartes-fieis para criar cinco formatos do Mercado Flow com fundos profissionais, selo 3D recortado e objetos animáveis individuais, já posicionados pelo MCP quando autorizado."

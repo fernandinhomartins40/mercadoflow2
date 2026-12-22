@@ -1,0 +1,20 @@
+# Tentativas de correção — não aprovadas
+
+Ferramenta usada: gerador de imagens integrado (sem seletor de versão do modelo).
+
+A inspeção visual ainda reprova a fidelidade. O selo v2 perdeu o arco e as lâmpadas da referência e continua com letras e proporções diferentes. O fundo v2 mantém diferenças nos contornos, nos gradientes e nos símbolos dos cantos. Estes arquivos não são os assets finais e não foram enviados à VPS.
+
+## Prompt do selo v2
+
+STRICT SOURCE EXTRACTION, NOT REDESIGN. Use case: background-extraction.
+There are THREE conversation images: (1) the USER'S ORIGINAL 810x1080 flyer with mayonnaise jars, (2) a generated empty background, (3) a generated seal on dark-looking transparency. Images 2 and 3 were REJECTED and are NOT references. USE ONLY IMAGE 1, THE ORIGINAL FLYER. Do NOT copy the generated badge.
+Task: isolate the EXACT ORIGINAL campaign badge "OFERTAS de ARRASAR" from image 1 into a real transparent PNG. Treat as a cutout, preserve the source design instead of redrawing the lettering. Keep the original letter shapes, kerning, uneven lively baseline, curved perspective, red backing silhouette, white upper word, golden yellow lower word, lighting and small central "de" box. ORIGINAL BADGE is compact and broad, roughly x=110..702, y=58..477 in the 810x1080 source. It is NOT a tall full circle behind two words. The original "ARRASAR" spans most of the badge width and has the same letter contours as the source. The top marquee has its original perspective and slight angle; do not straighten or symmetrize it.
+Preserve exact outer silhouette and visible pixels as closely as possible. Tiny portions of badge hidden by product jars may be restored minimally following immediate neighboring contours, with NO enlarged circular base underneath. Remove jars, original background and everything else. Keep ONLY the badge. NO red fog, NO broad glow, NO black matte, NO drop shadow outside silhouette except tight original shadow. Transparent pixels around the entire badge; generous 4% transparent padding, crop landscape around the badge while keeping its original width-to-height ratio (~1.42). No other objects, no watermark. This is precision extraction of image 1, never a fresh typographic interpretation.
+
+## Prompt do fundo v2
+
+Use case: precise-object-edit. STRICT EDIT of ORIGINAL reference image, not creation from inspiration.
+Among the recent FOUR conversation images use ONLY image 1, the user's original 810x1080 supermarket flyer with jars and a large red/yellow "OFERTAS de ARRASAR" badge. The three AI-generated images after it were rejected and MUST NOT influence this edit.
+Make a clean background plate from the ORIGINAL image. Preserve the original portrait 3:4 framing, composition, all uncovered background pixels and geometric boundaries as exactly as possible. Keep the large golden yellow/orange concentric circle at its ORIGINAL center approximately x=407,y=310 in the original 810x1080 canvas, original ring thickness, and the same sweeping RED curved foreground shape rising from both lower sides. Preserve the large blurry glossy golden/red currency decoration in the upper-right corner, clipped by the top/right edges and reaching approximately x=590..810,y=0..255; preserve the lower-left corner decoration at its original x=0..235,y=825..1080. DO NOT shrink, relocate, sharpen, restyle or invent these decorations. Preserve the source red gradient, warm golden upper circle, and shadows. Keep source aspect ratio 3:4; target 810x1080 or a proportional 3:4 larger size. Do NOT convert to 4:5.
+REMOVE the entire campaign seal including circular marquee backing and letters, all product jars, price cards, all text, the payment strip, logos, phone footer, QR code, white/red footer frame and overlaid watermark marks. Fill only the removed areas with a natural continuation of the EXISTING underlying original red/orange background gradients and curved shapes. Do not redesign visible background. Absolutely no text, logo, product, price, badge, grid, content guide, placeholder or footer panel. Output one opaque clean background image matching the original visual layout, NOT a new composition.
+
