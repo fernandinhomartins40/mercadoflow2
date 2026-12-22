@@ -43,11 +43,34 @@ export interface ThemeLayer {
 
 export type MotionPreset = 'respirar' | 'parallax' | 'entrada' | 'selo' | 'zoom' | 'festa';
 
+/** Movimentos de entrada (a saída é a entrada ao contrário). count só no preço, type só no nome. */
+export type MoveIn = 'fade' | 'slide-up' | 'slide-down' | 'slide-left' | 'slide-right' | 'pop' | 'zoom-blur' | 'spin-in'
+  | 'bounce' | 'drop' | 'flip' | 'wipe' | 'count' | 'type';
+/** Movimentos de ênfase, em loop durante a animação. */
+export type MoveLoop = 'pulse' | 'float' | 'swing' | 'shake' | 'breathe' | 'spin' | 'heartbeat' | 'glow' | 'shine';
+export type MoveEase = 'linear' | 'smooth' | 'fast' | 'back' | 'elastic' | 'spring';
+
+/** Um movimento: duração e atraso em segundos (no loop, duration é o período); amount multiplica a intensidade. */
+export interface MoveSpec<T extends string = string> { type: T; duration?: number; delay?: number; ease?: MoveEase; amount?: number }
+export interface ElementMotion { in?: MoveSpec<MoveIn> | null; loop?: MoveSpec<MoveLoop> | null; out?: MoveSpec<MoveIn> | null }
+
+/** Animação de cada elemento. O que tiver aqui substitui a receita escolhida para aquele elemento. */
+export interface MotionElements {
+  /** Por id do enfeite. */
+  layers?: Record<string, ElementMotion>;
+  seal?: ElementMotion;
+  logo?: ElementMotion;
+  /** stagger: segundos entre um cartão e o próximo. */
+  cards?: { card?: ElementMotion; photo?: ElementMotion; name?: ElementMotion; price?: ElementMotion; stagger?: number };
+  footer?: ElementMotion;
+}
+
 export interface ThemeAnimation {
   presets?: MotionPreset[];
   defaultPreset?: MotionPreset;
   /** Segundos. */
   duration?: number;
+  elements?: MotionElements;
 }
 
 /**
