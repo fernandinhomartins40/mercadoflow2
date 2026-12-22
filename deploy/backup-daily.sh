@@ -2,13 +2,16 @@
 # Backup diário do banco do MercadoFlow (agendado em /etc/cron.d/mercadoflow-backup).
 #
 # Antes só havia pg_dump no deploy: semana sem deploy deixava até 7 dias sem
-# cópia, além do backup semanal da Hostinger. Este guarda 14 dias em pasta
-# própria (backups/daily), fora da rotação do deploy (backups/backup_*.dump).
+# cópia, além do backup semanal da Hostinger. Roda todo dia em pasta própria
+# (backups/daily), fora da rotação do deploy (backups/backup_*.dump).
+#
+# Guarda só o backup mais recente (21/12/2026, pedido do dono): o disco da VPS
+# compartilhada chegou a 99% com 15 dumps de ~700 MB. Fez um novo e ele passou
+# no pg_restore -l, o anterior é apagado; se o novo falha, o anterior fica.
 set -euo pipefail
 
 APP_DIR="${APP_DIR:-/root/mercadoflow-web}"
 DEST="${APP_DIR}/backups/daily"
-KEEP_DAYS="${BACKUP_DAILY_KEEP_DAYS:-14}"
 CONTAINER="mercadoflow-postgres"
 DEPLOY_LOCK="${DEPLOY_LOCK:-/var/lock/mercadoflow-deploy.lock}"
 
@@ -53,4 +56,5 @@ else
   exit 1
 fi
 
-find "$DEST" -maxdepth 1 -name 'daily_*.dump' -mtime +"$KEEP_DAYS" -print -delete | sed 's/^/removido: /'
+# Só chega aqui com o dump novo validado: apaga todos os anteriores.
+find "$DEST" -maxdepth 1 -name 'daily_*.dump' ! -name "$(basename "$file")" -print -delete | sed 's/^/removido: /'

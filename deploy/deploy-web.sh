@@ -367,41 +367,15 @@ resume_webp_conversion() {
 }
 
 prune_backups() {
-  # Rodizio: um backup por dia nos ultimos 7 dias distintos e, alem disso, um
-  # por semana (o mais recente de cada semana ISO) nas 4 semanas anteriores.
-  # Com dumps em zstd (menos da metade do gzip) os 11 cabem em menos espaco
-  # que os 7 de antes (06/10/2026).
-  #
-  # A regra anterior a 14/09 ("os 3 mais recentes") guardava tres dumps do
-  # MESMO dia quando havia tres deploys: 1 GB protegendo so o ultimo deploy.
-  local f dia semana
-  local diarios=0 semanais=0
-  declare -A dia_visto=() semana_vista=()
-
+  # Guarda só o backup de deploy mais recente (21/12/2026, pedido do dono): o
+  # disco da VPS compartilhada chegou a 99%. Antes eram 7 diários + 4 semanais.
+  # Só é chamada depois de um backup novo validado (ou reaproveitado), então
+  # o mais recente pelo carimbo do nome (backup_AAAAMMDD_HHMMSS) é o bom.
+  local f primeiro=1
   while IFS= read -r f; do
     [[ -f "$f" ]] || continue
-    dia="$(basename "$f" | sed -n 's/^backup_\([0-9]\{8\}\)_.*/\1/p')"
-    [[ -n "$dia" ]] || continue
-    if [[ -n "${dia_visto[$dia]:-}" ]]; then
-      rm -f "$f"
-      continue
-    fi
-    dia_visto[$dia]=1
-    if (( diarios < 7 )); then
-      diarios=$((diarios + 1))
-      semana="$(date -d "$dia" +%G%V 2>/dev/null)"
-      [[ -n "$semana" ]] && semana_vista[$semana]=1
-      continue
-    fi
-    semana="$(date -d "$dia" +%G%V 2>/dev/null)"
-    if [[ -n "$semana" && -z "${semana_vista[$semana]:-}" ]] && (( semanais < 4 )); then
-      semana_vista[$semana]=1
-      semanais=$((semanais + 1))
-      continue
-    fi
+    if (( primeiro )); then primeiro=0; continue; fi
     rm -f "$f"
-  # Pelo carimbo do nome (backup_AAAAMMDD_HHMMSS), do mais novo ao mais antigo:
-  # a data de modificacao muda quando o arquivo e copiado.
   done < <(ls -1 "${APP_DIR}"/backups/backup_*.dump 2>/dev/null | sort -r)
 }
 
