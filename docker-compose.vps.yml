@@ -101,6 +101,8 @@ services:
       - APP_SUPER_ADMIN_NAME=${SUPER_ADMIN_NAME}
       # Token de serviço dos coletores, aceito só nas rotas de catálogo (SEG-08).
       - CATALOG_SERVICE_TOKEN=${CATALOG_SERVICE_TOKEN:-}
+      # Porta do Fuse Control (painel do dono). Vazia = desligada.
+      - FUSE_ADMIN_KEY=${FUSE_ADMIN_KEY:-}
       # Contas de teste (TestUsersSeeder). Vazias = seeder nao cria.
       - TEST_ADMIN_PASSWORD=${TEST_ADMIN_PASSWORD:-}
       - TEST_SUPER_ADMIN_PASSWORD=${TEST_SUPER_ADMIN_PASSWORD:-}

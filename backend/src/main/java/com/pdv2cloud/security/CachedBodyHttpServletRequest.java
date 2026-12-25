@@ -28,7 +28,12 @@ public class CachedBodyHttpServletRequest extends HttpServletRequestWrapper {
 
     @Override
     public ServletInputStream getInputStream() {
-        ByteArrayInputStream bais = new ByteArrayInputStream(cachedBody);
+        return stream(cachedBody);
+    }
+
+    /** Corpo em memória no formato que o servlet lê. */
+    public static ServletInputStream stream(byte[] body) {
+        ByteArrayInputStream bais = new ByteArrayInputStream(body);
         return new ServletInputStream() {
             @Override
             public int read() {

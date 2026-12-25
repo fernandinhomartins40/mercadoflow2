@@ -69,6 +69,9 @@ app:
   # $aact_hmlg_ para o sandbox).
   asaas:
     api-key: ${ASAAS_API_KEY:}
+  # Porta do Fuse Control, o painel do dono (FuseAdminFilter). Vazia = desligada.
+  fuse-admin:
+    key: ${FUSE_ADMIN_KEY:}
   # Inteligencia com IA generativa. Cada mercado cadastra a PROPRIA chave de API
   # (BYOK) na tela de configuracao; a plataforma nao fornece chave.
   #
