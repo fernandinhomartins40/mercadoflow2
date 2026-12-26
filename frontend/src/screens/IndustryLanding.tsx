@@ -159,7 +159,7 @@ const IndustryLanding: React.FC = () => {
       <header className="sticky top-0 z-50 backdrop-blur-xl" style={{ borderBottom: '1px solid #e2e8f0', background: 'rgba(255,255,255,0.92)' }}>
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
           <Link to="/" className="flex shrink-0 items-center gap-2 no-underline" aria-label="MercadoFlow, página inicial">
-            <img src="/logomercadoflow-color.png" alt="MercadoFlow" className="h-8 w-auto" />
+            <img src="/marca/logo-principal.webp" alt="MercadoFlow" width={660} height={108} className="h-auto w-[160px] lg:w-[200px]" />
             <span className="hidden rounded-full px-2.5 py-0.5 text-xs font-bold sm:inline" style={{ background: '#0F3A29', color: '#d9f99d' }}>Indústria</span>
           </Link>
 
@@ -430,7 +430,7 @@ const IndustryLanding: React.FC = () => {
       {/* ══════ FOOTER ══════ */}
       <footer style={{ borderTop: '1px solid #1e293b', background: '#0f172a' }} className="py-10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
-          <img src="/logomercadoflow-branco.png" alt="MercadoFlow" className="h-7 w-auto" />
+          <img src="/marca/logo-inversa.webp" alt="MercadoFlow" width={660} height={108} className="h-auto w-[170px]" />
           <nav className="flex flex-wrap items-center justify-center gap-6" aria-label="Rodapé">
             <Link to="/" className="lp-link-dark text-sm no-underline">Para supermercados</Link>
             <Link to="/login" className="lp-link-dark text-sm no-underline">Acessar o painel</Link>

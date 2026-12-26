@@ -1,52 +1,33 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
-import { Container, LANDING } from './theme';
+import { ArrowUpRight } from 'lucide-react';
+import { BTN_PINE, Container, H2_CLASS, LANDING, SectionBadge } from './theme';
 
-/** Chamado final em faixa azul-marinho, antes do rodapé. */
+/** Chamado final em faixa lima, antes do rodapé. */
 const FinalCta: React.FC = () => (
-  <section
-    className="relative overflow-hidden py-12 sm:py-16"
-    style={{ background: LANDING.navy }}
-    aria-labelledby="cta-final-titulo"
-  >
-    <div
-      aria-hidden
-      className="pointer-events-none absolute inset-0"
-      style={{ background: 'radial-gradient(60% 80% at 50% 0%, rgba(34,197,94,0.14), transparent 70%)' }}
-    />
-    <Container className="relative text-center">
-      <span
-        className="inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold"
-        style={{ background: LANDING.green500, color: LANDING.navy }}
-      >
-        Vamos juntos
-      </span>
-      <h2
-        id="cta-final-titulo"
-        className="mx-auto mt-4 max-w-2xl text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl"
-        style={{ fontFamily: 'var(--font-display)' }}
-      >
-        Pronto para decidir com dados, não com achismo?
-      </h2>
-      <p className="mx-auto mt-3 max-w-xl text-base" style={{ color: '#cbd5e1' }}>
-        Transforme os dados do seu PDV em decisões de compra, preço e estoque.
-      </p>
-      <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-        <Link
-          to="/register"
-          className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-7 text-sm font-semibold no-underline transition-opacity hover:opacity-90"
-          style={{ background: LANDING.green500, color: LANDING.navy }}
-        >
-          Começar grátis agora <ArrowRight className="h-4 w-4" aria-hidden />
-        </Link>
-        <a
-          href="#como-funciona"
-          className="inline-flex min-h-[48px] items-center justify-center rounded-full px-7 text-sm font-semibold text-white no-underline transition-colors hover:bg-white/10"
-          style={{ border: '1px solid rgba(255,255,255,0.55)' }}
-        >
-          Ver como funciona
-        </a>
+  <section className="py-14 sm:py-20" style={{ background: LANDING.lime }} aria-labelledby="cta-final-titulo">
+    <Container>
+      <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+        <div className="min-w-0 max-w-3xl">
+          <SectionBadge tone="pine">Vamos juntos</SectionBadge>
+          <h2 id="cta-final-titulo" className={`mt-4 ${H2_CLASS}`} style={{ color: LANDING.pine }}>
+            Pronto para decidir com dados, não com achismo?
+          </h2>
+          <p className="mt-4 max-w-xl text-base sm:text-lg" style={{ color: LANDING.pine }}>
+            Transforme os dados do seu PDV em decisões de compra, preço e estoque.
+          </p>
+        </div>
+        <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+          <Link to="/register" className={BTN_PINE}>
+            Começar grátis agora <ArrowUpRight className="h-5 w-5" aria-hidden />
+          </Link>
+          <a
+            href="#como-funciona"
+            className="inline-flex min-h-[48px] items-center justify-center rounded-full border-[1.5px] border-[#004831] px-7 text-base font-bold text-[#004831] no-underline transition-colors hover:bg-white/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#004831]"
+          >
+            Ver como funciona
+          </a>
+        </div>
       </div>
     </Container>
   </section>

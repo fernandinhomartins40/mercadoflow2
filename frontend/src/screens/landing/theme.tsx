@@ -1,76 +1,76 @@
 import React from 'react';
 
 /**
- * Base visual da Landing (redesenho de 22/10/2026). Cores tiradas da referência
- * aprovada pelo dono: verde-escuro nos botões, verde vivo nos destaques, azul
- * marinho nas faixas escuras e verde-limão no chamado da indústria.
+ * Base visual da Landing (redesenho de 26/12/2026, a partir do kit da marca nova
+ * em /Mercadoflow). Pinho para textos e fundos escuros, verde de ação nos botões
+ * e esmeralda, menta e lima da própria logo nos destaques.
  */
 export const LANDING = {
-  green900: '#064e3b',
-  green800: '#065f46',
-  green700: '#047857',
-  green600: '#16a34a',
-  green500: '#22c55e',
-  green100: '#dcfce7',
-  green50: '#f0fdf4',
-  lime: '#d9f99d',
-  navy: '#0f172a',
-  navy800: '#1e293b',
-  ink: '#0f172a',
-  text: '#334155',
-  muted: '#64748b',
-  line: '#e2e8f0',
+  pine: '#004831',
+  pineDeep: '#002f25',
+  emerald: '#00b96a',
+  /** Verde de botões e textos pequenos: 5,6:1 com branco. */
+  action: '#007741',
+  /** Verde mais vivo, só para títulos grandes (4:1 sobre a menta). */
+  vivid: '#008a48',
+  mint: '#ecfff1',
+  mintStrong: '#d6f7e0',
+  lime: '#d5ff65',
+  text: '#24483a',
+  muted: '#4b6b5e',
+  line: '#d9e8df',
   surface: '#ffffff',
-  soft: '#f8fafc',
-  red: '#ef4444',
-  amber: '#f59e0b',
-  blue: '#3b82f6',
-  violet: '#8b5cf6',
-  cyan: '#06b6d4',
-  orange: '#f97316',
-  shadow: '0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06)',
-  radius: 16,
 } as const;
 
-/** Largura e respiro laterais de todas as seções (16 px no celular). */
+/** Fonte da landing: troca as variáveis só dentro da página, sem mexer no painel. */
+export const LANDING_FONT = {
+  '--font-sans': '"Manrope", "Inter", -apple-system, "Segoe UI", sans-serif',
+  '--font-display': '"Manrope", "Inter", -apple-system, "Segoe UI", sans-serif',
+  fontFamily: 'var(--font-sans)',
+} as React.CSSProperties;
+
+/** Botões em pílula. A cor de foco muda conforme o fundo. */
+const BTN =
+  'inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-7 text-center text-base font-bold no-underline transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2';
+export const BTN_PRIMARY = `${BTN} bg-[#007741] text-white hover:bg-[#004831] focus-visible:outline-[#007741]`;
+export const BTN_OUTLINE = `${BTN} border-[1.5px] border-[#007741] bg-white text-[#004831] hover:bg-[#ecfff1] focus-visible:outline-[#007741]`;
+export const BTN_LIME = `${BTN} bg-[#d5ff65] text-[#004831] hover:bg-white focus-visible:outline-[#d5ff65]`;
+export const BTN_PINE = `${BTN} bg-[#004831] text-white hover:bg-[#002f25] focus-visible:outline-[#004831]`;
+
+/** Largura e respiro laterais de todas as seções. */
 export const Container: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className = '' }) => (
-  <div className={`mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 ${className}`}>{children}</div>
+  <div className={`mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-10 ${className}`}>{children}</div>
 );
 
-/** Selo verde em caixa alta acima dos títulos ("FUNCIONALIDADES", "PLANOS"...). */
-export const SectionBadge: React.FC<{ children: React.ReactNode; dark?: boolean }> = ({ children, dark = false }) => (
+/** Etiqueta curta acima dos títulos ("Funcionalidades", "Planos"...). */
+export const SectionBadge: React.FC<{ children: React.ReactNode; tone?: 'mint' | 'lime' | 'pine' }> = ({ children, tone = 'mint' }) => (
   <span
-    className="inline-flex items-center rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider"
-    style={
-      dark
-        ? { background: LANDING.green500, color: LANDING.navy }
-        : { background: LANDING.green50, color: LANDING.green700, border: `1px solid ${LANDING.green100}` }
-    }
+    className="inline-flex items-center rounded-full px-3.5 py-1.5 text-[13px] font-bold leading-none"
+    style={{
+      background: { mint: LANDING.mintStrong, lime: LANDING.lime, pine: LANDING.pine }[tone],
+      color: tone === 'pine' ? '#ffffff' : LANDING.pine,
+    }}
   >
     {children}
   </span>
 );
 
-/** Título e subtítulo centralizados de seção. */
-export const SectionTitle: React.FC<{
-  badge?: React.ReactNode;
-  title: React.ReactNode;
-  subtitle?: React.ReactNode;
-  dark?: boolean;
-  align?: 'center' | 'left';
-}> = ({ badge, title, subtitle, dark = false, align = 'center' }) => (
-  <div className={align === 'center' ? 'mx-auto max-w-3xl text-center' : 'max-w-xl'}>
-    {badge && <SectionBadge dark={dark}>{badge}</SectionBadge>}
-    <h2
-      className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl"
-      style={{ color: dark ? '#ffffff' : LANDING.ink, fontFamily: 'var(--font-display)' }}
-    >
+/** Tamanho único dos títulos de seção. */
+export const H2_CLASS = 'text-balance text-[2rem] font-extrabold leading-[1.08] sm:text-[2.6rem] lg:text-5xl';
+
+/** Título e subtítulo de seção, sempre alinhados à esquerda. */
+export const SectionTitle: React.FC<{ badge: React.ReactNode; title: React.ReactNode; subtitle: React.ReactNode }> = ({
+  badge,
+  title,
+  subtitle,
+}) => (
+  <div className="max-w-3xl">
+    <SectionBadge>{badge}</SectionBadge>
+    <h2 className={`mt-4 ${H2_CLASS}`} style={{ color: LANDING.pine }}>
       {title}
     </h2>
-    {subtitle && (
-      <p className="mt-3 text-base" style={{ color: dark ? '#cbd5e1' : LANDING.muted }}>
-        {subtitle}
-      </p>
-    )}
+    <p className="mt-4 max-w-2xl text-base leading-relaxed sm:text-lg" style={{ color: LANDING.muted }}>
+      {subtitle}
+    </p>
   </div>
 );

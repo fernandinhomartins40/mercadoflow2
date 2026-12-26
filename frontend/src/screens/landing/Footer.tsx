@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Container, LANDING } from './theme';
+import { Container } from './theme';
 
 type FooterLink = { label: string; href?: string; to?: string };
 
@@ -37,9 +37,9 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
   },
 ];
 
-// #94a3b8 sobre #0f172a dá 6,9:1 (AA); o hover clareia para quase branco.
-const LINK_COLOR = '#94a3b8';
-const LINK_HOVER = '#f1f5f9';
+// Menta clara sobre o verde do rodapé passa de 4,5:1 (AA) no degradê inteiro.
+const LINK_COLOR = '#c4e8d3';
+const LINK_HOVER = '#ffffff';
 const linkClass =
   'inline-flex min-h-[44px] max-w-full items-center text-sm no-underline transition-colors [overflow-wrap:anywhere]';
 
@@ -59,14 +59,14 @@ const FooterAnchor: React.FC<{ link: FooterLink }> = ({ link }) => {
   );
 };
 
-/** Rodapé em azul-marinho: marca, três colunas de links e linha da empresa. */
+/** Rodapé em verde-pinho: marca, três colunas de links e linha da empresa. */
 const Footer: React.FC = () => (
-  <footer style={{ background: LANDING.navy, borderTop: `1px solid ${LANDING.navy800}` }} className="pb-8 pt-14">
+  <footer style={{ background: 'linear-gradient(180deg, #00593a 0%, #004932 45%, #002f25 100%)' }} className="pb-8 pt-14">
     <Container>
-      <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 md:gap-8 lg:grid-cols-[1.4fr_1fr_1.2fr_1.2fr]">
+      <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[1.1fr_0.8fr_1fr_1.4fr] md:gap-6 lg:gap-8 lg:grid-cols-[1.4fr_1fr_1.2fr_1.2fr]">
         <div className="col-span-2 min-w-0 md:col-span-1">
           <Link to="/" className="inline-flex min-h-[44px] items-center no-underline" aria-label="MercadoFlow, início">
-            <img src="/logomercadoflow-branco.png" alt="MercadoFlow" className="h-7 w-auto" />
+            <img src="/marca/logo-inversa.webp" alt="MercadoFlow" width={660} height={108} className="h-auto w-[170px] lg:w-[210px]" />
           </Link>
           <p className="mt-3 max-w-xs text-sm leading-relaxed" style={{ color: LINK_COLOR }}>
             Inteligência de dados para o varejo alimentar. Transforme os dados do seu PDV em melhores decisões.
@@ -79,7 +79,7 @@ const Footer: React.FC = () => (
             aria-label={col.title}
             className={`min-w-0 ${i === COLUMNS.length - 1 ? 'col-span-2 md:col-span-1' : ''}`}
           >
-            <h3 className="text-sm font-semibold text-white">{col.title}</h3>
+            <h3 className="text-base font-bold text-white">{col.title}</h3>
             <ul className="mt-2 flex flex-col">
               {col.links.map((l) => (
                 <li key={l.label}>
@@ -91,7 +91,7 @@ const Footer: React.FC = () => (
         ))}
       </div>
 
-      <div className="mt-10 border-t pt-6" style={{ borderColor: LANDING.navy800 }}>
+      <div className="mt-10 border-t pt-6" style={{ borderColor: 'rgba(255,255,255,0.16)' }}>
         <p className="text-center text-xs leading-relaxed sm:text-left" style={{ color: LINK_COLOR }}>
           &copy; {new Date().getFullYear()} MercadoFlow · FUSE AGENCIA LTDA · CNPJ 42.761.086/0001-15
         </p>

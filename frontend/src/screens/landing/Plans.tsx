@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check } from 'lucide-react';
 import subscriptionService, { PlanDescriptor, featureText, formatPrice } from '../../services/subscription.service';
-import { Container, LANDING, SectionTitle } from './theme';
+import { BTN_PRIMARY, Container, LANDING, SectionTitle } from './theme';
 
 /** Quantos itens o plano mostra no celular antes do "Ver mais" (do tablet em diante, todos). */
 const MOBILE_ITEMS = 4;
@@ -48,7 +48,7 @@ const Plans: React.FC = () => {
   const grid = plans && plans.length >= 4 ? 'md:grid-cols-2 lg:grid-cols-4 lg:gap-4' : 'md:grid-cols-2 lg:grid-cols-3';
 
   return (
-    <section id="planos" className="scroll-mt-20 py-12 sm:py-16" style={{ background: LANDING.surface }}>
+    <section id="planos" className="scroll-mt-20 pb-16 sm:pb-24" style={{ background: LANDING.surface }}>
       <Container>
         <SectionTitle
           badge="Planos"
@@ -56,27 +56,21 @@ const Plans: React.FC = () => {
           subtitle="Comece grátis e evolua conforme a sua necessidade."
         />
 
-        <div className="mt-8 sm:mt-10" aria-busy={loading}>
+        <div className="mt-10 sm:mt-14" aria-busy={loading}>
           {loading && (
-            <p className="text-center text-sm" style={{ color: LANDING.muted }} role="status">
+            <p className="text-sm" style={{ color: LANDING.muted }} role="status">
               Carregando planos...
             </p>
           )}
 
           {plansFailed && (
-            <div className="flex justify-center">
-              <Link
-                to="/register"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-full px-7 text-sm font-semibold text-white no-underline transition-opacity hover:opacity-90"
-                style={{ background: LANDING.green900 }}
-              >
-                Ver planos <ArrowRight className="h-4 w-4" aria-hidden />
-              </Link>
-            </div>
+            <Link to="/register" className={BTN_PRIMARY}>
+              Ver planos <ArrowRight className="h-5 w-5" aria-hidden />
+            </Link>
           )}
 
           {plans && (
-            <div className={`grid grid-cols-1 gap-4 pt-3 md:gap-5 ${grid}`}>
+            <div className={`grid grid-cols-1 gap-4 md:gap-5 ${grid}`}>
               {plans.map((p) => {
                 const highlight = p.code === 'PROFISSIONAL';
                 const items = [
@@ -91,45 +85,37 @@ const Plans: React.FC = () => {
                     key={p.code}
                     // Abaixo de 768 px o card vira linha: nome e preço no topo, itens no meio e botão embaixo
                     // (de 640 a 767 px: nome | itens | preço e botão). Do tablet em diante, card em coluna.
-                    className={`relative grid min-w-0 grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-3 rounded-2xl p-4 sm:grid-cols-[minmax(0,8.5rem)_minmax(0,1fr)_auto] sm:items-start md:flex md:flex-col md:items-stretch md:gap-0 md:p-6 lg:p-5 xl:p-6 ${
-                      highlight ? 'bg-[#f0fdf4] md:bg-white' : 'bg-white'
-                    }`}
+                    className={`relative grid min-w-0 grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-3 rounded-[20px] p-5 sm:grid-cols-[minmax(0,8.5rem)_minmax(0,1fr)_auto] sm:items-start md:flex md:flex-col md:items-stretch md:gap-0 md:p-6 lg:p-5 xl:p-7`}
                     style={
                       highlight
-                        ? {
-                            border: `2px solid ${LANDING.green600}`,
-                            boxShadow: '0 0 0 4px rgba(22,163,74,0.08), 0 12px 32px rgba(15,23,42,0.08)',
-                          }
-                        : { border: `1px solid ${LANDING.line}`, boxShadow: LANDING.shadow }
+                        ? { background: LANDING.lime, border: `1px solid ${LANDING.lime}` }
+                        : { background: LANDING.surface, border: `1px solid ${LANDING.line}` }
                     }
                   >
-                    {highlight && (
-                      <span
-                        className="absolute -top-3 left-4 whitespace-nowrap rounded-full px-4 py-1 text-xs font-bold text-white md:left-1/2 md:-translate-x-1/2"
-                        style={{ background: LANDING.green700 }}
-                      >
-                        Recomendado
-                      </span>
-                    )}
                     <div className="col-start-1 row-start-1 min-w-0">
-                      <h3 className="text-base font-bold" style={{ color: LANDING.ink }}>
+                      <h3 className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xl font-extrabold" style={{ color: LANDING.pine }}>
                         {p.name}
+                        {highlight && (
+                          <span className="rounded-full px-2.5 py-1 text-xs font-bold leading-none text-white" style={{ background: LANDING.pine, letterSpacing: 0 }}>
+                            Recomendado
+                          </span>
+                        )}
                       </h3>
                       {p.description && (
-                        <p className="mt-1 text-xs leading-relaxed" style={{ color: LANDING.muted }}>
+                        <p className="mt-1.5 text-[13px] leading-relaxed md:min-h-[4rem] md:text-sm" style={{ color: highlight ? LANDING.pine : LANDING.muted }}>
                           {p.description}
                         </p>
                       )}
                     </div>
                     <div className="col-start-2 row-start-1 flex flex-col items-end gap-0 text-right sm:col-start-3 md:mt-5 md:flex-row md:flex-wrap md:items-baseline md:gap-1 md:text-left">
                       <span
-                        className="whitespace-nowrap text-xl font-extrabold tracking-tight md:text-3xl lg:text-[1.65rem] xl:text-3xl"
-                        style={{ color: LANDING.ink, fontFamily: 'var(--font-display)' }}
+                        className="whitespace-nowrap text-xl font-extrabold tracking-tight md:text-3xl lg:text-[1.65rem] xl:text-[2rem]"
+                        style={{ color: LANDING.pine }}
                       >
                         {formatPrice(p.monthlyPriceCents)}
                       </span>
                       {paid && (
-                        <span className="text-xs md:text-sm" style={{ color: LANDING.muted }}>
+                        <span className="text-xs md:text-sm" style={{ color: highlight ? LANDING.pine : LANDING.muted }}>
                           /mês
                         </span>
                       )}
@@ -142,15 +128,9 @@ const Plans: React.FC = () => {
                         <li
                           key={f}
                           className={`items-start gap-2 text-[13px] md:flex md:text-sm ${hiddenCount > 0 && i >= MOBILE_ITEMS ? 'hidden' : 'flex'}`}
-                          style={{ color: LANDING.text }}
+                          style={{ color: highlight ? LANDING.pine : LANDING.text }}
                         >
-                          <span
-                            className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full"
-                            style={{ background: LANDING.green100 }}
-                            aria-hidden
-                          >
-                            <Check className="h-3 w-3" strokeWidth={3} style={{ color: LANDING.green700 }} />
-                          </span>
+                          <Check className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={3} style={{ color: highlight ? LANDING.pine : LANDING.action }} aria-hidden />
                           <span className="min-w-0 break-words">{f}</span>
                         </li>
                       ))}
@@ -159,8 +139,8 @@ const Plans: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => setExpanded((prev) => ({ ...prev, [p.code]: true }))}
-                            className="min-h-[32px] text-[13px] font-semibold underline-offset-2 hover:underline"
-                            style={{ color: LANDING.green700 }}
+                            className="min-h-[44px] text-[13px] font-semibold underline-offset-2 hover:underline"
+                            style={{ color: highlight ? LANDING.pine : LANDING.action }}
                           >
                             Ver mais {hiddenCount} {hiddenCount === 1 ? 'recurso' : 'recursos'}
                           </button>
@@ -170,18 +150,11 @@ const Plans: React.FC = () => {
                     <div className="col-span-2 row-start-3 sm:col-span-1 sm:col-start-3 sm:row-start-2 md:mt-auto md:pt-6">
                       <Link
                         to="/register"
-                        className="inline-flex min-h-[44px] w-full items-center justify-center whitespace-nowrap rounded-full px-5 text-center text-sm font-semibold no-underline transition-colors lg:px-3 lg:text-[13px] xl:px-5 xl:text-sm"
-                        style={
+                        className={`inline-flex min-h-[48px] w-full items-center justify-center whitespace-nowrap rounded-full border-[1.5px] px-5 text-center text-[15px] font-bold no-underline transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#004831] lg:px-3 ${
                           highlight
-                            ? { background: LANDING.green900, color: '#ffffff', border: `1px solid ${LANDING.green900}` }
-                            : { background: LANDING.surface, color: LANDING.ink, border: `1px solid ${LANDING.line}` }
-                        }
-                        onMouseEnter={(e) => {
-                          e.currentTarget.style.background = highlight ? LANDING.green800 : LANDING.green50;
-                        }}
-                        onMouseLeave={(e) => {
-                          e.currentTarget.style.background = highlight ? LANDING.green900 : LANDING.surface;
-                        }}
+                            ? 'border-[#004831] bg-[#004831] text-white hover:bg-[#002f25]'
+                            : 'border-[#007741] bg-white text-[#004831] hover:bg-[#ecfff1]'
+                        }`}
                       >
                         {planCta(p)}
                       </Link>
