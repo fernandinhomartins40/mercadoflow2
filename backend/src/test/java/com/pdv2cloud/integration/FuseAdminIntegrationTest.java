@@ -126,6 +126,35 @@ class FuseAdminIntegrationTest {
     }
 
     @Test
+    void catalogoListaFiltraEOrdena() throws Exception {
+        String marca = "marca" + UUID.randomUUID().toString().substring(0, 8);
+        for (int i = 0; i < 3; i++) {
+            UUID produto = UUID.randomUUID();
+            jdbc.update("insert into products (id, name, brand, identity_type, created_at) values (?, ?, ?, 'GTIN', now())", produto, "Produto " + i, marca);
+            jdbc.update("insert into product_enrichments (id, product_id, provider, brand, canonical_name, fetched_at) values (?, ?, 'TESTE', ?, ?, now() - make_interval(days => ?))",
+                UUID.randomUUID(), produto, marca, "Produto " + i, i);
+        }
+        String base = "/internal/super-admin/catalog/products?size=2&brand=" + marca;
+        JsonNode p1 = ok("GET", base, null);
+        assertThat(p1.get("content").findValuesAsText("canonicalName")).containsExactly("Produto 0", "Produto 1");
+        assertThat(p1.toString()).contains("\"totalElements\":3");
+        assertThat(ok("GET", base + "&page=1", null).get("content").findValuesAsText("canonicalName")).containsExactly("Produto 2");
+        assertThat(ok("GET", base + "&provider=outro", null).get("content")).isEmpty();
+        assertThat(ok("GET", base + "&provider=teste", null).get("content")).hasSize(2);
+    }
+
+    @Test
+    void precosPorEstadoComESemFonte() throws Exception {
+        String gtin = "7891000100103";
+        ok("POST", "/internal/state-prices/import", Map.of("provider", "FONTE_TESTE", "name", "Fonte de teste", "stateCode", "PR",
+            "observations", java.util.List.of(Map.of("productName", "Leite de teste", "gtin", gtin, "price", 5.5, "observedState", "PR", "observedCity", "Curitiba", "observedStore", "Loja"))));
+        for (String filtro : new String[] {"", "?provider=", "?provider=FONTE_TESTE", "?provider=fonte_teste&state=pr"}) {
+            assertThat(ok("GET", "/internal/state-prices/products" + filtro, null).get("content")).as(filtro).hasSize(1);
+        }
+        assertThat(ok("GET", "/internal/state-prices/products?provider=OUTRA", null).get("content")).isEmpty();
+    }
+
+    @Test
     void portaFechadaParaOResto() throws Exception {
         assertThat(chamar("POST", "/internal/super-admin/auth/login", Map.of()).statusCode()).isEqualTo(404);
         assertThat(chamar("GET", "/internal/markets/" + mercado, null).statusCode()).isEqualTo(404);
