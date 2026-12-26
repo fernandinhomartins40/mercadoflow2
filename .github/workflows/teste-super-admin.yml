@@ -1,0 +1,56 @@
+name: Teste super admin (temporario, nao publica)
+'on':
+  push:
+    branches:
+    - feat/fuse-super-admin
+permissions:
+  contents: read
+jobs:
+  validate-migrations:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+    - name: Verificar migrações já aplicadas
+      run: "set -euo pipefail\nDIR=backend/src/main/resources/db/migration\n\n# No\
+        \ primeiro commit do repo não há anterior com que comparar.\nif ! git rev-parse\
+        \ HEAD~1 >/dev/null 2>&1; then\n  echo \"Sem commit anterior; nada a verificar.\"\
+        \n  exit 0\nfi\n\nalteradas=$(git diff --name-only --diff-filter=MD HEAD~1\
+        \ HEAD -- \"$DIR\" || true)\n\nif [ -z \"$alteradas\" ]; then\n  echo \"Nenhuma\
+        \ migração existente foi alterada.\"\n  exit 0\nfi\n\n# Válvula de escape\
+        \ para o caso legítimo: reverter uma migração ao\n# conteúdo original é justamente\
+        \ como se conserta um checksum já\n# quebrado. Sem isto, a regra impediria\
+        \ o próprio conserto.\nif git log -1 --pretty=%B | grep -qiE '\\[migracao-revertida\\\
+        ]'; then\n  echo \"AVISO: migração alterada, liberada por [migracao-revertida]\
+        \ na mensagem do commit:\"\n  echo \"$alteradas\" | sed 's/^/  - /'\n  echo\
+        \ \"Confirme que o conteúdo voltou ao que está aplicado em produção.\"\n \
+        \ exit 0\nfi\n\necho \"ERRO: migração já versionada foi alterada ou removida:\"\
+        \necho \"$alteradas\" | sed 's/^/  - /'\necho\necho \"O Flyway valida o checksum\
+        \ de cada migração aplicada e se recusa\"\necho \"a iniciar quando ele muda.\
+        \ Para corrigir o efeito de uma migração\"\necho \"já aplicada, crie uma nova\
+        \ versão em vez de editar a antiga.\"\necho\necho \"Se esta mudança RESTAURA\
+        \ uma migração ao conteúdo já aplicado,\"\necho \"inclua [migracao-revertida]\
+        \ na mensagem do commit.\"\nexit 1\n"
+  test-backend:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: '17'
+        cache: maven
+    - name: Testes do backend
+      working-directory: backend
+      run: mvn -B -q test
+    needs:
+    - validate-migrations
+  test-deploy-script:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: Testar a volta automatica do deploy-web.sh
+      run: bash deploy/testes/deploy-web-rollback.test.sh
