@@ -17,52 +17,50 @@ public interface ProductEnrichmentRepository extends JpaRepository<ProductEnrich
     List<ProductEnrichment> findAllByProduct_EanInOrderByFetchedAtDesc(Collection<String> eans);
     Optional<ProductEnrichment> findTopByImageStorageKeyOrderByFetchedAtDesc(String imageStorageKey);
 
+    // Cada produto tem uma ficha só (uk_product_enrichments_product, V19): sem
+    // "distinct on", a página sai do índice por data em vez de ordenar o catálogo inteiro.
     @Query(
         value = """
-            select latest.*
-            from (
-                select distinct on (pe.product_id) pe.*
-                from product_enrichments pe
-                join products p on p.id = pe.product_id
-                where (:provider = '' or lower(pe.provider) = :provider)
+            select pe.*
+            from product_enrichments pe
+            join products p on p.id = pe.product_id
+            where (:provider = '' or lower(pe.provider) = :provider)
+              and (
+                :brandPattern = ''
+                or lower(coalesce(pe.brand, '')) like :brandPattern
+                or lower(coalesce(p.brand, '')) like :brandPattern
+              )
+              and (
+                :categoryPattern = ''
+                or lower(coalesce(pe.category, '')) like :categoryPattern
+                or lower(coalesce(p.category, '')) like :categoryPattern
+              )
+              and (
+                :imageStatus = ''
+                or (
+                  :imageStatus = 'WITH_IMAGE'
                   and (
-                    :brandPattern = ''
-                    or lower(coalesce(pe.brand, '')) like :brandPattern
-                    or lower(coalesce(p.brand, '')) like :brandPattern
+                    coalesce(pe.image_storage_key, '') <> ''
+                    or coalesce(pe.image_url, '') <> ''
                   )
-                  and (
-                    :categoryPattern = ''
-                    or lower(coalesce(pe.category, '')) like :categoryPattern
-                    or lower(coalesce(p.category, '')) like :categoryPattern
-                  )
-                  and (
-                    :imageStatus = ''
-                    or (
-                      :imageStatus = 'WITH_IMAGE'
-                      and (
-                        coalesce(pe.image_storage_key, '') <> ''
-                        or coalesce(pe.image_url, '') <> ''
-                      )
-                    )
-                    or (
-                      :imageStatus = 'WITHOUT_IMAGE'
-                      and coalesce(pe.image_storage_key, '') = ''
-                      and coalesce(pe.image_url, '') = ''
-                    )
-                  )
-                  and (
-                    :searchPattern = ''
-                    or lower(coalesce(pe.canonical_name, '')) like :searchPattern
-                    or lower(coalesce(pe.brand, '')) like :searchPattern
-                    or lower(coalesce(p.name, '')) like :searchPattern
-                    or lower(coalesce(p.ean, '')) like :searchPattern
-                  )
-                order by pe.product_id, pe.fetched_at desc, pe.id desc
-            ) latest
-            order by latest.fetched_at desc, latest.id desc
+                )
+                or (
+                  :imageStatus = 'WITHOUT_IMAGE'
+                  and coalesce(pe.image_storage_key, '') = ''
+                  and coalesce(pe.image_url, '') = ''
+                )
+              )
+              and (
+                :searchPattern = ''
+                or lower(coalesce(pe.canonical_name, '')) like :searchPattern
+                or lower(coalesce(pe.brand, '')) like :searchPattern
+                or lower(coalesce(p.name, '')) like :searchPattern
+                or lower(coalesce(p.ean, '')) like :searchPattern
+              )
+            order by pe.fetched_at desc, pe.id desc
             """,
         countQuery = """
-            select count(distinct pe.product_id)
+            select count(*)
             from product_enrichments pe
             join products p on p.id = pe.product_id
             where (:provider = '' or lower(pe.provider) = :provider)

@@ -89,6 +89,12 @@ AI_ENCRYPTION_KEY="${AI_ENCRYPTION_KEY:-}"
 # Token de servico dos coletores de catalogo (SEG-08): substitui o login do
 # superadmin nas rotas de catalogo. Gerado uma vez e preservado do .env.
 CATALOG_SERVICE_TOKEN="${CATALOG_SERVICE_TOKEN:-}"
+# Chave da porta do Fuse Control (painel do dono). So existe no .env do servidor,
+# que este script reescreve a cada deploy: por isso e lida daqui antes.
+FUSE_ADMIN_KEY="${FUSE_ADMIN_KEY:-}"
+if [[ -z "$FUSE_ADMIN_KEY" && -f "${APP_DIR:-.}/.env" ]]; then
+  FUSE_ADMIN_KEY="$(sed -n 's/^FUSE_ADMIN_KEY=//p' "${APP_DIR:-.}/.env" | head -n 1)"
+fi
 DOCKER_CLEANUP_ENABLED="${DOCKER_CLEANUP_ENABLED:-true}"
 DOCKER_CLEANUP_PROJECT_CONTAINERS="${DOCKER_CLEANUP_PROJECT_CONTAINERS:-true}"
 DOCKER_CLEANUP_DANGLING_IMAGES="${DOCKER_CLEANUP_DANGLING_IMAGES:-true}"
@@ -334,6 +340,7 @@ TEST_ADMIN_PASSWORD=${TEST_ADMIN_PASSWORD}
 TEST_SUPER_ADMIN_PASSWORD=${TEST_SUPER_ADMIN_PASSWORD}
 AI_ENCRYPTION_KEY=${AI_ENCRYPTION_KEY}
 CATALOG_SERVICE_TOKEN=${CATALOG_SERVICE_TOKEN}
+FUSE_ADMIN_KEY=${FUSE_ADMIN_KEY}
 MERCADOFLOW_POSTGRES_VOLUME=${POSTGRES_VOLUME_NAME}
 BUILD_TIMESTAMP=$(date +%s)
 EOF

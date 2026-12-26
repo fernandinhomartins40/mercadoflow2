@@ -88,7 +88,8 @@ public class StatePriceService {
     ) {
         String normalizedSearch = buildSearchPattern(search);
         String normalizedState = normalizeState(state);
-        String normalizedProvider = normalizeProvider(provider);
+        // Filtro opcional: vazio traz todas as fontes; a consulta compara em minúsculas.
+        String normalizedProvider = cleanText(provider, "").toLowerCase(Locale.ROOT);
 
         Page<UUID> idsPage = observationRepository.findComparableProductIds(
             normalizedProvider,
