@@ -82,8 +82,39 @@ public class RecebimentoAgent implements CopilotAgent {
     @Override
     public Map<String, Object> execute(UUID marketId, Map<String, Object> payload, String actor) {
         String message = String.valueOf(payload.getOrDefault("mensagem", ""));
+        if (sendFromStore(marketId, payload, message, actor)) {
+            return Map.of("mensagem", message, "enviadaPelaLoja", true);
+        }
         return Map.of("whatsappUrl", "https://wa.me/?text=" + URLEncoder.encode(message, StandardCharsets.UTF_8).replace("+", "%20"),
             "mensagem", message);
+    }
+
+    private com.pdv2cloud.service.whatsapp.StoreWhatsAppService store;
+    private com.pdv2cloud.service.whatsapp.WhatsAppOutbox outbox;
+
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    void setStoreWhatsApp(com.pdv2cloud.service.whatsapp.StoreWhatsAppService store, com.pdv2cloud.service.whatsapp.WhatsAppOutbox outbox) {
+        this.store = store;
+        this.outbox = outbox;
+    }
+
+    /** Com o WhatsApp da loja conectado e o fornecedor com telefone, a mensagem aprovada sai sozinha. */
+    private boolean sendFromStore(UUID marketId, Map<String, Object> payload, String message, String actor) {
+        if (store == null || payload.get("checkId") == null || message.isBlank() || !store.connected(marketId)) {
+            return false;
+        }
+        UUID checkId = UUID.fromString(String.valueOf(payload.get("checkId")));
+        List<Map<String, Object>> s = jdbc.queryForList("select coalesce(nullif(s.nome_fantasia, ''), s.razao_social) as name, s.telefone "
+            + "from confere_checks c join nfe_documents d on d.id = c.document_id "
+            + "join suppliers s on s.market_id = c.market_id "
+            + "and regexp_replace(s.cnpj, '\\D', '', 'g') = regexp_replace(d.emitter_cnpj, '\\D', '', 'g') "
+            + "where c.market_id = :m and c.id = :c limit 1", Map.of("m", marketId, "c", checkId));
+        String phone = s.isEmpty() ? null : com.pdv2cloud.service.whatsapp.Phones.brazilian((String) s.get(0).get("telefone"));
+        if (phone == null) {
+            return false;
+        }
+        outbox.enqueue(marketId, "RECEBIMENTO", checkId, phone, (String) s.get(0).get("name"), message, actor);
+        return true;
     }
 
     /** Mesmo formato do texto que o Confere já monta para o WhatsApp. */

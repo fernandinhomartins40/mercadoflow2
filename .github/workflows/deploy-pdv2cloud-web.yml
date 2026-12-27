@@ -8,6 +8,7 @@ on:
       - 'backend/**'
       - 'frontend/**'
       - 'scripts/**'
+      - 'whatsapp/**'
       - 'docker-compose.vps.yml'
       - 'deploy/**'
       - '.github/workflows/deploy-pdv2cloud-web.yml'
@@ -177,6 +178,44 @@ jobs:
           push: true
           tags: ${{ steps.image.outputs.name }}:sha-${{ github.sha }}
 
+  # Serviço do WhatsApp por QR Code: testes com motor falso e imagem com o motor
+  # em Rust. O cache fica no registro: sem ele, cada compilação leva ~15 minutos.
+  build-whatsapp:
+    needs: validate-migrations
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      image: ${{ steps.image.outputs.name }}
+      digest: ${{ steps.build.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Testes do serviço
+        working-directory: whatsapp
+        run: npm test
+      - uses: docker/setup-buildx-action@v3
+      - id: image
+        name: Define immutable GHCR repository
+        run: echo "name=ghcr.io/$(printf '%s' '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')/mercadoflow-whatsapp" >> "$GITHUB_OUTPUT"
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: ./whatsapp
+          cache-from: type=registry,ref=${{ steps.image.outputs.name }}:buildcache
+          cache-to: type=registry,mode=max,ref=${{ steps.image.outputs.name }}:buildcache
+          push: true
+          tags: ${{ steps.image.outputs.name }}:sha-${{ github.sha }}
+
   # O deploy-web.sh volta sozinho para as imagens anteriores quando a nova
   # versao nao fica saudavel. Este teste roda essa volta com docker e curl
   # simulados, antes de qualquer imagem ir para a VPS.
@@ -190,7 +229,7 @@ jobs:
         run: bash deploy/testes/deploy-web-rollback.test.sh
 
   deploy:
-    needs: [build-backend, build-frontend, build-collectors, test-deploy-script]
+    needs: [build-backend, build-frontend, build-collectors, build-whatsapp, test-deploy-script]
     runs-on: ubuntu-latest
     timeout-minutes: 40
     permissions:
@@ -202,6 +241,7 @@ jobs:
       MERCADOFLOW_BACKEND_IMAGE: ${{ needs.build-backend.outputs.image }}@${{ needs.build-backend.outputs.digest }}
       MERCADOFLOW_FRONTEND_IMAGE: ${{ needs.build-frontend.outputs.image }}@${{ needs.build-frontend.outputs.digest }}
       MERCADOFLOW_COLLECTORS_IMAGE: ${{ needs.build-collectors.outputs.image }}@${{ needs.build-collectors.outputs.digest }}
+      MERCADOFLOW_WHATSAPP_IMAGE: ${{ needs.build-whatsapp.outputs.image }}@${{ needs.build-whatsapp.outputs.digest }}
 
     steps:
       - name: Checkout deployment files
@@ -293,6 +333,7 @@ jobs:
             --exclude='pdv2cloud-agent/installer/Output' \
             --exclude='pdv2cloud-agent/installer/Output/**' \
             --exclude='tools' \
+            --exclude='/whatsapp' \
             -e "ssh -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
             ./ root@${VPS_HOST}:${VPS_APP_DIR}/
 
@@ -338,6 +379,7 @@ jobs:
           MERCADOFLOW_BACKEND_IMAGE='${{ env.MERCADOFLOW_BACKEND_IMAGE }}' \
           MERCADOFLOW_FRONTEND_IMAGE='${{ env.MERCADOFLOW_FRONTEND_IMAGE }}' \
           MERCADOFLOW_COLLECTORS_IMAGE='${{ env.MERCADOFLOW_COLLECTORS_IMAGE }}' \
+          MERCADOFLOW_WHATSAPP_IMAGE='${{ env.MERCADOFLOW_WHATSAPP_IMAGE }}' \
           DOCKER_CLEANUP_ENABLED=false \
           DOCKER_CLEANUP_PROJECT_CONTAINERS=false \
           DOCKER_CLEANUP_DANGLING_IMAGES=false \

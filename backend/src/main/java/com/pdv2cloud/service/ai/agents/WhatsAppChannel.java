@@ -33,7 +33,10 @@ import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Service;
 
 /**
- * Canal WhatsApp do Copiloto (Cloud API oficial da Meta).
+ * Canal WhatsApp do Copiloto. O caminho principal é o WhatsApp da própria loja,
+ * conectado por QR Code ({@link com.pdv2cloud.service.whatsapp.StoreWhatsAppService}):
+ * o aviso é texto livre e o dono responde SIM, DEPOIS ou PARAR. Sem ele, vale a
+ * Cloud API oficial da Meta, se estiver configurada no superadmin:
  * <ul>
  *   <li><b>Saída:</b> aviso de decisão e resumo do dia pelo modelo de mensagem
  *       aprovado (corpo {{1}} e botões Aprovar e Depois), só para quem aceitou
@@ -94,6 +97,56 @@ public class WhatsAppChannel implements com.pdv2cloud.service.billing.Notificati
 
     public record Sent(boolean ok, String wamid, String error) {}
 
+    private com.pdv2cloud.service.whatsapp.StoreWhatsAppService store;
+    private com.pdv2cloud.service.whatsapp.WhatsAppGateway gateway;
+
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    void setStoreWhatsApp(com.pdv2cloud.service.whatsapp.StoreWhatsAppService store, com.pdv2cloud.service.whatsapp.WhatsAppGateway gateway) {
+        this.store = store;
+        this.gateway = gateway;
+    }
+
+    private boolean viaStore(UUID marketId) {
+        return store != null && store.connected(marketId);
+    }
+
+    /**
+     * Envia pelo WhatsApp da loja. Sem portão de IA nem crédito: não custa nada
+     * à plataforma. A chave impede o mesmo aviso de sair duas vezes.
+     */
+    private Sent sendFromStore(UUID marketId, String key, String phone, String text, UUID decisionId, String kind) {
+        // Falha definitiva (número errado, sem WhatsApp) não é tentada de novo a cada 5 minutos.
+        Integer failed = jdbc.queryForObject("select count(*) from ai_whatsapp_messages where market_id = :m and phone = :p "
+            + "and status = 'FALHOU' and kind <> 'RESPOSTA' and created_at > now() - interval '6 hours'", Map.of("m", marketId, "p", phone), Integer.class);
+        if (failed != null && failed > 0) {
+            return new Sent(false, null, "falhou há pouco");
+        }
+        com.pdv2cloud.service.whatsapp.WhatsAppGateway.Result r = gateway.send(marketId, key, phone, text, true, false);
+        // "Incerto" conta como enviado: repetir poderia mandar duas vezes.
+        Sent s = new Sent(r.ok() || r.uncertain(), r.wamid(), r.message());
+        if (s.ok() || !r.retry()) {
+            record(marketId, "OUT", phone, decisionId, kind, s);
+        }
+        return s;
+    }
+
+    /** Número curto da decisão, para o dono responder "SIM 47" sem ambiguidade. */
+    static int code(UUID decisionId) {
+        return 10 + Math.floorMod(decisionId.hashCode(), 90);
+    }
+
+    private String storeText(UUID marketId, String text, UUID decisionId, String kind) {
+        StringBuilder sb = new StringBuilder(text);
+        if (decisionId != null && !jdbc.queryForList("select id from ai_decisions where market_id = :m and id = :d and status = 'PENDENTE'",
+            Map.of("m", marketId, "d", decisionId), UUID.class).isEmpty()) {
+            sb.append("\n\nPara aprovar, responda *SIM ").append(code(decisionId)).append("*. Para deixar para mais tarde, *DEPOIS*.");
+        }
+        if ("RESUMO".equals(kind)) {
+            sb.append("\n\nPara não receber mais avisos, responda PARAR.");
+        }
+        return sb.toString();
+    }
+
     // ── Saída ─────────────────────────────────────────────────────────────
 
     /** Rodada do job: resumo do dia (uma vez) e avisos novos, respeitando aceite e silêncio. */
@@ -147,6 +200,11 @@ public class WhatsAppChannel implements com.pdv2cloud.service.billing.Notificati
 
     /** Envia pelo modelo aprovado. Botões: Aprovar (payload com a decisão) e Depois. */
     Sent send(UUID marketId, String phone, String text, UUID decisionId, String kind) {
+        if (viaStore(marketId)) {
+            String key = decisionId != null && !"RESUMO".equals(kind) ? "aviso:" + decisionId
+                : kind.toLowerCase() + ":" + LocalDate.now(CopilotSettingsService.ZONE) + ":" + Integer.toHexString(text.hashCode());
+            return sendFromStore(marketId, key, phone, storeText(marketId, text, decisionId, kind), decisionId, kind);
+        }
         AiGate.Decision g = gate.decide(marketId, TASK);
         if (!g.allowed()) {
             return new Sent(false, null, g.reason().name());
@@ -189,6 +247,10 @@ public class WhatsAppChannel implements com.pdv2cloud.service.billing.Notificati
         if (!prefs.whatsappOptIn() || prefs.whatsappPhone() == null
             || CopilotSettingsService.quiet(prefs, LocalTime.now(CopilotSettingsService.ZONE))) {
             return false;
+        }
+        if (viaStore(marketId)) {
+            return sendFromStore(marketId, "conta:" + LocalDate.now(CopilotSettingsService.ZONE) + ":" + Integer.toHexString(text.hashCode()),
+                prefs.whatsappPhone(), text, null, "AVISO").ok();
         }
         Optional<AiPlatformConfig.Key> key = platform.key("WHATSAPP");
         if (key.isEmpty() || key.get().defaultModel() == null || key.get().defaultModel().isBlank()) {
@@ -316,9 +378,8 @@ public class WhatsAppChannel implements com.pdv2cloud.service.billing.Notificati
             Map.of("p", from), UUID.class);
         UUID logMarket = markets.get(0);
         record(logMarket, "IN", from, null, payload != null ? "BOTAO" : "TEXTO", new Sent(true, null, null));
-        String normalized = text == null ? "" : java.text.Normalizer.normalize(text.toLowerCase().trim(), java.text.Normalizer.Form.NFD)
-            .replaceAll("\\p{M}", "");
-        if (normalized.matches("(parar|pare|sair|cancelar|stop|descadastrar)\\W*")) {
+        String normalized = normalize(text);
+        if (normalized.matches(STOP)) {
             // Revogação (S7): grava a data e mantém o último aceite como prova.
             jdbc.update("update ai_copilot_prefs set whatsapp_opt_in = false, whatsapp_opt_out_at = now(), updated_at = now(), "
                 + "updated_by = 'whatsapp' where whatsapp_phone = :p and whatsapp_opt_in", Map.of("p", from));
@@ -376,6 +437,82 @@ public class WhatsAppChannel implements com.pdv2cloud.service.billing.Notificati
         }
     }
 
+    /** Resposta do dono que chegou no WhatsApp da loja conectado por QR Code. */
+    public void inboundFromStore(UUID marketId, String from, String text, String messageId) {
+        CopilotSettingsService.Prefs prefs = settings.prefs(marketId);
+        if (!from.equals(prefs.whatsappPhone()) || messageId.isBlank()) {
+            return;
+        }
+        // O serviço repete o aviso quando não recebe a nossa resposta: a mesma mensagem só vale uma vez.
+        Integer seen = jdbc.queryForObject("select count(*) from ai_whatsapp_messages where market_id = :m and direction = 'IN' and wamid = :w",
+            Map.of("m", marketId, "w", messageId), Integer.class);
+        if (seen != null && seen > 0) {
+            return;
+        }
+        record(marketId, "IN", from, null, "TEXTO", new Sent(true, messageId, null));
+        String said = normalize(text);
+        if (said.matches(STOP)) {
+            jdbc.update("update ai_copilot_prefs set whatsapp_opt_in = false, whatsapp_opt_out_at = now(), updated_at = now(), "
+                + "updated_by = 'whatsapp' where market_id = :m and whatsapp_opt_in", Map.of("m", marketId));
+            replyFromStore(marketId, from, messageId, "Pronto: você não vai mais receber avisos do MercadoFlow no WhatsApp. Para voltar, ative em Decidir, na aba Como o Tino trabalha.");
+            return;
+        }
+        if (!prefs.whatsappOptIn()) {
+            return;
+        }
+        if (said.matches("(depois|mais tarde|agora nao)\\W*")) {
+            replyFromStore(marketId, from, messageId, "Combinado. Fica na sua fila do Decidir para quando você quiser ver.");
+            return;
+        }
+        java.util.regex.Matcher yes = YES.matcher(said);
+        if (!yes.matches()) {
+            // Silêncio de propósito: pode ser a mensagem automática de ausência do dono, e responder criaria um pingue-pongue.
+            return;
+        }
+        List<Map<String, Object>> open = jdbc.queryForList("select d.id, d.title from ai_decisions d where d.market_id = :m and d.status = 'PENDENTE' "
+            + "and exists (select 1 from ai_whatsapp_messages w where w.market_id = d.market_id and w.decision_id = d.id "
+            + "and w.direction = 'OUT' and w.status = 'ENVIADA' and w.created_at > now() - interval '7 days') order by d.created_at",
+            Map.of("m", marketId));
+        if (yes.group("code") != null) {
+            int code = Integer.parseInt(yes.group("code"));
+            open = open.stream().filter(d -> code((UUID) d.get("id")) == code).toList();
+        }
+        if (open.isEmpty()) {
+            replyFromStore(marketId, from, messageId, "Não há nada esperando a sua aprovação com essa resposta.");
+            return;
+        }
+        if (open.size() > 1) {
+            StringBuilder sb = new StringBuilder("Tem mais de um aviso esperando. Qual você aprova?");
+            open.stream().limit(5).forEach(d -> sb.append("\n• *SIM ").append(code((UUID) d.get("id"))).append("*: ").append(d.get("title")));
+            replyFromStore(marketId, from, messageId, yes.group("code") != null
+                ? "Dois avisos têm esse mesmo número. Abra o Decidir no MercadoFlow para escolher." : sb.toString());
+            return;
+        }
+        String answer;
+        try {
+            answer = confirmation(decisions.approve(marketId, (UUID) open.get(0).get("id"), "whatsapp:+" + from));
+        } catch (IllegalStateException e) {
+            answer = e.getMessage();
+        } catch (IllegalArgumentException e) {
+            answer = "Falta informação para aprovar por aqui. " + e.getMessage() + " Abra o Decidir no MercadoFlow.";
+        }
+        replyFromStore(marketId, from, messageId, answer);
+    }
+
+    private void replyFromStore(UUID marketId, String phone, String messageId, String text) {
+        com.pdv2cloud.service.whatsapp.WhatsAppGateway.Result r = gateway.send(marketId, "resposta:" + Integer.toHexString(messageId.hashCode())
+            + ":" + Integer.toHexString(text.hashCode()), phone, text, true, true);
+        record(marketId, "OUT", phone, null, "RESPOSTA", new Sent(r.ok() || r.uncertain(), r.wamid(), r.message()));
+    }
+
+    static final String STOP = "(parar|pare|sair|cancelar|stop|descadastrar)\\W*";
+    static final java.util.regex.Pattern YES = java.util.regex.Pattern.compile(
+        "(aprova|aprovado|aprovo|sim|pode|pode fazer|ok)\\W*(?<code>\\d{2})?\\W*");
+
+    static String normalize(String text) {
+        return text == null ? "" : java.text.Normalizer.normalize(text.toLowerCase().trim(), java.text.Normalizer.Form.NFD).replaceAll("\\p{M}", "");
+    }
+
     static String confirmation(DecisionService.Decision d) {
         Map<String, Object> r = d.result() == null ? Map.of() : d.result();
         StringBuilder sb = new StringBuilder("Aprovado: ").append(d.title()).append('.');
@@ -383,7 +520,9 @@ public class WhatsAppChannel implements com.pdv2cloud.service.billing.Notificati
             sb.append(' ').append(n.intValue()).append(n.intValue() == 1 ? " item foi" : " itens foram")
                 .append(" para o rascunho de pedido. Revise no MercadoFlow antes de enviar ao fornecedor.");
         }
-        if (r.get("mensagem") != null) {
+        if (Boolean.TRUE.equals(r.get("enviadaPelaLoja"))) {
+            sb.append(" A mensagem está saindo para o fornecedor pelo WhatsApp da loja.");
+        } else if (r.get("mensagem") != null) {
             sb.append(" Mensagem para encaminhar ao fornecedor:\n\n").append(r.get("mensagem"));
         }
         if (!Boolean.TRUE.equals(r.get("executado"))) {

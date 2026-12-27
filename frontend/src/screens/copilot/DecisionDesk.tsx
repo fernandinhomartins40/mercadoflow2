@@ -304,6 +304,7 @@ const DecisionDesk: React.FC<{
               {view.result.aceitas} {view.result.aceitas === 1 ? 'sugestão aceita' : 'sugestões aceitas'}: o resultado é medido em 30 dias.
               {view.result.encarteUrl && <>{' '}<Link to={view.result.encarteUrl}>Abrir o rascunho do encarte</Link></>}
             </>}
+            {view.status === 'APROVADA' && view.result?.enviadaPelaLoja && <>A mensagem está saindo para o fornecedor pelo WhatsApp da loja. Se não sair, você recebe um aviso.</>}
             {view.status === 'APROVADA' && view.result?.whatsappUrl && <>
               Mensagem pronta. <a href={view.result.whatsappUrl} target="_blank" rel="noopener noreferrer">Abrir no WhatsApp de novo</a>
             </>}

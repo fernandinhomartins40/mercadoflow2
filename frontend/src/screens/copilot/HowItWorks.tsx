@@ -6,6 +6,8 @@ import {
   copilotAgentsService, mcpService, type AutonomyConfig, type CopilotAgentSettings, type CopilotLesson, type CopilotPrefs, type McpKeyRow,
 } from '../../services/aiPlatform.service';
 import { AGENT, apiError, when } from './shared';
+import { useAuth } from '../../context/AuthContext';
+import StoreWhatsAppCard from '../../components/whatsapp/StoreWhatsAppCard';
 
 /** "Como o Tino trabalha" (aba do Decidir): até onde cada agente vai, silêncio, WhatsApp, integrações e o que a loja aprendeu. */
 
@@ -135,7 +137,7 @@ const QuietCard: React.FC<{ marketId: string; prefs: CopilotPrefs }> = ({ market
 };
 
 /** Versão do texto do aviso abaixo (S7). Mudou o texto? Suba aqui e em CopilotSettingsService.WHATSAPP_CONSENT_VERSION. */
-const WHATSAPP_CONSENT_VERSION = '2026-10-22';
+const WHATSAPP_CONSENT_VERSION = '2026-12-27';
 
 const fmtDate = (iso?: string | null) => {
   if (!iso) return null;
@@ -162,17 +164,18 @@ const WhatsAppCard: React.FC<{ marketId: string; prefs: CopilotPrefs; onSaved: (
   return (
     <Card as="section">
       <form onSubmit={save} className="fx-stack" aria-labelledby="whatsapp-titulo">
-        <PanelTitle icon={MessageCircle} title={<span id="whatsapp-titulo">Avisos no WhatsApp</span>}
-          sub="O resumo do dia e os avisos chegam no seu WhatsApp, com o botão Aprovar." />
+        <PanelTitle icon={MessageCircle} title={<span id="whatsapp-titulo">Avisos no seu WhatsApp</span>}
+          sub="O resumo do dia e os avisos chegam no seu celular, e você aprova respondendo SIM." />
         <label className="fx-field">Número com DDD
           <input value={phone} onChange={(e) => setPhone(e.target.value)} inputMode="tel" placeholder="(11) 98765-4321" maxLength={20} />
         </label>
+        <p className="fx-muted" style={{ margin: 0, fontSize: 14 }}>Os avisos saem do WhatsApp da loja, conectado acima. Use o seu número pessoal: se for o mesmo da loja, a mensagem cai na conversa com você mesmo e o celular não toca.</p>
         <div className="fx-muted" style={{ fontSize: 14 }}>
           <p style={{ margin: 0 }}>O que o MercadoFlow vai mandar para este número:</p>
           <ul style={{ margin: '4px 0 0', paddingLeft: 20 }}>
             <li>o resumo do dia da sua loja (vendas e o que merece atenção);</li>
-            <li>avisos do Copiloto, como pedido de compra pronto ou produto acabando, com os botões Aprovar e Depois;</li>
-            <li>a resposta quando você tocar num botão.</li>
+            <li>avisos do Copiloto, como pedido de compra pronto ou produto acabando, para você responder SIM ou DEPOIS;</li>
+            <li>a confirmação do que você respondeu.</li>
           </ul>
           <p style={{ margin: '4px 0 0' }}>Nada de propaganda. Respeitamos o seu horário de silêncio. Para parar, responda PARAR
             ou desmarque aqui. Guardamos a data, o número e o IP deste aceite como prova.</p>
@@ -261,6 +264,7 @@ const HowItWorks: React.FC<{ marketId: string; onAloneChange: (v: boolean) => vo
   const [attempt, setAttempt] = useState(0);
   const [lessons, setLessons] = useState<CopilotLesson[]>([]);
   const [platform, setPlatform] = useState<AutonomyConfig | null>(null);
+  const { role } = useAuth();
   useEffect(() => {
     setLoadError(null);
     copilotAgentsService.agents(marketId).then((r) => { setAgents(r.agentes); setPrefs(r.preferencias); setLessons(r.licoes); setPlatform(r.autonomia); })
@@ -280,6 +284,7 @@ const HowItWorks: React.FC<{ marketId: string; onAloneChange: (v: boolean) => vo
               onSaved={(rows) => { setAgents(rows); onAloneChange(rows.some((x) => x.level === 3)); }} />)}
           </ul>
           <QuietCard marketId={marketId} prefs={prefs} />
+          {role === 'MARKET_OWNER' && <StoreWhatsAppCard marketId={marketId} />}
           <WhatsAppCard marketId={marketId} prefs={prefs} onSaved={setPrefs} />
           <Card aria-labelledby="licoes">
             <h2 id="licoes" className="fx-section-title" style={{ fontSize: 18 }}>O que a loja já aprendeu</h2>

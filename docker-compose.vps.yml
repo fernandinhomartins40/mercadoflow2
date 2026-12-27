@@ -111,6 +111,8 @@ services:
       # Cifra as chaves de IA que os clientes cadastram (BYOK). Ausente = BYOK
       # desabilitado com aviso na tela; todo o resto do produto segue igual.
       - AI_ENCRYPTION_KEY=${AI_ENCRYPTION_KEY:-}
+      # WhatsApp da loja por QR Code (servico mercadoflow-whatsapp). Vazio = desligado.
+      - WHATSAPP_SERVICE_TOKEN=${WHATSAPP_SERVICE_TOKEN:-}
     depends_on:
       mercadoflow-postgres:
         condition: service_healthy
@@ -151,6 +153,36 @@ services:
       # marcado healthy no primeiro wget que responde.
       start_period: 600s
 
+  # WhatsApp de cada loja, conectado por QR Code (pasta whatsapp/). Sem porta
+  # publicada: so o backend e o cron falam com ele, pela rede interna.
+  mercadoflow-whatsapp:
+    container_name: mercadoflow-whatsapp
+    image: ${MERCADOFLOW_WHATSAPP_IMAGE:?MERCADOFLOW_WHATSAPP_IMAGE is required}
+    restart: unless-stopped
+    logging: *mercadoflow_logging
+    environment:
+      - WHATSAPP_SERVICE_TOKEN=${WHATSAPP_SERVICE_TOKEN:-}
+      - WHATSAPP_CALLBACK_URL=http://mercadoflow-backend:8080/api/v1/public/whatsapp/session
+      - WHATSAPP_MAX_SESSIONS=${WHATSAPP_MAX_SESSIONS:-15}
+    # As chaves dos aparelhos conectados: apagar este volume desconecta as lojas.
+    volumes:
+      - mercadoflow_whatsapp_data:/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 512m
+    memswap_limit: 512m
+    cpus: 0.5
+    cpu_shares: 512
+    stop_grace_period: 20s
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8090/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
   mercadoflow-frontend:
     container_name: mercadoflow-frontend
     restart: unless-stopped
@@ -187,6 +219,8 @@ services:
       # O container de jobs tambem precisa: e ele quem interpreta as
       # oportunidades no batch noturno, decifrando a chave de cada mercado.
       - AI_ENCRYPTION_KEY=${AI_ENCRYPTION_KEY:-}
+      # WhatsApp da loja por QR Code (servico mercadoflow-whatsapp). Vazio = desligado.
+      - WHATSAPP_SERVICE_TOKEN=${WHATSAPP_SERVICE_TOKEN:-}
       # Cobrancas mensais geradas pelos jobs (faturas da industria, renovacoes).
       - ASAAS_API_KEY=${ASAAS_API_KEY:-}
       # Reparo de fotos do catalogo (CatalogImageRepairJob e @Profile("jobs")):
@@ -316,3 +350,4 @@ volumes:
   mercadoflow_postgres_data:
     external: true
     name: ${MERCADOFLOW_POSTGRES_VOLUME:-mercadoflow-web_mercadoflow_postgres_data}
+  mercadoflow_whatsapp_data:

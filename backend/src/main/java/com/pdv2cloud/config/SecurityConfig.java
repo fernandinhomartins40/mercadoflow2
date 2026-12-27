@@ -87,6 +87,9 @@ public class SecurityConfig {
                 // cadastrado e cada mensagem exige a assinatura HMAC do corpo
                 // (WhatsAppWebhookController / WhatsAppChannel.validSignature).
                 .requestMatchers("/api/v1/public/whatsapp/webhook").permitAll()
+                // Avisos do serviço mercadoflow-whatsapp (QR Code): assinatura HMAC com
+                // hora, conferida em WhatsAppSessionWebhookController.
+                .requestMatchers(HttpMethod.POST, "/api/v1/public/whatsapp/session").permitAll()
                 // Avisos de pagamento do Asaas: o token cadastrado no Asaas vem no header
                 // asaas-access-token e é conferido em AsaasWebhookController.
                 .requestMatchers(HttpMethod.POST, "/api/v1/public/asaas/webhook").permitAll()

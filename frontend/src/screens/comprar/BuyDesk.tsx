@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { Card, Chip, Forest, PagedList, PanelTitle, StepTrack, Thumb, usePaneFill } from '../../components/flow/Flow';
 import OrderSendOptions from '../../components/orders/OrderSendOptions';
+import OrderDeliveryStatus from '../../components/orders/OrderDeliveryStatus';
 import SupplierPicker, { orderSupplierName } from '../../components/suppliers/SupplierPicker';
 import DecisionFeedback from '../../components/intelligence/DecisionFeedback';
 import { useRecommendationDecision } from '../../hooks/useRecommendationDecision';
@@ -383,6 +384,7 @@ const OrderPanel: React.FC<{
             <>
               <h3>A mercadoria chegou?</h3>
               <small>Registre o que veio. A diferença vira aviso ao fornecedor.</small>
+              <OrderDeliveryStatus marketId={marketId} orderId={order.id} onDark />
               <div className="fx-actions" style={{ marginTop: 14 }}>
                 <button type="button" className="fx-btn dark" onClick={() => onReceive(order)}><PackageCheck aria-hidden="true" />Registrar entrega</button>
                 <button type="button" className="fx-btn ghost" onClick={() => onOpen(order)}><ExternalLink aria-hidden="true" />Pedido completo</button>

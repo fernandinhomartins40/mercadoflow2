@@ -67,7 +67,7 @@ public class CopilotSettingsService {
     public record AutonomyConfig(boolean enabled, BigDecimal maxActionCap) {}
 
     /** Versão do texto do aviso de WhatsApp mostrado na tela (S7). Mudou o texto? Suba a versão aqui e na tela. */
-    public static final String WHATSAPP_CONSENT_VERSION = "2026-10-22";
+    public static final String WHATSAPP_CONSENT_VERSION = "2026-12-27";
 
     public record Prefs(LocalTime quietStart, LocalTime quietEnd, String whatsappPhone, boolean whatsappOptIn,
                         java.time.LocalDateTime whatsappOptInAt, java.time.LocalDateTime whatsappOptOutAt) {

@@ -39,6 +39,7 @@ PROJECT_NAME="${COMPOSE_PROJECT_NAME:-mercadoflow-web}"
 MERCADOFLOW_BACKEND_IMAGE="${MERCADOFLOW_BACKEND_IMAGE:-}"
 MERCADOFLOW_FRONTEND_IMAGE="${MERCADOFLOW_FRONTEND_IMAGE:-}"
 MERCADOFLOW_COLLECTORS_IMAGE="${MERCADOFLOW_COLLECTORS_IMAGE:-}"
+MERCADOFLOW_WHATSAPP_IMAGE="${MERCADOFLOW_WHATSAPP_IMAGE:-}"
 POSTGRES_VOLUME_NAME="${MERCADOFLOW_POSTGRES_VOLUME:-${PROJECT_NAME}_mercadoflow_postgres_data}"
 HEALTH_URL="${HEALTH_URL:-http://127.0.0.1:3300/health}"
 HEALTH_ATTEMPTS="${HEALTH_ATTEMPTS:-24}"
@@ -52,6 +53,7 @@ APP_SERVICES=(
   mercadoflow-nginx
   mercadoflow-catalog-harvester
   mercadoflow-barcode-enricher
+  mercadoflow-whatsapp
 )
 POSTGRES_DB="${POSTGRES_DB:-pdv2cloud}"
 POSTGRES_USER="${POSTGRES_USER:-pdv2cloud}"
@@ -89,6 +91,9 @@ AI_ENCRYPTION_KEY="${AI_ENCRYPTION_KEY:-}"
 # Token de servico dos coletores de catalogo (SEG-08): substitui o login do
 # superadmin nas rotas de catalogo. Gerado uma vez e preservado do .env.
 CATALOG_SERVICE_TOKEN="${CATALOG_SERVICE_TOKEN:-}"
+# Token entre o backend e o servico de WhatsApp (QR Code). Gerado uma vez e
+# preservado do .env.
+WHATSAPP_SERVICE_TOKEN="${WHATSAPP_SERVICE_TOKEN:-}"
 # Chave da porta do Fuse Control (painel do dono). So existe no .env do servidor,
 # que este script reescreve a cada deploy: por isso e lida daqui antes.
 FUSE_ADMIN_KEY="${FUSE_ADMIN_KEY:-}"
@@ -119,7 +124,7 @@ require_file() {
 
 require_runtime_images() {
   local image_name
-  for image_name in "$MERCADOFLOW_BACKEND_IMAGE" "$MERCADOFLOW_FRONTEND_IMAGE" "$MERCADOFLOW_COLLECTORS_IMAGE"; do
+  for image_name in "$MERCADOFLOW_BACKEND_IMAGE" "$MERCADOFLOW_FRONTEND_IMAGE" "$MERCADOFLOW_COLLECTORS_IMAGE" "$MERCADOFLOW_WHATSAPP_IMAGE"; do
     if [[ -z "$image_name" || "$image_name" != ghcr.io/*@sha256:* ]]; then
       echo "ERRO: imagens da aplicacao devem ser referencias imutaveis do GHCR por digest" >&2
       exit 1
@@ -254,6 +259,16 @@ resolve_catalog_service_token() {
   fi
 }
 
+resolve_whatsapp_service_token() {
+  if [[ -z "$WHATSAPP_SERVICE_TOKEN" && -f .env ]]; then
+    WHATSAPP_SERVICE_TOKEN="$(sed -n 's/^WHATSAPP_SERVICE_TOKEN=//p' .env | head -n 1)"
+  fi
+  if [[ -z "$WHATSAPP_SERVICE_TOKEN" ]]; then
+    WHATSAPP_SERVICE_TOKEN="mfwa_$(openssl rand -hex 32)"
+    log "Token do servico de WhatsApp gerado (primeira vez); sera preservado nos proximos deploys"
+  fi
+}
+
 ensure_app_role() {
   # A aplicacao conecta com uma role SEM superuser e SEM bypassrls, para que as
   # policies de row-level security sejam de fato avaliadas. Com a role dona do
@@ -312,6 +327,7 @@ COMPOSE_PROJECT_NAME=${PROJECT_NAME}
 MERCADOFLOW_BACKEND_IMAGE=${MERCADOFLOW_BACKEND_IMAGE}
 MERCADOFLOW_FRONTEND_IMAGE=${MERCADOFLOW_FRONTEND_IMAGE}
 MERCADOFLOW_COLLECTORS_IMAGE=${MERCADOFLOW_COLLECTORS_IMAGE}
+MERCADOFLOW_WHATSAPP_IMAGE=${MERCADOFLOW_WHATSAPP_IMAGE}
 POSTGRES_DB=${POSTGRES_DB}
 POSTGRES_USER=${POSTGRES_USER}
 POSTGRES_PASSWORD=${db_password}
@@ -340,6 +356,7 @@ TEST_ADMIN_PASSWORD=${TEST_ADMIN_PASSWORD}
 TEST_SUPER_ADMIN_PASSWORD=${TEST_SUPER_ADMIN_PASSWORD}
 AI_ENCRYPTION_KEY=${AI_ENCRYPTION_KEY}
 CATALOG_SERVICE_TOKEN=${CATALOG_SERVICE_TOKEN}
+WHATSAPP_SERVICE_TOKEN=${WHATSAPP_SERVICE_TOKEN}
 FUSE_ADMIN_KEY=${FUSE_ADMIN_KEY}
 MERCADOFLOW_POSTGRES_VOLUME=${POSTGRES_VOLUME_NAME}
 BUILD_TIMESTAMP=$(date +%s)
@@ -540,7 +557,8 @@ wait_for_health() {
 
 # Chamada quando a versao nova sobe e nao fica saudavel. Sem isto, a quebrada
 # ficava no ar ate o proximo deploy. Reaproveita o .env novo (segredos e
-# configuracao) e troca so as tres imagens pelas do .env.previous, que guarda as
+# configuracao) e troca so as tres imagens pelas do .env.previous (a do WhatsApp
+# segue a nova: uma falha dela nao derruba o site), que guarda as
 # do deploy anterior. Flyway nao e desfeito: as migrations precisam seguir
 # compativeis com a versao anterior (o Flyway ignora as "futuras" por padrao).
 restore_previous_images() {
@@ -811,6 +829,7 @@ main() {
   resolve_test_users_config
   resolve_ai_config
   resolve_catalog_service_token
+  resolve_whatsapp_service_token
   write_env_file
 
   log "Validando docker compose"
@@ -837,6 +856,7 @@ main() {
   docker pull "$MERCADOFLOW_BACKEND_IMAGE"
   docker pull "$MERCADOFLOW_FRONTEND_IMAGE"
   docker pull "$MERCADOFLOW_COLLECTORS_IMAGE"
+  docker pull "$MERCADOFLOW_WHATSAPP_IMAGE"
 
   # O banco sobe sozinho primeiro: a role de aplicacao precisa existir ANTES de
   # o backend tentar conectar com ela, senao o boot falha com autenticacao

@@ -48,6 +48,7 @@ import org.springframework.transaction.annotation.Transactional;
  *                            não liga mais a ninguém).
  *   ai_whatsapp_messages     apagadas (telefone e conversa).
  *   ai_copilot_prefs         telefone do WhatsApp apagado e opt-in desligado.
+ *   whatsapp_connections     aparelho desconectado e sessão apagada no serviço; linha e fila apagadas.
  *   art_market_brands        apagado (logo, endereço, telefone, WhatsApp da loja).
  *   confere_certificates     apagado (certificado A1 e senha cifrados).
  *   suppliers                e-mail e telefone apagados (contato de vendedor); o fornecedor fica.
@@ -185,8 +186,23 @@ public class AccountAnonymizer {
         }
     }
 
+    private com.pdv2cloud.service.whatsapp.WhatsAppGateway whatsapp;
+
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    void setWhatsapp(com.pdv2cloud.service.whatsapp.WhatsAppGateway whatsapp) {
+        this.whatsapp = whatsapp;
+    }
+
     private void anonymizeStores(List<UUID> stores) {
         Map<String, Object> m = Map.of("m", stores);
+        if (whatsapp != null && whatsapp.enabled()) {
+            for (UUID store : stores) {
+                // Sem confirmação a exclusão para aqui e o job tenta de novo na próxima noite.
+                if (!whatsapp.disconnect(store).reachable()) {
+                    throw new IllegalStateException("O WhatsApp da loja não pôde ser desconectado");
+                }
+            }
+        }
         jdbc.update("update markets set name = 'Loja excluída', address = null, contact_name = null, contact_email = null, "
             + "contact_phone = null, notes = null, account_owner_email = null, branch_label = null, is_active = false, "
             + "updated_at = now() where id in (:m)", m);
@@ -196,7 +212,7 @@ public class AccountAnonymizer {
             + "where market_id in (:m)", m);
         jdbc.update("update suppliers set email = null, telefone = null, updated_at = now() where market_id in (:m)", m);
         jdbc.update("update agent_api_keys set is_active = false where market_id in (:m)", m);
-        for (String table : List.of("ai_whatsapp_messages", "customer_profiles", "market_customer_salts", "art_market_brands",
+        for (String table : List.of("ai_whatsapp_messages", "whatsapp_outbox", "whatsapp_connections", "customer_profiles", "market_customer_salts", "art_market_brands",
                 "confere_certificates", "team_invites", "app_notifications")) {
             // Nomes vêm só desta lista fixa.
             jdbc.update("delete from " + table + " where market_id in (:m)", m);

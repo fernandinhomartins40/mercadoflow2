@@ -37,7 +37,7 @@ const Privacidade: React.FC = () => (
         <li><strong>Vendas do caixa:</strong> as notas fiscais de venda (NFC-e) enviadas pelo agente, com produtos, quantidades, preços, impostos e, quando o consumidor pede CPF na nota, o <strong>CPF ou CNPJ do consumidor</strong>.</li>
         <li><strong>Notas de entrada:</strong> o XML das notas de compra, com fornecedor, produtos e preços. Quando o fornecedor é pessoa física (por exemplo, produtor rural), o XML traz o nome e o CPF dele.</li>
         <li><strong>Inteligência artificial:</strong> as perguntas feitas ao assistente e, se a pessoa usar a voz, o áudio. Não guardamos o texto da pergunta nem o áudio; guardamos só um registro de uso (quantidade, custo e erros).</li>
-        <li><strong>WhatsApp:</strong> o número cadastrado para receber avisos e o registro das mensagens enviadas.</li>
+        <li><strong>WhatsApp:</strong> o número cadastrado para receber avisos e o registro das mensagens enviadas. Se o dono conectar o WhatsApp da loja por QR Code, guardamos a chave dessa conexão até ele desconectar e as mensagens que a loja mandou enviar pelo MercadoFlow. Não guardamos as outras conversas nem os contatos.</li>
         <li><strong>Pagamentos:</strong> plano, valores, datas, situação das cobranças e os dados de quem paga (nome, CPF ou CNPJ, e-mail). Não guardamos o número do cartão.</li>
         <li><strong>Registros de segurança:</strong> quem fez cada ação importante, quando, o endereço IP e o navegador ou aparelho usado.</li>
       </ul>

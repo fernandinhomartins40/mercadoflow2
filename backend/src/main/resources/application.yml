@@ -69,6 +69,12 @@ app:
   # $aact_hmlg_ para o sandbox).
   asaas:
     api-key: ${ASAAS_API_KEY:}
+  # WhatsApp da loja por QR Code (pasta whatsapp/, contêiner mercadoflow-whatsapp).
+  # O token vale nos dois sentidos: chamadas ao serviço e assinatura dos avisos
+  # que ele manda de volta. Vazio = recurso desligado.
+  whatsapp:
+    service-url: ${WHATSAPP_SERVICE_URL:http://mercadoflow-whatsapp:8090}
+    service-token: ${WHATSAPP_SERVICE_TOKEN:}
   # Porta do Fuse Control, o painel do dono (FuseAdminFilter). Vazia = desligada.
   fuse-admin:
     key: ${FUSE_ADMIN_KEY:}

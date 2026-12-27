@@ -56,6 +56,21 @@ public class CopilotAgentsJob {
         }
     }
 
+    /** Mensagens que a loja mandou enviar e ainda não saíram (cada envio roda fora desta thread). */
+    @Scheduled(fixedDelay = 60_000, initialDelay = 90_000)
+    public void sweepWhatsApp() {
+        if (outbox != null) {
+            TenantContext.runAsSystem(outbox::sweep);
+        }
+    }
+
+    private com.pdv2cloud.service.whatsapp.WhatsAppOutbox outbox;
+
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    void setOutbox(com.pdv2cloud.service.whatsapp.WhatsAppOutbox outbox) {
+        this.outbox = outbox;
+    }
+
     /** Lições a partir dos resultados medidos (a avaliação roda às 4h de segunda; aqui todo dia, é só consulta). */
     @Scheduled(cron = "0 30 4 * * *", zone = "America/Sao_Paulo")
     public void learn() {

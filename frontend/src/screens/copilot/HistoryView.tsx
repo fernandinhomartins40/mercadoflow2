@@ -35,7 +35,8 @@ const subline = (d: CopilotDecision) => {
   if (d.autoExecuted) return 'Executada dentro dos limites que você definiu.';
   if (d.result?.noPedido != null) return `${d.result.noPedido} item(ns) foram para o rascunho de pedido.`;
   if (d.result?.aceitas != null) return `${d.result.aceitas} sugestão(ões) aceitas; resultado medido em 30 dias.`;
-  if (d.result?.whatsappUrl) return 'Mensagem enviada ao fornecedor.';
+  if (d.result?.enviadaPelaLoja) return 'Mensagem mandada ao fornecedor pelo WhatsApp da loja.';
+  if (d.result?.whatsappUrl) return 'Mensagem aberta no seu WhatsApp.';
   return d.title;
 };
 

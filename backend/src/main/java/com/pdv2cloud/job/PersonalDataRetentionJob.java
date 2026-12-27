@@ -55,6 +55,7 @@ public class PersonalDataRetentionJob {
         new Purge("mfa_challenges", "expires_at", 0, 90),
         // WhatsApp e registros de IA: 2 anos.
         new Purge("ai_whatsapp_messages", "created_at", 2, 0),
+        new Purge("whatsapp_outbox", "created_at", 2, 0),
         new Purge("ai_usage_log", "created_at", 2, 0),
         new Purge("ai_context_traces", "created_at", 2, 0),
         new Purge("ai_agent_runs", "created_at", 2, 0),

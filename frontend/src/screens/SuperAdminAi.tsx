@@ -389,7 +389,8 @@ const WhatsAppConfigCard: React.FC<{ encryptionReady: boolean; pilots: AiOvervie
   return (
     <form onSubmit={save} className={`${CARD} flex flex-col gap-3`} aria-label="WhatsApp: modelo e webhook">
       <div>
-        <h3 className="text-base font-semibold text-slate-900">WhatsApp: modelo de mensagem e webhook</h3>
+        <h3 className="text-base font-semibold text-slate-900">WhatsApp: API oficial (reserva)</h3>
+        <p className="text-sm text-slate-600">As lojas usam o próprio WhatsApp, conectado por QR Code no painel delas. Preencha aqui só se for usar a API oficial da Meta nas lojas sem conexão.</p>
         <p className="text-sm text-slate-600">
           Na Meta, crie um modelo da categoria Utilidade com o corpo <span className="font-mono">{'{{1}}'}</span> e dois botões de resposta rápida:
           <strong> Aprovar</strong> e <strong>Depois</strong>. O texto do aviso entra no {'{{1}}'}; o botão Aprovar responde à decisão.

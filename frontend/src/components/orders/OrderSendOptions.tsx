@@ -4,8 +4,10 @@ import { marketService } from '../../services/market.service';
 import type { Supplier, SupplierOrder } from '../../types/analytics.types';
 import { buildOrderText, buildPrintHtml, mailtoUrl, whatsappNumber, whatsappUrl } from '../../utils/orderMessage';
 import { IS_GESTAO_APP } from '../../lib/nativeApp';
+import { storeWhatsappService } from '../../services/storeWhatsapp.service';
+import OrderDeliveryStatus from './OrderDeliveryStatus';
 
-type Channel = 'whatsapp' | 'email' | 'copy' | 'print' | 'status';
+type Channel = 'store' | 'whatsapp' | 'email' | 'copy' | 'print' | 'status';
 
 const FOCUS = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-700)]';
 const OPTION = `flex min-h-[44px] w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-semibold transition hover:opacity-90 disabled:opacity-50 ${FOCUS}`;
@@ -14,6 +16,8 @@ const OPTION = `flex min-h-[44px] w-full items-center gap-3 rounded-lg px-3 py-2
  * Tira o pedido do app (D-012). Escolher o canal já envia e marca ENVIADO: o
  * comprador não precisa redigitar o pedido no WhatsApp nem lembrar de voltar
  * para mudar o status. Pedido já enviado pode ser reenviado sem mudar nada.
+ *
+ * Com o WhatsApp da loja conectado, o pedido sai direto, sem abrir outra janela.
  */
 const OrderSendOptions: React.FC<{
   order: SupplierOrder;
@@ -27,6 +31,17 @@ const OrderSendOptions: React.FC<{
   const [busy, setBusy] = useState<Channel | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
+  const [connected, setConnected] = useState(false);
+  const [phone, setPhone] = useState('');
+  const [sends, setSends] = useState(0);
+
+  useEffect(() => {
+    let cancelled = false;
+    storeWhatsappService.orderDelivery(marketId, order.id)
+      .then((r) => { if (!cancelled) setConnected(r.connected); })
+      .catch(() => { /* sem a conexão da loja, valem os outros meios */ });
+    return () => { cancelled = true; };
+  }, [marketId, order.id]);
 
   useEffect(() => {
     let cancelled = false;
@@ -54,7 +69,17 @@ const OrderSendOptions: React.FC<{
     setBusy(channel); setErr(null); setFeedback(null);
     const text = buildOrderText(order);
     try {
-      if (channel === 'whatsapp') {
+      if (channel === 'store') {
+        const typed = phoneOk ? '' : phone.trim();
+        if (!phoneOk && !whatsappNumber(typed)) throw new Error('Informe o WhatsApp do fornecedor com DDD.');
+        try {
+          const r = await storeWhatsappService.sendOrder(marketId, order.id, typed || undefined);
+          setSends((n) => n + 1);
+          if (markAsSent) onSent?.(r.order);
+        } catch (e: any) {
+          throw new Error(e?.response?.data?.message || 'Não foi possível enviar pelo WhatsApp da loja.');
+        }
+      } else if (channel === 'whatsapp') {
         // Abre antes de qualquer await: navegadores bloqueiam janela aberta depois de uma promessa.
         window.open(whatsappUrl(order, supplier?.telefone), '_blank', 'noopener');
         await finish('WhatsApp aberto com o pedido pronto. É só tocar em enviar.');
@@ -83,9 +108,15 @@ const OrderSendOptions: React.FC<{
   };
 
   const options: Array<{ key: Channel; label: string; hint: string; icon: React.ElementType; style: React.CSSProperties }> = [
+    ...(connected ? [{
+      key: 'store' as Channel, icon: Send, style: { background: '#007741', color: '#fff' },
+      label: 'Enviar pelo WhatsApp da loja',
+      hint: phoneOk ? `direto para ${supplier?.telefone}` : 'informe o número abaixo',
+    }] : []),
     {
-      key: 'whatsapp', icon: MessageCircle, style: { background: '#007741', color: '#fff' },
-      label: 'WhatsApp',
+      key: 'whatsapp', icon: MessageCircle,
+      style: connected ? { border: '1px solid var(--border-strong)', color: 'var(--text-primary)' } : { background: '#007741', color: '#fff' },
+      label: connected ? 'Abrir no meu WhatsApp' : 'WhatsApp',
       hint: phoneOk ? `para ${supplier?.telefone}` : 'escolha o contato no WhatsApp',
     },
     ...(email ? [{ key: 'email' as Channel, icon: Mail, style: { border: '1px solid var(--border-strong)', color: 'var(--text-primary)' }, label: 'E-mail', hint: email }] : []),
@@ -115,6 +146,15 @@ const OrderSendOptions: React.FC<{
           </button>
         ))}
       </div>
+      {connected && !phoneOk && (
+        <label className="mt-3 block text-sm font-medium" style={{ color: 'var(--text-primary)' }}>
+          WhatsApp do fornecedor, com DDD
+          <input value={phone} onChange={(e) => setPhone(e.target.value)} inputMode="tel" maxLength={20} placeholder="(11) 98765-4321"
+            className={`mt-1 block min-h-[44px] w-full rounded-lg px-3 text-base ${FOCUS}`} style={{ border: '1px solid var(--border-strong)', background: 'var(--surface-base)' }} />
+          <span className="text-xs font-normal" style={{ color: 'var(--text-muted)' }}>Fica salvo no cadastro do fornecedor.</span>
+        </label>
+      )}
+      {!markAsSent && <OrderDeliveryStatus marketId={marketId} orderId={order.id} refresh={sends} />}
       {markAsSent && (
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
           {onCancel && (

@@ -216,7 +216,7 @@ export interface CopilotDecision {
   decidedAt: string | null;
   decidedBy: string | null;
   decisionNote: string | null;
-  result: { executado?: boolean; noPedido?: number; semFornecedor?: number; foraDoPedido?: number; jaDecididas?: number; aceitas?: number; encarteUrl?: string; whatsappUrl?: string; mensagem?: string } | null;
+  result: { executado?: boolean; noPedido?: number; semFornecedor?: number; foraDoPedido?: number; jaDecididas?: number; aceitas?: number; encarteUrl?: string; whatsappUrl?: string; enviadaPelaLoja?: boolean; mensagem?: string } | null;
 }
 
 export interface CopilotInbox {
