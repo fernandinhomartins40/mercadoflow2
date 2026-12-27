@@ -81,7 +81,7 @@ const AccountSheet: React.FC<{ marketId: string; onChanged?: () => void }> = ({ 
           </label>
         </div>
         <button type="button" disabled={busy} onClick={run} className="mt-2 rounded-full px-4 py-1.5 text-xs font-bold disabled:opacity-60"
-          style={{ background: 'var(--fx-forest, #0F3A29)', color: '#fff' }}>
+          style={{ background: 'var(--fx-forest, #004831)', color: '#fff' }}>
           {busy ? 'Aplicando...' : 'Aplicar'}
         </button>
         {message && <p role="status" className="mt-1 text-xs" style={{ color: 'var(--text-muted)' }}>{message}</p>}

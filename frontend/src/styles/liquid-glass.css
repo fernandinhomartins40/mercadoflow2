@@ -184,7 +184,7 @@
   .lg-field:focus {
     background: #fff;
     border-color: var(--lg-green-2);
-    box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.16);
+    box-shadow: 0 0 0 3px rgba(213, 255, 101, 0.7);
   }
 
   /* Selos de situação: cor a 15% de fundo e texto na cor. */
@@ -256,23 +256,53 @@
 .super-admin-login-page.lg-canvas {
   min-height: 100dvh;
   padding: 24px 16px;
+  background: #fff;
+}
+.login-page.lg-canvas::before,
+.super-admin-login-page.lg-canvas::before {
+  inset: 0 0 auto;
+  height: 6px;
+  opacity: 1;
+  background: linear-gradient(90deg, #004831, #00b96a, #d5ff65);
+}
+/* No computador, a marca ocupa o lado esquerdo e o formulário, o direito. */
+@media (min-width: 1024px) {
+  .login-page.lg-canvas,
+  .super-admin-login-page.lg-canvas {
+    padding: 40px 48px 40px calc(42vw + 48px);
+  }
+  .login-page.lg-canvas::before,
+  .super-admin-login-page.lg-canvas::before {
+    inset: 0 auto 0 0;
+    width: 42vw;
+    height: auto;
+    background: url('/landing/marca-3d.webp') center / min(78%, 460px) auto no-repeat, linear-gradient(160deg, #004831, #002f25);
+  }
 }
 .login-card.lg-thick,
 .super-admin-login-card.lg-thick {
   width: min(460px, 100%);
   gap: 20px;
-  padding: 28px;
-  border-radius: 32px;
+  padding: 8px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   color: var(--lg-ink);
 }
+.login-card.lg-thick::before, .login-card.lg-thick::after,
+.super-admin-login-card.lg-thick::before, .super-admin-login-card.lg-thick::after { content: none; }
 .login-card.lg-thick h1,
 .login-card.lg-thick h2,
 .super-admin-login-card.lg-thick h2 {
   margin: 0;
   font-size: 1.75rem;
   line-height: 1.2;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #004831;
 }
 .login-heading {
   display: grid;
@@ -291,14 +321,13 @@
   padding-inline: 16px;
   font-size: 16px;
   background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(60, 60, 67, 0.14);
-  box-shadow: inset 0 1px 2px rgba(20, 40, 28, 0.06);
+  border: 1px solid #a9c7b7;
 }
 .login-card.lg-thick .input:focus,
 .super-admin-login-card.lg-thick .input:focus {
   background: #fff;
   border-color: var(--lg-green-2);
-  box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.16);
+  box-shadow: 0 0 0 3px rgba(213, 255, 101, 0.7);
 }
 .login-card.lg-thick form > button[type='submit'],
 .super-admin-login-form > button[type='submit'] {
@@ -325,7 +354,6 @@
 @media (max-width: 480px) {
   .login-card.lg-thick,
   .super-admin-login-card.lg-thick {
-    padding: 22px 18px;
-    border-radius: 28px;
+    padding: 8px 2px;
   }
 }

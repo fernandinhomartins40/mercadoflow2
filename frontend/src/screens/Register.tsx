@@ -188,7 +188,7 @@ const Register: React.FC = () => {
               aria-invalid={cnpjError ? true : undefined}
             />
             {cnpjError && (
-              <p className="mt-1 text-xs font-medium" style={{ color: '#dc2626' }}>{cnpjError}</p>
+              <p className="mt-1 text-xs font-medium" style={{ color: '#b3261e' }}>{cnpjError}</p>
             )}
           </div>
 
@@ -219,7 +219,7 @@ const Register: React.FC = () => {
               aria-invalid={phoneError ? true : undefined}
             />
             {phoneError && (
-              <p className="mt-1 text-xs font-medium" style={{ color: '#dc2626' }}>{phoneError}</p>
+              <p className="mt-1 text-xs font-medium" style={{ color: '#b3261e' }}>{phoneError}</p>
             )}
           </div>
 
@@ -276,16 +276,16 @@ const Register: React.FC = () => {
                       className="flex items-start gap-3 rounded-xl p-3 text-left transition"
                       style={{
                         border: active
-                          ? '2px solid var(--brand-500, #22c55e)'
-                          : '1px solid var(--border-soft, #e2e8f0)',
-                        background: active ? 'var(--surface-success, #f0fdf4)' : 'transparent',
+                          ? '2px solid var(--brand-500, #00b96a)'
+                          : '1px solid var(--border-soft, #d9e8df)',
+                        background: active ? 'var(--surface-success, #f3faf5)' : 'transparent',
                       }}
                     >
                       <div
                         className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full"
                         style={{
-                          border: active ? 'none' : '1.5px solid var(--border-strong, #cbd5e1)',
-                          background: active ? 'var(--brand-500, #22c55e)' : 'transparent',
+                          border: active ? 'none' : '1.5px solid var(--border-strong, #a9c7b7)',
+                          background: active ? 'var(--brand-500, #00b96a)' : 'transparent',
                           color: '#fff',
                         }}
                       >
@@ -307,7 +307,7 @@ const Register: React.FC = () => {
                           {isFree && (
                             <span
                               className="flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-bold"
-                              style={{ background: '#dcfce7', color: '#15803d' }}
+                              style={{ background: '#d6f7e0', color: '#007741' }}
                             >
                               <Sparkles size={9} />
                               sem cartão
@@ -352,7 +352,7 @@ const Register: React.FC = () => {
             <div
               role="alert"
               className="mt-3 flex items-start gap-2 rounded-lg p-2.5 text-xs"
-              style={{ background: '#fef2f2', border: '1px solid #fecaca', color: '#991b1b' }}
+              style={{ background: '#fde5e2', border: '1px solid #f5c2bc', color: '#b3261e' }}
             >
               <AlertTriangle size={14} className="mt-0.5 shrink-0" aria-hidden="true" />
               <span className="min-w-0 [overflow-wrap:anywhere]">{error}</span>

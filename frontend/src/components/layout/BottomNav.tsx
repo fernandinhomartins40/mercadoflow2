@@ -2,7 +2,7 @@ import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { cn } from '../../lib/cn';
-import { DESTINATIONS, resolveLocation, visiblePages } from '../../config/navigation';
+import { DESTINATIONS, resolveLocation, visiblePages } from '../../config/navigation.legacy';
 
 /**
  * Barra inferior do celular (< 1024 px): os 5 destinos sempre a um toque do

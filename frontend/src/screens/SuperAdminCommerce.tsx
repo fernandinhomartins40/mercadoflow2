@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import {
-  AlertTriangle, CheckCircle2, Factory, LayoutDashboard, Network, PackageCheck, Plus, Save, Search, ShieldCheck, Store, Truck, UserPlus, XCircle,
+  AlertTriangle, CheckCircle2, Factory, Network, PackageCheck, Plus, Save, Search, ShieldCheck, Store, Truck, UserPlus, XCircle,
 } from 'lucide-react';
 import SuperAdminLayout from '../components/layout/SuperAdminLayout';
-import { Card, Chip, Forest, Kpi, PageHero, PanelTitle, PillTabs } from '../components/flow/Flow';
+import SegmentedTabs from '../components/ui/SegmentedTabs';
+import { Card, Chip, Forest, Kpi, PageHero, PanelTitle } from '../components/flow/Flow';
 import { confirmDialog, promptDialog } from '../components/common/Dialogs';
 import {
   brlCents, brlPrice, cnpjLabel, commerceAdminService as svc, type AdminSellerDetail,
@@ -23,11 +24,11 @@ const Page: React.FC = () => {
   const [tab, setTab] = useState<Tab>('visao');
   return (
     <>
-      <PageHero title={<>MercadoFlow <mark>Vendas</mark></>}
-        subtitle="Indústrias e distribuidores vendendo às lojas dentro da plataforma: quem vende, de quem é cada produto e se os contratos de distribuição estão sendo respeitados." />
-      <PillTabs label="Vendas" value={tab} onChange={setTab} tabs={[
-        { key: 'visao', label: 'Visão geral', icon: LayoutDashboard }, { key: 'vendedores', label: 'Vendedores', icon: Store },
-        { key: 'produtos', label: 'Titularidade', icon: PackageCheck }, { key: 'canais', label: 'Canais', icon: Network },
+      <PageHero title="Indústrias e distribuidores vendendo às lojas pela plataforma."
+        subtitle="Quem vende, de quem é cada produto e se os contratos de distribuição estão sendo respeitados." />
+      <SegmentedTabs label="Vendas" value={tab} onChange={setTab} tabs={[
+        { key: 'visao', label: 'Visão geral' }, { key: 'vendedores', label: 'Vendedores' },
+        { key: 'produtos', label: 'De quem é cada produto' }, { key: 'canais', label: 'Canais' },
       ]} />
       {tab === 'visao' && <Overview />}
       {tab === 'vendedores' && <Sellers />}

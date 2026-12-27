@@ -146,7 +146,7 @@ const StockCount: React.FC = () => {
         <>
           <Card as="section" aria-label="Produtos para contar">
             <form onSubmit={(e) => { e.preventDefault(); void bip(search); }} style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 12 }}>
-              <ScanBarcode aria-hidden="true" style={{ flex: 'none', color: 'var(--fx-muted, #5F7067)' }} />
+              <ScanBarcode aria-hidden="true" style={{ flex: 'none', color: 'var(--fx-muted, #4b6b5e)' }} />
               <input ref={searchRef} className="fx-input" autoFocus value={search} onChange={(e) => setSearch(e.target.value)}
                 placeholder="Bipe o produto ou procure pelo nome" aria-label="Bipe o código de barras ou procure pelo nome"
                 style={{ flex: 1, minWidth: 0 }} />
@@ -160,7 +160,7 @@ const StockCount: React.FC = () => {
             </form>
             {missing && (
               <p role="status" style={{ display: 'flex', gap: 8, alignItems: 'flex-start', margin: '0 0 12px' }}>
-                <PackageX aria-hidden="true" style={{ flex: 'none', color: 'var(--fx-amber, #b45309)' }} />
+                <PackageX aria-hidden="true" style={{ flex: 'none', color: 'var(--fx-amber, #7a4700)' }} />
                 <span><b>{T.missingTitle}.</b> <span className="fx-muted">{T.missingHint(missing)}</span></span>
               </p>
             )}

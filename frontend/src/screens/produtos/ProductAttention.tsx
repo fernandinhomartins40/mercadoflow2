@@ -101,7 +101,7 @@ const ProductAttention: React.FC<{ items: AttentionItem[] }> = ({ items }) => {
                 <button type="button" className={`fx-row ${on ? 'selected' : ''}`} aria-current={on || undefined}
                   onClick={() => {
                     setSelected(it.p.productId);
-                    if (window.innerWidth < 1100) requestAnimationFrame(() => document.getElementById('product-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+                    if (window.innerWidth < 1280) requestAnimationFrame(() => document.getElementById('product-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
                   }}>
                   <Thumb name={it.p.name || ''} src={it.p.imageUrl} size={46} />
                   <span style={{ minWidth: 0, flex: 1 }}>

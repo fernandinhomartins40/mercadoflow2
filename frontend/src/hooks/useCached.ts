@@ -86,3 +86,18 @@ export function useCached<T>(key: string | null, fetcher: () => Promise<T>, stal
 
   return { data, loading, error, refresh };
 }
+
+/** Lê uma chave que outra tela já buscou, sem buscar de novo (ex.: contador no menu). */
+export function usePeekCached<T>(key: string | null): T | undefined {
+  const [data, setData] = useState<T | undefined>(key ? cache.get(key)?.data as T | undefined : undefined);
+  useEffect(() => {
+    if (!key) { setData(undefined); return undefined; }
+    const sync = () => setData(cache.get(key)?.data as T | undefined);
+    const set = listeners.get(key) ?? new Set();
+    set.add(sync);
+    listeners.set(key, set);
+    sync();
+    return () => { set.delete(sync); };
+  }, [key]);
+  return data;
+}

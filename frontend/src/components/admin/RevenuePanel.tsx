@@ -151,7 +151,7 @@ const RevenuePanel: React.FC = () => {
                       className="min-w-0 flex-1 rounded-md px-2 py-1 text-xs" style={{ background: 'var(--surface-base)', border: '1px solid var(--border-soft)' }}
                       value={notes[x.id] || ''} onChange={(e) => setNotes({ ...notes, [x.id]: e.target.value })} />
                     <button type="button" onClick={() => resolve(x.id)} className="rounded-md px-3 py-1 text-xs font-semibold"
-                      style={{ background: 'var(--brand-500, #22c55e)', color: '#fff' }}>Resolver</button>
+                      style={{ background: 'var(--brand-500, #00b96a)', color: '#fff' }}>Resolver</button>
                   </div>
                 ) : (
                   <p className="text-xs" style={{ color: 'var(--text-muted)' }}>Resolvida por {x.resolved_by}{x.resolution ? `: ${x.resolution}` : ''}</p>

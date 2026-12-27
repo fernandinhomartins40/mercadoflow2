@@ -87,7 +87,7 @@ const MapPage: React.FC = () => {
                 return (
                   <li key={key(p)}>
                     <button type="button" className={`fx-row ${key(p) === selected ? 'selected' : ''}`} aria-current={key(p) === selected || undefined}
-                      onClick={() => { setSelected(key(p)); if (window.innerWidth < 1100) requestAnimationFrame(() => document.getElementById('lugar')?.scrollIntoView({ behavior: 'smooth' })); }}>
+                      onClick={() => { setSelected(key(p)); if (window.innerWidth < 1280) requestAnimationFrame(() => document.getElementById('lugar')?.scrollIntoView({ behavior: 'smooth' })); }}>
                       <span style={{ minWidth: 0, flex: 1, textAlign: 'left' }}>
                         <b style={{ display: 'block', fontSize: 15 }}>{placeName(p, level)}</b>
                         <span aria-hidden="true" style={{ display: 'block', height: 6, borderRadius: 4, background: 'var(--fx-line)', marginTop: 6 }}>

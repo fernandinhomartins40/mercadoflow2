@@ -253,7 +253,7 @@ const StoreMap: React.FC = () => {
           <PageHero title={<>Onde a loja <mark>mais vende.</mark></>} />
           <RoleNotice area="OPERATION" what="mudar a planta da loja" />
           {plan && saveLabel && (
-            <span className="text-sm" role="status" style={{ color: saveState === 'error' ? '#b91c1c' : 'var(--text-muted)' }}>
+            <span className="text-sm" role="status" style={{ color: saveState === 'error' ? '#b3261e' : 'var(--text-muted)' }}>
               {saveState === 'saved' && <CheckCircle2 className="mr-1 inline h-4 w-4" style={{ color: 'var(--brand-700)' }} aria-hidden="true" />}
               {saveLabel}
               {saveState === 'error' && <button type="button" onClick={persist} className="ml-2 font-semibold underline">Tentar de novo</button>}
@@ -261,7 +261,7 @@ const StoreMap: React.FC = () => {
           )}
         </div>
 
-        {error && <p role="alert" className="rounded-lg px-4 py-3 text-sm" style={{ background: '#fef2f2', border: '1px solid #fecaca', color: '#991b1b' }}>{error}</p>}
+        {error && <p role="alert" className="rounded-lg px-4 py-3 text-sm" style={{ background: '#fde5e2', border: '1px solid #f5c2bc', color: '#b3261e' }}>{error}</p>}
 
         {!plan ? (
           <SetupWizard report={report} onPick={createPlan} busy={creating} reading={reportLoading} />
@@ -308,7 +308,7 @@ const StoreMap: React.FC = () => {
             <LocateSearch marketId={marketId!} plan={plan} onFound={(ids, note) => showHighlight(ids, note)} />
 
             {highlight?.note && (
-              <p className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm" role="status" style={{ background: '#fffbeb', border: '1px solid #fde68a', color: '#92400e' }}>
+              <p className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm" role="status" style={{ background: '#fff0cf', border: '1px solid #f0d391', color: '#7a4700' }}>
                 <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" /> {highlight.note}
                 <button type="button" onClick={() => setHighlight(null)} className="ml-auto font-semibold underline">Limpar</button>
               </p>
@@ -344,7 +344,7 @@ const StoreMap: React.FC = () => {
                       <Copy className="h-4 w-4" aria-hidden="true" /><span className="hidden sm:inline">Duplicar</span>
                     </button>
                     <button type="button" className={TOOL} disabled={!validIds.length} title="Remover (Delete)" aria-label="Remover selecionados"
-                      onClick={() => { apply(remove(plan, validIds)); setSelectedIds([]); }} style={{ color: '#b91c1c' }}>
+                      onClick={() => { apply(remove(plan, validIds)); setSelectedIds([]); }} style={{ color: '#b3261e' }}>
                       <Trash2 className="h-4 w-4" aria-hidden="true" />
                     </button>
                     <div className="relative ml-auto">
@@ -430,7 +430,7 @@ const StoreMap: React.FC = () => {
                       ))}
                       <div className="flex flex-col">
                         <dt className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>Largura para passar</dt>
-                        <dd style={{ color: currentAisle.width < 1.2 ? '#b45309' : 'var(--text-primary)' }}>
+                        <dd style={{ color: currentAisle.width < 1.2 ? '#7a4700' : 'var(--text-primary)' }}>
                           {currentAisle.width.toLocaleString('pt-BR', { maximumFractionDigits: 2 })} m
                           {currentAisle.width < 1.2 ? ': apertado para dois carrinhos (o comum é 1,5 m ou mais)' : ''}
                         </dd>
@@ -498,7 +498,7 @@ const StoreMap: React.FC = () => {
                                   <span className="text-xs" style={{ color: 'var(--text-muted)' }}>{Math.round(d.revenueShare * 100)}%</span>
                                   {placed.has(d.key)
                                     ? <CheckCircle2 className="h-4 w-4 shrink-0" style={{ color: 'var(--brand-700)' }} aria-label="no mapa" />
-                                    : <span className="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold" style={{ background: '#fffbeb', color: '#92400e' }}>sem lugar</span>}
+                                    : <span className="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold" style={{ background: '#fff0cf', color: '#7a4700' }}>sem lugar</span>}
                                 </button>
                               </li>
                             ))}
@@ -714,7 +714,7 @@ const ShelvesPanel: React.FC<{
             <li key={f.id} className="flex items-center gap-1">
               <button type="button" onClick={() => onSelect(f.id)} aria-pressed={selectedId === f.id}
                 className={`flex min-h-[44px] min-w-0 flex-1 items-center gap-2 rounded-lg px-2 text-left text-sm transition hover:bg-[var(--surface-soft)] ${FOCUS}`}>
-                <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: st.products ? 'var(--brand-500)' : st.modules ? '#f59e0b' : 'var(--border-strong)' }} />
+                <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: st.products ? 'var(--brand-500)' : st.modules ? '#b86e00' : 'var(--border-strong)' }} />
                 <span className="min-w-0 flex-1 truncate" style={{ color: 'var(--text-primary)' }}>{fixtureName(f)}</span>
                 <span className="shrink-0 text-xs" style={{ color: 'var(--text-muted)' }}>{st.modules ? `${st.products} produto${st.products === 1 ? '' : 's'}` : 'a montar'}</span>
               </button>
@@ -830,7 +830,7 @@ const InsightsPanel: React.FC<{
           return (
             <li key={`${ins.kind}-${i}`} className="flex flex-col gap-2 rounded-xl p-3" style={{ border: '1px solid var(--border-soft)', background: ins.priority >= 60 ? 'var(--surface-soft)' : 'var(--surface-base)' }}>
               <p className="flex items-start gap-2 text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
-                <Icon className="mt-0.5 h-4 w-4 shrink-0" style={{ color: ins.priority >= 60 ? '#b45309' : 'var(--brand-700)' }} aria-hidden="true" />
+                <Icon className="mt-0.5 h-4 w-4 shrink-0" style={{ color: ins.priority >= 60 ? '#7a4700' : 'var(--brand-700)' }} aria-hidden="true" />
                 {ins.title}
               </p>
               <p className="text-sm" style={{ color: 'var(--text-muted)' }}>{ins.text}</p>

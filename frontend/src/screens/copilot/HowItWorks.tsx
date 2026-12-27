@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { BellOff, Copy, KeyRound, MessageCircle, X } from 'lucide-react';
+import { BellOff, Copy, KeyRound, MessageCircle } from 'lucide-react';
 import { useSuppliers } from '../../hooks/useSuppliers';
 import { Card, PanelTitle } from '../../components/flow/Flow';
 import {
@@ -7,7 +7,7 @@ import {
 } from '../../services/aiPlatform.service';
 import { AGENT, apiError, when } from './shared';
 
-/** "Como ele trabalha": até onde cada agente vai, silêncio, WhatsApp, integrações e o que a loja aprendeu. */
+/** "Como o Tino trabalha" (aba do Decidir): até onde cada agente vai, silêncio, WhatsApp, integrações e o que a loja aprendeu. */
 
 const LEVELS = [
   { value: 0, label: 'Só avisar' },
@@ -254,7 +254,7 @@ const McpCard: React.FC<{ marketId: string }> = ({ marketId }) => {
   );
 };
 
-const HowItWorks: React.FC<{ marketId: string; onClose: () => void; onAloneChange: (v: boolean) => void }> = ({ marketId, onClose, onAloneChange }) => {
+const HowItWorks: React.FC<{ marketId: string; onAloneChange: (v: boolean) => void }> = ({ marketId, onAloneChange }) => {
   const [agents, setAgents] = useState<CopilotAgentSettings[] | null>(null);
   const [prefs, setPrefs] = useState<CopilotPrefs | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -265,44 +265,34 @@ const HowItWorks: React.FC<{ marketId: string; onClose: () => void; onAloneChang
     setLoadError(null);
     copilotAgentsService.agents(marketId).then((r) => { setAgents(r.agentes); setPrefs(r.preferencias); setLessons(r.licoes); setPlatform(r.autonomia); })
       .catch((e) => setLoadError(apiError(e, 'Não foi possível carregar os agentes.')));
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [marketId, onClose, attempt]);
+  }, [marketId, attempt]);
   return (
     <>
-      <div className="fx-shade" onClick={onClose} aria-hidden="true" />
-      <aside className="fx-drawer" role="dialog" aria-modal="true" aria-labelledby="como-trabalha">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12 }}>
-          <div>
-            <h2 id="como-trabalha" className="fx-drawer-title">Como ele trabalha</h2>
-            <p className="fx-muted" style={{ margin: '4px 0 0' }}>Escolha até onde cada agente vai. Os limites ficam em "Ajustar".</p>
-          </div>
-          <button type="button" className="fx-btn ghost small" onClick={onClose} aria-label="Fechar"><X aria-hidden="true" /></button>
+      {(!agents || !prefs) && loadError ? (
+        <div role="alert">
+          <p className="fx-muted">{loadError}</p>
+          <button type="button" className="fx-btn dark" onClick={() => setAttempt((n) => n + 1)}>Tentar de novo</button>
         </div>
-        {(!agents || !prefs) && loadError ? (
-          <div role="alert">
-            <p className="fx-muted">{loadError}</p>
-            <button type="button" className="fx-btn dark" onClick={() => setAttempt((n) => n + 1)}>Tentar de novo</button>
-          </div>
-        ) : !agents || !prefs ? <p className="fx-muted">Carregando…</p> : (
-          <>
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
-              {agents.map((a) => <AgentRow key={a.agent} marketId={marketId} agent={a} platform={platform}
-                onSaved={(rows) => { setAgents(rows); onAloneChange(rows.some((x) => x.level === 3)); }} />)}
-            </ul>
-            <QuietCard marketId={marketId} prefs={prefs} />
-            <WhatsAppCard marketId={marketId} prefs={prefs} onSaved={setPrefs} />
-            <McpCard marketId={marketId} />
-            <Card aria-labelledby="licoes">
-              <h2 id="licoes" className="fx-section-title" style={{ fontSize: 18 }}>O que a loja já aprendeu</h2>
-              {lessons.length === 0 ? <p className="fx-muted">Ainda nada. As lições vêm das conferências, do resultado das decisões e do que você recusa.</p> : (
-                <ul style={{ margin: '8px 0 0', paddingLeft: 18, lineHeight: 1.6 }}>{lessons.map((l) => <li key={l.id}>{l.text}</li>)}</ul>
-              )}
-            </Card>
-          </>
-        )}
-      </aside>
+      ) : !agents || !prefs ? <p className="fx-muted">Carregando…</p> : (
+        <>
+          <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
+            {agents.map((a) => <AgentRow key={a.agent} marketId={marketId} agent={a} platform={platform}
+              onSaved={(rows) => { setAgents(rows); onAloneChange(rows.some((x) => x.level === 3)); }} />)}
+          </ul>
+          <QuietCard marketId={marketId} prefs={prefs} />
+          <WhatsAppCard marketId={marketId} prefs={prefs} onSaved={setPrefs} />
+          <Card aria-labelledby="licoes">
+            <h2 id="licoes" className="fx-section-title" style={{ fontSize: 18 }}>O que a loja já aprendeu</h2>
+            {lessons.length === 0 ? <p className="fx-muted">Ainda nada. As lições vêm das conferências, do resultado das decisões e do que você recusa.</p> : (
+              <ul style={{ margin: '8px 0 0', paddingLeft: 18, lineHeight: 1.6 }}>{lessons.map((l) => <li key={l.id}>{l.text}</li>)}</ul>
+            )}
+          </Card>
+          <details className="fx-more">
+            <summary>Avançado: ligar outros assistentes<small>Chaves para o Claude, o ChatGPT e outros lerem os números da loja</small></summary>
+            <div style={{ marginTop: 12 }}><McpCard marketId={marketId} /></div>
+          </details>
+        </>
+      )}
     </>
   );
 };

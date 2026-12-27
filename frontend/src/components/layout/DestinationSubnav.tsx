@@ -2,7 +2,7 @@ import React from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { cn } from '../../lib/cn';
-import { resolveLocation, visiblePages } from '../../config/navigation';
+import { resolveLocation, visiblePages } from '../../config/navigation.legacy';
 
 /**
  * Páginas internas do destino ativo (ex.: Loja → Caixas · Plano · Conta), no

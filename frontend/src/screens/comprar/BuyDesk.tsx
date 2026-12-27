@@ -123,7 +123,7 @@ const BuyDesk: React.FC<{
                   if (e.kind === 'sugestoes') { navigate('/app/decidir?filtro=comprar&item=lote%3Acomprar'); return; }
                   setSelected(e.key);
                   // No celular o painel fica embaixo da lista: leva o lojista até ele.
-                  if (window.innerWidth < 1100) requestAnimationFrame(() => document.getElementById('buy-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+                  if (window.innerWidth < 1280) requestAnimationFrame(() => document.getElementById('buy-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
                 }}>
                   <span className="fx-list-row">
                     <span className="fx-icon-tile">{icon}</span>

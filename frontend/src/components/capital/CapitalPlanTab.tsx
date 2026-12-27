@@ -37,8 +37,8 @@ const fmtNumber = (v?: number | null, digits = 1) =>
 const STATUS_META: Record<CapitalStatus, { label: string; color: string; bg: string; hint: string }> = {
   INVEST: {
     label: 'Investir',
-    color: '#15803d',
-    bg: '#dcfce7',
+    color: '#007741',
+    bg: '#d6f7e0',
     hint: 'Gira bem e devolve o capital rápido',
   },
   MANTER: {
@@ -49,14 +49,14 @@ const STATUS_META: Record<CapitalStatus, { label: string; color: string; bg: str
   },
   REDUZIR: {
     label: 'Reduzir',
-    color: '#b45309',
-    bg: '#fef3c7',
+    color: '#7a4700',
+    bg: '#fff0cf',
     hint: 'Capital exposto além do giro',
   },
   LIQUIDAR: {
     label: 'Liquidar',
-    color: '#b91c1c',
-    bg: '#fee2e2',
+    color: '#b3261e',
+    bg: '#fde5e2',
     hint: 'Parado na prateleira, libere o caixa',
   },
 };
@@ -82,7 +82,7 @@ const StatTile: React.FC<{
   tone?: 'neutral' | 'good' | 'warn';
 }> = ({ icon, label, value, hint, tone = 'neutral' }) => {
   const toneColor =
-    tone === 'good' ? 'var(--brand-600, #16a34a)' : tone === 'warn' ? '#b45309' : 'var(--text-primary)';
+    tone === 'good' ? 'var(--brand-600, #007741)' : tone === 'warn' ? '#7a4700' : 'var(--text-primary)';
   return (
     <div
       className="flex flex-col gap-1 rounded-xl p-4"
@@ -112,7 +112,7 @@ const ConfidenceMark: React.FC<{ confidence?: number | null }> = ({ confidence }
   return (
     <span
       className="inline-flex items-center gap-1 text-[10px]"
-      style={{ color: '#b45309' }}
+      style={{ color: '#7a4700' }}
       title={`${label}. Registre as compras para melhorar a precisão.`}
     >
       <Info size={11} />
@@ -256,18 +256,18 @@ const CapitalPlanTab: React.FC<CapitalPlanTabProps> = ({ marketId, onAddToList }
     return (
       <div
         className="flex items-start gap-3 rounded-xl p-4"
-        style={{ background: '#fef2f2', border: '1px solid #fecaca' }}
+        style={{ background: '#fde5e2', border: '1px solid #f5c2bc' }}
       >
-        <AlertTriangle size={18} style={{ color: '#b91c1c' }} />
+        <AlertTriangle size={18} style={{ color: '#b3261e' }} />
         <div>
-          <p className="text-sm font-semibold" style={{ color: '#991b1b' }}>
+          <p className="text-sm font-semibold" style={{ color: '#b3261e' }}>
             {error}
           </p>
           <button
             type="button"
             onClick={() => load(appliedBudget)}
             className="mt-2 text-xs font-semibold underline"
-            style={{ color: '#b91c1c' }}
+            style={{ color: '#b3261e' }}
           >
             Tentar novamente
           </button>
@@ -328,7 +328,7 @@ const CapitalPlanTab: React.FC<CapitalPlanTabProps> = ({ marketId, onAddToList }
             type="button"
             onClick={applyBudget}
             className="rounded-lg px-4 py-2 text-sm font-semibold"
-            style={{ background: 'var(--brand-500, #22c55e)', color: '#fff' }}
+            style={{ background: 'var(--brand-500, #00b96a)', color: '#fff' }}
           >
             Calcular plano
           </button>
@@ -358,7 +358,7 @@ const CapitalPlanTab: React.FC<CapitalPlanTabProps> = ({ marketId, onAddToList }
             {plan.expectedMargin > 0 && (
               <span>
                 Margem esperada{' '}
-                <strong style={{ color: 'var(--brand-600, #16a34a)' }}>
+                <strong style={{ color: 'var(--brand-600, #007741)' }}>
                   {fmtMoney(plan.expectedMargin)}
                 </strong>
                 {plan.expectedReturnPercent != null &&
@@ -373,7 +373,7 @@ const CapitalPlanTab: React.FC<CapitalPlanTabProps> = ({ marketId, onAddToList }
       {/* Onde investir */}
       <section>
         <header className="mb-2 flex items-center gap-2">
-          <TrendingUp size={16} style={{ color: 'var(--brand-600, #16a34a)' }} />
+          <TrendingUp size={16} style={{ color: 'var(--brand-600, #007741)' }} />
           <h2 className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
             Onde colocar o dinheiro da compra
           </h2>
@@ -420,7 +420,7 @@ const CapitalPlanTab: React.FC<CapitalPlanTabProps> = ({ marketId, onAddToList }
           <a
             href="/app/planos"
             className="mt-2 flex items-center gap-2 rounded-lg p-2 text-xs"
-            style={{ background: '#fffbeb', border: '1px solid #fde68a', color: '#92400e' }}
+            style={{ background: '#fff0cf', border: '1px solid #f0d391', color: '#7a4700' }}
           >
             <Info size={13} />
             {(plan as any).upgradeMessage}
@@ -449,7 +449,7 @@ const CapitalPlanTab: React.FC<CapitalPlanTabProps> = ({ marketId, onAddToList }
       {plan.frozen.length > 0 && (
         <section>
           <header className="mb-2 flex items-center gap-2">
-            <TrendingDown size={16} style={{ color: '#b91c1c' }} />
+            <TrendingDown size={16} style={{ color: '#b3261e' }} />
             <h2 className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
               Capital parado na prateleira
             </h2>

@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import ConnectionStatus from '../components/activation/ConnectionStatus';
 import { useActivation } from '../hooks/useActivation';
-import SegmentedTabs from '../components/ui/SegmentedTabs';
 import Layout from '../components/layout/Layout';
 import { marketService } from '../services/market.service';
 import { useAuth } from '../context/AuthContext';
@@ -62,10 +61,10 @@ type Tab = 'pdvs' | 'ligar';
 const PDVs: React.FC = () => {
   const { marketId, role } = useAuth();
   const location = useLocation();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   // Links antigos (?aba=agente / ?aba=download) caem na aba nova; "agente" e #chave-manual já abrem o avançado.
   const abaParam = searchParams.get('aba');
-  const [tab, setTab] = useState<Tab>(abaParam === 'ligar' || abaParam === 'agente' || abaParam === 'download' ? 'ligar' : 'pdvs');
+  const tab: Tab = abaParam === 'ligar' || abaParam === 'agente' || abaParam === 'download' ? 'ligar' : 'pdvs';
   const [advancedOpen, setAdvancedOpen] = useState(abaParam === 'agente' || location.hash === '#chave-manual');
   const activation = useActivation();
 
@@ -201,11 +200,6 @@ const PDVs: React.FC = () => {
   const activeKeys = keys.filter(k => k.isActive !== false);
   const freshKeys = keys.filter(k => k.isActive !== false && isHeartbeatFresh(k.lastHeartbeatAt));
 
-  const TABS: Array<{ key: Tab; label: string }> = [
-    { key: 'pdvs', label: `Caixas (${pdvs.length})` },
-    { key: 'ligar', label: 'Ligar um caixa' },
-  ];
-
   const st = activation.status;
   const connected = st?.steps.find((x) => x.key === 'CONNECT_AGENT')?.done ?? false;
   const silentFor = (() => {
@@ -225,16 +219,13 @@ const PDVs: React.FC = () => {
         <PageHero title={headline} />
         <RoleNotice area="OPERATION" what="cadastrar caixas nem mexer nas chaves do programa" />
 
-        {/* Abas */}
-        <SegmentedTabs tabs={TABS} value={tab} onChange={setTab} label="Seções da tela" />
-
         {/* ── ABA: PDVs ── */}
         {tab === 'pdvs' && (
           <div className="flex flex-col gap-5">
 
             <div className="fx-split">
               <Card as="section" aria-label="Seus caixas">
-                <PanelTitle title="Seus caixas" sub="Cada caixa envia as notas pelo agente"
+                <PanelTitle title={pdvs.length > 0 ? `Seus caixas (${pdvs.length})` : 'Seus caixas'} sub="Cada caixa envia as notas pelo agente"
                   right={<button type="button" onClick={loadPdvs} disabled={pdvsLoading} className="fx-btn ghost small"><RefreshCw className={pdvsLoading ? 'animate-spin' : ''} aria-hidden="true" />Atualizar</button>} />
                 {pdvsLoading ? <p className="fx-muted" style={{ marginTop: 16 }}>Carregando…</p> : pdvs.length === 0 ? (
                   <p className="fx-muted" style={{ marginTop: 16 }}>Nenhum caixa cadastrado. Ao conectar o agente, o caixa aparece aqui.</p>
@@ -269,7 +260,7 @@ const PDVs: React.FC = () => {
                 </form>
               </Card>
               {activation.status
-                ? <ConnectionStatus status={activation.status} onInstall={() => setTab('ligar')} />
+                ? <ConnectionStatus status={activation.status} onInstall={() => setSearchParams({ aba: 'ligar' })} />
                 : <Forest><p className="fx-muted" style={{ margin: 0 }}>Lendo o estado da conexão…</p></Forest>}
             </div>
           </div>
@@ -309,8 +300,8 @@ const PDVs: React.FC = () => {
             <div className="grid gap-3 sm:grid-cols-3">
               {[
                 { label: 'Chaves ativas', value: activeKeys.length, color: 'var(--brand-700)' },
-                { label: 'Online agora', value: freshKeys.length, color: freshKeys.length > 0 ? '#16a34a' : 'var(--text-muted)' },
-                { label: 'Revogadas', value: keys.filter(k => k.isActive === false).length, color: '#dc2626' },
+                { label: 'Online agora', value: freshKeys.length, color: freshKeys.length > 0 ? '#007741' : 'var(--text-muted)' },
+                { label: 'Revogadas', value: keys.filter(k => k.isActive === false).length, color: '#b3261e' },
               ].map(m => (
                 <div key={m.label} className="rounded-xl p-4" style={{ border: '1px solid var(--border-soft)', background: 'var(--surface-base)' }}>
                   <p className="text-xs font-medium uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>{m.label}</p>
@@ -367,13 +358,13 @@ const PDVs: React.FC = () => {
                       const fresh = isHeartbeatFresh(key.lastHeartbeatAt);
                       const revoked = key.isActive === false;
                       return (
-                        <div key={key.id} className="rounded-xl p-4" style={{ border: `1px solid ${revoked ? '#fecaca' : 'var(--border-soft)'}`, background: revoked ? '#fff7f7' : 'var(--surface-base)', opacity: revoked ? 0.75 : 1 }}>
+                        <div key={key.id} className="rounded-xl p-4" style={{ border: `1px solid ${revoked ? '#f5c2bc' : 'var(--border-soft)'}`, background: revoked ? '#fff7f7' : 'var(--surface-base)', opacity: revoked ? 0.75 : 1 }}>
                           <div className="flex items-start justify-between gap-3">
                             <div className="min-w-0">
                               <div className="flex items-center gap-2 flex-wrap">
                                 <p className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>{key.name}</p>
                                 <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold"
-                                  style={{ background: revoked ? '#fee2e2' : fresh ? '#dcfce7' : 'var(--surface-soft)', color: revoked ? '#b91c1c' : fresh ? '#15803d' : 'var(--text-muted)' }}>
+                                  style={{ background: revoked ? '#fde5e2' : fresh ? '#d6f7e0' : 'var(--surface-soft)', color: revoked ? '#b3261e' : fresh ? '#007741' : 'var(--text-muted)' }}>
                                   {revoked ? <WifiOff className="h-2.5 w-2.5" /> : fresh ? <Wifi className="h-2.5 w-2.5" /> : <Shield className="h-2.5 w-2.5" />}
                                   {revoked ? 'Revogada' : fresh ? 'Online' : 'Ativa'}
                                 </span>
@@ -395,7 +386,7 @@ const PDVs: React.FC = () => {
                               {!revoked && (
                                 <button type="button" onClick={() => revokeKey(key)} disabled={busyKeyId === key.id}
                                   className="flex h-8 w-8 items-center justify-center rounded-lg transition hover:opacity-80 disabled:opacity-40"
-                                  style={{ border: '1px solid #fecaca', background: '#fef2f2', color: '#dc2626' }}
+                                  style={{ border: '1px solid #f5c2bc', background: '#fde5e2', color: '#b3261e' }}
                                   title="Revogar chave">
                                   {busyKeyId === key.id ? <RefreshCw className="h-3.5 w-3.5 animate-spin" /> : <Trash2 className="h-3.5 w-3.5" />}
                                 </button>
@@ -439,7 +430,7 @@ const PDVs: React.FC = () => {
                   <div className="rounded-xl p-3 flex flex-col gap-2" style={{ background: '#fefce8', border: '1px solid #fde047' }}>
                     <p className="text-xs font-bold" style={{ color: '#713f12' }}>Copie agora — aparece só uma vez</p>
                     <div className="rounded-lg px-3 py-2 font-mono text-[11px] break-all select-all"
-                      style={{ background: '#fff', border: '1px solid #fde047', color: '#1e293b' }}>
+                      style={{ background: '#fff', border: '1px solid #fde047', color: '#004831' }}>
                       {generatedKey}
                     </div>
                     <div className="flex gap-2">

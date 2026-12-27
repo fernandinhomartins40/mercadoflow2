@@ -1200,7 +1200,6 @@ const CampaignList: React.FC<{ marketId: string }> = ({ marketId }) => {
         title="Monte, revise e publique os encartes da loja." 
         side={<ActionHub icon={Newspaper} actions={[
           ...(canEdit ? [{ label: creating ? 'Criando...' : 'Novo encarte', icon: Plus, onClick: () => { if (!creating) void create(); } }] : []),
-          { label: 'Voltar às ofertas', icon: Newspaper, to: '/app/promocoes' },
         ]} />} />
       <RoleNotice area="OPERATION" what="criar, editar nem publicar encartes" />
       {error && <p role="alert" className="text-sm" style={{ color: 'var(--fx-red)' }}>{error}</p>}
@@ -1234,7 +1233,7 @@ const CampaignList: React.FC<{ marketId: string }> = ({ marketId }) => {
                     <button type="button" className={`fx-row ${on ? 'selected' : ''}`} aria-current={on || undefined}
                       onClick={() => {
                         setSelected(c.id);
-                        if (window.innerWidth < 1100) requestAnimationFrame(() => document.getElementById('art-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+                        if (window.innerWidth < 1280) requestAnimationFrame(() => document.getElementById('art-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
                       }}>
                       {cover ? <img src={cover.url} alt="" className="fx-thumb" style={{ width: 52, height: 52, objectFit: 'cover', objectPosition: 'top' }} loading="lazy" />
                         : <span className="fx-icon-tile" style={{ width: 52, height: 52 }}><Newspaper aria-hidden="true" /></span>}

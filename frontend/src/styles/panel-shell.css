@@ -1,0 +1,123 @@
+/*
+ * Casca única dos painéis (components/layout/PanelShell): lateral com nomes no
+ * computador, barra no pé e menu completo no celular. A lateral escura é do
+ * super-admin. As cores vêm dos tokens de flow-core.css.
+ */
+.fx-app.ps { --ps-side: 252px; display: grid; grid-template-columns: var(--ps-side) minmax(0, 1fr); background: #fff; }
+.ps-skip { position: fixed; left: 12px; top: -60px; z-index: 80; padding: 10px 16px; border-radius: 12px; background: var(--fx-forest); color: #fff; font-weight: 700; }
+.ps-skip:focus { top: 12px; }
+
+/* ── Lateral ── */
+.ps-side {
+  position: sticky; top: 0; height: 100vh; height: 100dvh; box-sizing: border-box; overflow-y: auto; z-index: 30;
+  display: flex; flex-direction: column; gap: 14px; padding: 22px 14px 16px; background: var(--fx-card-2);
+}
+.ps-logo { display: block; margin: 2px 12px 2px; }
+.ps-logo img { display: block; width: 172px; height: auto; }
+.ps-tag { align-self: flex-start; margin-left: 12px; padding: 3px 10px; border-radius: 999px; background: #D6F7E0; color: var(--fx-forest); font-size: 13px; font-weight: 700; }
+.ps-nav { display: flex; flex-direction: column; gap: 8px; }
+.ps-group { display: flex; flex-direction: column; gap: 2px; }
+.ps-group-title { padding: 8px 12px 4px; font-size: 13px; font-weight: 600; color: var(--fx-muted); }
+.ps-link {
+  display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 0 12px; border-radius: 12px;
+  color: var(--fx-forest); font-size: 15px; font-weight: 600; text-decoration: none;
+}
+.ps-link svg { width: 19px; height: 19px; flex-shrink: 0; }
+.ps-link:hover { background: #E3F2E9; }
+.ps-link[aria-current="page"] { background: var(--fx-lime); color: var(--fx-lime-ink); font-weight: 700; }
+.ps-badge { margin-left: auto; padding: 1px 8px; border-radius: 999px; background: var(--fx-forest); color: #fff; font-size: 12.5px; font-weight: 700; line-height: 1.5; }
+.ps-foot { margin-top: auto; padding-top: 10px; display: flex; flex-direction: column; gap: 12px; }
+.ps-ask { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 14px; border-radius: 14px; background: var(--fx-forest); color: #fff; font-size: 15px; font-weight: 700; text-decoration: none; }
+.ps-ask:hover { background: var(--fx-forest-2); }
+.ps-ask[aria-current="page"] { box-shadow: 0 0 0 3px var(--fx-lime); }
+.ps-ask svg { width: 19px; height: 19px; }
+.ps-user { display: flex; align-items: center; gap: 10px; padding: 2px 0 0 8px; }
+.ps-initials { display: grid; place-items: center; width: 38px; height: 38px; flex-shrink: 0; border-radius: 50%; background: #D6F7E0; color: var(--fx-forest); font-size: 14px; font-weight: 800; }
+.ps-who { flex: 1; min-width: 0; }
+.ps-who a, .ps-who b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--fx-forest); font-size: 14.5px; font-weight: 700; text-decoration: none; }
+.ps-who a:hover { text-decoration: underline; }
+.ps-who small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: var(--fx-muted); }
+.ps-out { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border: 0; border-radius: 12px; background: none; color: var(--fx-muted); cursor: pointer; }
+.ps-out:hover { background: #E3F2E9; color: var(--fx-forest); }
+.ps-out svg { width: 18px; height: 18px; }
+
+/* Notebook: menu longo cabe sem rolar. */
+@media (min-width: 1024px) and (max-height: 940px) {
+  .ps-side { gap: 10px; padding-top: 16px; padding-bottom: 12px; }
+  .ps-nav { gap: 4px; }
+  .ps-side .ps-link { min-height: 34px; }
+  .ps-side .ps-group-title { padding: 6px 12px 2px; }
+}
+
+/* Super-admin: lateral escura. */
+.ps-dark .ps-side { background: var(--fx-dock); }
+.ps-dark .ps-side, .ps-dark .ps-side * { scrollbar-color: rgba(255, 255, 255, .25) transparent; }
+.ps-dark .ps-tag { background: rgba(213, 255, 101, .16); color: var(--fx-lime); }
+.ps-dark .ps-side .ps-group-title, .ps-dark .ps-side .ps-who small, .ps-dark .ps-side .ps-out { color: #A9CDB9; }
+.ps-dark .ps-side .ps-link { color: #E3F5EA; }
+.ps-dark .ps-side .ps-link:hover, .ps-dark .ps-side .ps-out:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+.ps-dark .ps-side .ps-link[aria-current="page"] { background: var(--fx-lime); color: var(--fx-lime-ink); }
+.ps-dark .ps-side .ps-who a, .ps-dark .ps-side .ps-who b { color: #E3F5EA; }
+.ps-dark .ps-side .ps-initials { background: var(--fx-lime); }
+.ps-dark .ps-side :focus-visible, .ps-dark .ps-bar :focus-visible, .ps-dark .ps-top :focus-visible { outline-color: var(--fx-lime); }
+
+/* ── Conteúdo ── */
+.ps-body { min-width: 0; }
+.fx-clean.ps .fx-main { max-width: 1320px; margin: 0; padding: 30px clamp(18px, 3vw, 44px) 56px; }
+.fx-clean.ps .fx-main:focus { outline: none; }
+.ps-tabs {
+  display: flex; gap: 4px 26px; margin-bottom: 22px; border-bottom: 1px solid var(--fx-line);
+  overflow-x: auto; scrollbar-width: none;
+}
+.ps-tabs::-webkit-scrollbar { display: none; }
+.ps-tabs a { display: inline-flex; align-items: center; min-height: 44px; color: var(--fx-muted); font-size: 15.5px; font-weight: 700; text-decoration: none; white-space: nowrap; border-bottom: 3px solid transparent; }
+.ps-tabs a:hover { color: var(--fx-forest); }
+.ps-tabs a[aria-current="page"] { color: var(--fx-forest); border-bottom-color: #00B96A; }
+.ps-tabs a:focus-visible { outline-offset: -3px; }
+
+/* ── Celular e tablet: topo com a marca, barra no pé ── */
+.ps-top, .ps-bar, .ps-sheet { display: none; }
+@media (max-width: 1023px) {
+  .fx-app.ps { display: block; }
+  .ps-side { display: none; }
+  .ps-top {
+    position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    min-height: 60px; box-sizing: border-box; padding: calc(8px + env(safe-area-inset-top, 0px)) 18px 8px; background: var(--fx-card-2);
+  }
+  .ps-top .ps-logo { margin: 0; }
+  .ps-top .ps-logo img { width: 160px; }
+  .ps-top .ps-tag { align-self: center; margin: 0; }
+  .ps-dark .ps-top { background: var(--fx-dock); }
+  .ps-dark .ps-top .ps-tag { background: var(--fx-lime); color: var(--fx-lime-ink); }
+  .ps-ask-round { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--fx-forest); color: #fff; }
+  .ps-ask-round svg { width: 20px; height: 20px; }
+  .fx-clean.ps .fx-main { padding: 20px 18px calc(100px + env(safe-area-inset-bottom, 0px)); }
+  .ps-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; display: flex; background: #fff; border-top: 1px solid var(--fx-line);
+    padding: 6px max(6px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(6px, env(safe-area-inset-left, 0px));
+  }
+  .ps-bar a, .ps-bar button {
+    flex: 1; min-width: 0; min-height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 0;
+    border: 0; background: none; color: var(--fx-muted); font: inherit; font-size: 12.5px; font-weight: 700; text-decoration: none; cursor: pointer;
+  }
+  .ps-bar i { display: grid; place-items: center; width: 50px; height: 28px; border-radius: 999px; }
+  .ps-bar svg { width: 20px; height: 20px; }
+  .ps-bar [aria-current="page"], .ps-bar .on { color: var(--fx-forest); }
+  .ps-bar [aria-current="page"] i, .ps-bar .on i { background: var(--fx-lime); color: var(--fx-lime-ink); }
+  .ps-dark .ps-bar { background: var(--fx-dock); border-top-color: #0C4A3B; }
+  .ps-dark .ps-bar a, .ps-dark .ps-bar button { color: #CFE9DA; }
+  .ps-dark .ps-bar [aria-current="page"], .ps-dark .ps-bar .on { color: var(--fx-lime); }
+  .ps-sheet {
+    position: fixed; inset: 0; bottom: calc(65px + env(safe-area-inset-bottom, 0px)); z-index: 34; overflow-y: auto; overscroll-behavior: contain;
+    display: flex; flex-direction: column; gap: 14px; background: #fff; padding: calc(16px + env(safe-area-inset-top, 0px)) 18px 20px;
+  }
+  .ps-sheet header { display: flex; align-items: center; justify-content: space-between; }
+  .ps-sheet header b { font-size: 27px; font-weight: 800; letter-spacing: -.035em; color: var(--fx-forest); }
+  .ps-sheet header button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 12px; background: var(--fx-card-2); color: var(--fx-forest); cursor: pointer; }
+  .ps-sheet .ps-group-title { padding-left: 0; font-size: 14px; }
+  .ps-sheet .ps-link { min-height: 48px; font-size: 16px; font-weight: 700; }
+  .ps-sheet .ps-user { padding: 14px 0 0; border-top: 1px solid var(--fx-line); }
+}
+/* Teclado aberto no celular deitado: a lateral baixa rola, a barra não cobre campos. */
+@media (max-width: 1023px) and (max-height: 420px) { .ps-bar { position: static; } .ps-sheet { bottom: 0; z-index: 40; } }
+@media print { .ps-side, .ps-top, .ps-bar, .ps-tabs, .ps-skip { display: none !important; } .fx-app.ps { display: block; } }

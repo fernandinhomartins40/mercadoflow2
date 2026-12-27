@@ -80,7 +80,7 @@ const DeleteAccountCard: React.FC = () => {
             <p className="text-sm" style={{ color: 'var(--text-primary)' }}>
               A sua conta está marcada para exclusão em {formatDay(status.scheduledFor)}.
             </p>
-            <button type="button" disabled={busy} className={BTN} style={{ background: 'var(--brand-500, #22c55e)', color: '#fff', alignSelf: 'flex-start' }}
+            <button type="button" disabled={busy} className={BTN} style={{ background: 'var(--brand-500, #00b96a)', color: '#fff', alignSelf: 'flex-start' }}
               onClick={() => { void giveUp(); }}>
               Desistir da exclusão
             </button>
@@ -90,14 +90,14 @@ const DeleteAccountCard: React.FC = () => {
             <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
               Apaga o seu acesso e os seus dados pessoais. {owner ? 'Se você é o único na equipe, a conta da loja também é encerrada.' : ''}
             </p>
-            <button type="button" className={BTN} style={{ color: '#b91c1c', border: '1px solid #fecaca', alignSelf: 'flex-start' }}
+            <button type="button" className={BTN} style={{ color: '#b3261e', border: '1px solid #f5c2bc', alignSelf: 'flex-start' }}
               onClick={() => setOpen(true)}>
               Excluir minha conta
             </button>
           </div>
         ) : (
           <form className="flex flex-col gap-3" onSubmit={submit}>
-            <div className="rounded-lg p-3 text-sm" style={{ background: '#fef2f2', border: '1px solid #fecaca', color: '#7f1d1d' }}>
+            <div className="rounded-lg p-3 text-sm" style={{ background: '#fde5e2', border: '1px solid #f5c2bc', color: '#b3261e' }}>
               <p className="font-semibold">Antes de continuar, saiba o que acontece:</p>
               <ul className="mt-1 list-disc pl-5">
                 <li>O seu acesso é bloqueado na hora, no painel e no Bipaê.</li>
@@ -118,7 +118,7 @@ const DeleteAccountCard: React.FC = () => {
               Entendi e quero excluir a minha conta.
             </label>
             <div className="flex flex-wrap gap-2">
-              <button type="submit" disabled={busy || !confirmed || !password} className={BTN} style={{ background: '#b91c1c', color: '#fff' }}>
+              <button type="submit" disabled={busy || !confirmed || !password} className={BTN} style={{ background: '#b3261e', color: '#fff' }}>
                 {busy ? 'Enviando…' : 'Excluir minha conta'}
               </button>
               <button type="button" className={BTN} style={{ color: 'var(--text-primary)' }}

@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import SuperAdminLayout from '../components/layout/SuperAdminLayout';
 import Button from '../components/common/Button';
+import MetricsCard from '../components/dashboard/MetricsCard';
 import PageHero from '../components/dashboard/PageHero';
 import PanelSection from '../components/dashboard/PanelSection';
 import api from '../services/api';
@@ -442,30 +443,13 @@ const SuperAdminCatalogManager: React.FC = () => {
               </Button>
             </>
           }
-          feature={
-            <>
-              <div className="dashboard-glow-card">
-                <span className="section-kicker">Total unico no catalogo</span>
-                <h3>{totalElements} GTINs unicos</h3>
-                <strong>{rows.length} visíveis nesta página</strong>
-                <p>{rowsPage ? `Pagina ${rowsPage.number + 1} de ${Math.max(rowsPage.totalPages, 1)}. Reimportacoes atualizam GTINs existentes e nao aumentam este total.` : 'Carregue a base para ver o recorte atual.'}</p>
-              </div>
-
-              <div className="dashboard-command-mosaic">
-                <div className="dashboard-mini-tile">
-                  <span>Busca atual</span>
-                  <strong>{search.trim() || 'Sem filtro'}</strong>
-                  <small>GTIN, nome ou marca</small>
-                </div>
-                <div className="dashboard-mini-tile accent">
-                  <span>Preview do editor</span>
-                  <strong>{editorImageUrl ? 'Com imagem' : 'Sem imagem'}</strong>
-                  <small>Preview ao vivo</small>
-                </div>
-              </div>
-            </>
-          }
         />
+
+        <div className="grid gap-3 sm:grid-cols-3">
+          <MetricsCard title="Produtos no catálogo" value={totalElements} caption="GTINs únicos. Reimportar atualiza os que já existem, sem aumentar o total." />
+          <MetricsCard title="Nesta página" value={rows.length} caption={rowsPage ? `Página ${rowsPage.number + 1} de ${Math.max(rowsPage.totalPages, 1)}` : 'Carregue a base para ver'} />
+          <MetricsCard title="Busca atual" value={search.trim() || 'Sem filtro'} caption="GTIN, nome ou marca" />
+        </div>
 
         <PanelSection className="dashboard-form-panel catalog-admin-search-panel" kicker="Consulta" title="Produtos cadastrados">
           <div className="catalog-admin-search-row">
@@ -492,7 +476,7 @@ const SuperAdminCatalogManager: React.FC = () => {
           ) : null}
         </PanelSection>
 
-        <PanelSection className="catalog-admin-list-panel" kicker="Listagem" title={`Produtos unicos do catalogo global (${totalElements})`}>
+        <PanelSection className="catalog-admin-list-panel" kicker="Listagem" title={`Produtos únicos do catálogo global (${totalElements})`}>
           {loading ? (
             <div className="panel-empty">Carregando catálogo...</div>
           ) : (

@@ -4,6 +4,7 @@ import {
   ArrowLeft, Bot, CheckCircle2, Copy, Download, Eye, EyeOff, FolderOpen, ImagePlus, KeyRound, Layers, Loader2, Plus, RefreshCw, Save, Sparkles, Trash2, Upload, Wand2,
 } from 'lucide-react';
 import SuperAdminLayout from '../components/layout/SuperAdminLayout';
+import PageHeader from '../components/layout/PageHeader';
 import Button from '../components/common/Button';
 import { artAdminService, apiMessage } from '../services/art.service';
 import type {
@@ -1140,6 +1141,7 @@ const SuperAdminArtThemes: React.FC = () => {
           <ThemeEditor id={themeId} aiReady={aiReady} occasions={occasions} />
         ) : (
           <>
+            <PageHeader title="Os fundos e as artes que as lojas usam nos encartes." />
             <AiKeyCard settings={settings} onChange={setSettings} />
             <CodexMcpCard />
             <ThemeGallery aiReady={aiReady} />

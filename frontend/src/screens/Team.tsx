@@ -94,7 +94,7 @@ const Team: React.FC = () => {
   };
 
   if (!data) {
-    return <Layout><p className="text-sm" style={{ color: error ? '#991b1b' : 'var(--text-muted)' }}>{error || 'Carregando equipe...'}</p></Layout>;
+    return <Layout><p className="text-sm" style={{ color: error ? '#b3261e' : 'var(--text-muted)' }}>{error || 'Carregando equipe...'}</p></Layout>;
   }
 
   const roleLabel = (code: string) => data.roles.find((r) => r.code === code)?.label || code;
@@ -109,7 +109,7 @@ const Team: React.FC = () => {
         <PageHero title={<>Quem cuida da loja <mark>com você.</mark></>} side={<p className="fx-chip gray" style={{ fontSize: 14, padding: "8px 14px" }} data-testid="seats">{unlimited ? `${data.seats.active} pessoas` : `${data.seats.active} de ${data.seats.limit} pessoas`}{data.seats.pending > 0 && ` · ${data.seats.pending} convite(s) em aberto`}</p>} />
 
         {notice && <p role="status" className="rounded-xl p-3 text-sm" style={{ background: 'var(--surface-soft)', color: 'var(--text-primary)' }}>{notice}</p>}
-        {error && <p role="alert" className="rounded-xl p-3 text-sm" style={{ background: '#fef2f2', color: '#991b1b' }}>{error}</p>}
+        {error && <p role="alert" className="rounded-xl p-3 text-sm" style={{ background: '#fde5e2', color: '#b3261e' }}>{error}</p>}
 
         {/* Convidar */}
         <section className={CARD} style={CARD_STYLE} aria-label="Convidar pessoa">
@@ -148,7 +148,7 @@ const Team: React.FC = () => {
               </p>
               <div className="sm:col-span-2 lg:col-span-4">
                 <button type="submit" disabled={busy} className="rounded-lg px-4 py-2 text-sm font-semibold disabled:opacity-60"
-                  style={{ background: 'var(--brand-500, #22c55e)', color: '#fff' }}>
+                  style={{ background: 'var(--brand-500, #00b96a)', color: '#fff' }}>
                   {busy ? 'Enviando...' : 'Enviar convite'}
                 </button>
               </div>
@@ -165,7 +165,7 @@ const Team: React.FC = () => {
               </button>
               {whatsapp && (
                 <a href={whatsapp} target="_blank" rel="noreferrer" className="flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold"
-                  style={{ background: '#16a34a', color: '#fff' }}>
+                  style={{ background: '#007741', color: '#fff' }}>
                   <MessageCircle size={13} /> Enviar pelo WhatsApp
                 </a>
               )}
@@ -183,7 +183,7 @@ const Team: React.FC = () => {
                 <li key={i.id} className="flex flex-wrap items-center gap-2 rounded-lg p-3 text-sm" style={{ background: 'var(--surface-soft)', color: 'var(--text-primary)' }}>
                   <span className="min-w-0 flex-1">
                     <strong>{i.email}</strong> · {roleLabel(i.team_role)}{multiStore ? ` · ${i.store}` : ''}
-                    <span className="block text-xs" style={{ color: i.expired ? '#b91c1c' : 'var(--text-muted)' }}>
+                    <span className="block text-xs" style={{ color: i.expired ? '#b3261e' : 'var(--text-muted)' }}>
                       {i.expired ? 'Venceu' : `Vale até ${new Date(i.expires_at).toLocaleDateString('pt-BR')}`}
                     </span>
                   </span>
@@ -192,7 +192,7 @@ const Team: React.FC = () => {
                     <RotateCw size={12} /> Reenviar
                   </button>
                   <button type="button" disabled={busy} onClick={() => act(() => api.delete(`${base}/invites/${i.id}`), 'Convite cancelado.')}
-                    className="rounded-lg px-3 py-1.5 text-xs font-semibold" style={{ color: '#b91c1c' }}>
+                    className="rounded-lg px-3 py-1.5 text-xs font-semibold" style={{ color: '#b3261e' }}>
                     Cancelar
                   </button>
                 </li>
@@ -216,7 +216,7 @@ const Team: React.FC = () => {
                   </span>
                 </span>
                 {m.teamRole === 'DONO' ? (
-                  <span className="rounded-full px-2 py-0.5 text-xs font-semibold" style={{ background: '#dcfce7', color: '#166534' }}>Dono</span>
+                  <span className="rounded-full px-2 py-0.5 text-xs font-semibold" style={{ background: '#d6f7e0', color: '#007741' }}>Dono</span>
                 ) : (
                   <>
                     <select aria-label={`Papel de ${m.name}`} className={INPUT} style={INPUT_STYLE} value={m.teamRole} disabled={busy}
@@ -250,7 +250,7 @@ const Team: React.FC = () => {
                 Esperando {data.transfer[0].to_name} ({data.transfer[0].to_email}) aceitar. Vale até {new Date(data.transfer[0].expires_at).toLocaleDateString('pt-BR')}.
               </span>
               <button type="button" disabled={busy} onClick={() => act(() => api.delete(base + '/transfer'), 'Pedido de transferência cancelado.')}
-                className="rounded-lg px-3 py-1.5 text-xs font-semibold" style={{ color: '#b91c1c' }}>
+                className="rounded-lg px-3 py-1.5 text-xs font-semibold" style={{ color: '#b3261e' }}>
                 Cancelar pedido
               </button>
             </div>

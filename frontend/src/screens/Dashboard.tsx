@@ -460,7 +460,7 @@ const Dashboard: React.FC = () => {
 
 /** As três decisões que mais valem: uma frase, um valor e o caminho para decidir. */
 const DecideNow: React.FC<{ n: number; loading: boolean; top: ReturnType<typeof useDecisionQueue>['items'] }> = ({ n, loading, top }) => (
-  <Card as="section" aria-label="Faça hoje">
+  <Forest className="keep" aria-label="Faça hoje">
     <PanelTitle title="Faça hoje" sub={n > 0 ? 'As sugestões do Tino que mais valem. Nada muda sem o seu sim.' : 'Nada esperando você'} />
     {loading ? <Loader2 className="animate-spin" aria-label="Carregando" style={{ marginTop: 16 }} /> : top.length === 0 ? (
       <p className="fx-muted" style={{ margin: '14px 0 0' }}>A análise roda de madrugada e a cada lote de notas. Quando algo pedir sua decisão, aparece aqui.</p>
@@ -482,7 +482,7 @@ const DecideNow: React.FC<{ n: number; loading: boolean; top: ReturnType<typeof 
       </ul>
     )}
     {n > top.length && <Link to="/app/decidir" className="fx-more-link">Ver todas as {n} sugestões<ArrowRight aria-hidden="true" /></Link>}
-  </Card>
+  </Forest>
 );
 
 /** O que o dono faz todo dia, a um toque do Início. */

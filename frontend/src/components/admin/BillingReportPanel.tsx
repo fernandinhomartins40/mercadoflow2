@@ -25,7 +25,7 @@ const Tile: React.FC<{
   hint?: string;
   tone?: 'neutral' | 'good' | 'warn';
 }> = ({ icon, label, value, hint, tone = 'neutral' }) => {
-  const color = tone === 'good' ? '#15803d' : tone === 'warn' ? '#b45309' : 'var(--text-primary)';
+  const color = tone === 'good' ? '#007741' : tone === 'warn' ? '#7a4700' : 'var(--text-primary)';
   return (
     <div
       className="flex flex-col gap-1 rounded-xl p-4"
@@ -81,7 +81,7 @@ const BillingReportPanel: React.FC = () => {
     return (
       <div
         className="flex items-center gap-2 rounded-xl p-4 text-sm"
-        style={{ background: '#fef2f2', border: '1px solid #fecaca', color: '#991b1b' }}
+        style={{ background: '#fde5e2', border: '1px solid #f5c2bc', color: '#b3261e' }}
       >
         <AlertTriangle size={16} />
         {error || 'Relatório indisponível.'}
@@ -125,10 +125,10 @@ const BillingReportPanel: React.FC = () => {
           {report.cancelingAccounts > 0 && (
             <div
               className="flex items-center gap-3 rounded-xl p-3"
-              style={{ background: '#fffbeb', border: '1px solid #fde68a' }}
+              style={{ background: '#fff0cf', border: '1px solid #f0d391' }}
             >
-              <Clock size={16} style={{ color: '#b45309' }} />
-              <span className="text-sm" style={{ color: '#92400e' }}>
+              <Clock size={16} style={{ color: '#7a4700' }} />
+              <span className="text-sm" style={{ color: '#7a4700' }}>
                 <strong>{fmtNumber(report.cancelingAccounts)}</strong> assinatura(s) com cancelamento
                 agendado para o fim do período
               </span>
@@ -137,10 +137,10 @@ const BillingReportPanel: React.FC = () => {
           {report.unbilledAccounts > 0 && (
             <div
               className="flex items-center gap-3 rounded-xl p-3"
-              style={{ background: '#fef2f2', border: '1px solid #fecaca' }}
+              style={{ background: '#fde5e2', border: '1px solid #f5c2bc' }}
             >
-              <Ban size={16} style={{ color: '#b91c1c' }} />
-              <span className="text-sm" style={{ color: '#991b1b' }}>
+              <Ban size={16} style={{ color: '#b3261e' }} />
+              <span className="text-sm" style={{ color: '#b3261e' }}>
                 <strong>{fmtNumber(report.unbilledAccounts)}</strong> conta(s) em plano pago sem
                 assinatura no Asaas — receita não está entrando
               </span>
@@ -189,7 +189,7 @@ const BillingReportPanel: React.FC = () => {
 
       {report.unbilled.length > 0 && (
         <section>
-          <h3 className="mb-2 flex items-center gap-2 text-sm font-bold" style={{ color: '#b91c1c' }}>
+          <h3 className="mb-2 flex items-center gap-2 text-sm font-bold" style={{ color: '#b3261e' }}>
             <Ban size={15} />
             Contas pagas sem cobrança ativa
           </h3>
@@ -214,7 +214,7 @@ const BillingReportPanel: React.FC = () => {
                   <tr key={row.marketId} style={{ borderTop: '1px solid var(--border-soft)' }}>
                     <td className="px-3 py-2" style={{ color: 'var(--text-primary)' }}>{row.marketName}</td>
                     <td className="px-3 py-2" style={{ color: 'var(--text-muted)' }}>{row.planName}</td>
-                    <td className="px-3 py-2 font-semibold" style={{ color: '#b91c1c' }}>
+                    <td className="px-3 py-2 font-semibold" style={{ color: '#b3261e' }}>
                       {formatPrice(row.monthlyPriceCents)}/mês
                     </td>
                     <td className="px-3 py-2" style={{ color: 'var(--text-muted)' }}>{fmtDate(row.createdAt)}</td>

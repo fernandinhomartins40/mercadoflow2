@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { invalidateCached, useCached } from '../../hooks/useCached';
+import { invalidateCached, useCached, usePeekCached } from '../../hooks/useCached';
 import { marketService } from '../../services/market.service';
 import { copilotAgentsService, type CopilotDecision } from '../../services/aiPlatform.service';
 import { ACTION_LABEL } from '../../components/intelligence/RecommendationCard';
@@ -142,4 +142,11 @@ export const useDecisionQueue = (marketId: string | null | undefined, enabled = 
   const failed = on && !recsQ.loading && !tinoQ.loading && !!recsQ.error && !!tinoQ.error && !recsQ.data && !tinoQ.data;
   const setTinoList = (fn: (cur: CopilotDecision[]) => CopilotDecision[]) => setTino((cur) => fn(cur ?? tinoQ.data ?? []));
   return { items, recs, tino, setTino: setTinoList, total, cap, loading, failed, reload };
+};
+
+/** Quantas decisões esperam, pelo que o Início ou o Decidir já buscaram (não faz chamada nova). */
+export const useDecisionCount = (marketId: string | null | undefined) => {
+  const recs = usePeekCached<RecommendationItem[]>(marketId ? `recs:${marketId}` : null);
+  const tino = usePeekCached<CopilotDecision[]>(marketId ? `tino:${marketId}` : null);
+  return (recs?.length ?? 0) + (tino ?? []).filter(isOpen).length;
 };

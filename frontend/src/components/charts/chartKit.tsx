@@ -8,11 +8,11 @@ import React from 'react';
  * a cor da série.
  */
 export const C = {
-  main: '#157A3D',
+  main: '#007741',
   compare: '#5B86C5',
-  grid: '#E1E8E2',
-  axis: '#5F7067',
-  ink: '#0B1F16',
+  grid: '#d9e8df',
+  axis: '#4b6b5e',
+  ink: '#004831',
   surface: '#FFFFFF',
 };
 

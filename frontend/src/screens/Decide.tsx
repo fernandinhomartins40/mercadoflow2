@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { CheckCircle2, ChevronDown, ClipboardList, History, Inbox, Loader2, Lock, Pause, Play, RefreshCw, Sparkles } from 'lucide-react';
+import { CheckCircle2, ChevronDown, ClipboardList, Loader2, Lock, Pause, Play, RefreshCw, Sparkles } from 'lucide-react';
 import Layout from '../components/layout/Layout';
 import { ActionHub, Card, Chip, PageHero, PanelTitle, PillTabs, Thumb } from '../components/flow/Flow';
 import RecommendationDesk from '../components/intelligence/RecommendationDesk';
@@ -36,7 +36,7 @@ import type { OpportunityItem } from '../types/analytics.types';
 
 const ATTENTION_TYPES = new Set(['ANOMALIA_DE_VENDAS', 'VIZINHANCA_ABAIXO_DO_CUSTO', 'QUEDA_DE_VENDAS', 'RISCO_DE_RUPTURA']);
 
-type Tab = 'decidir' | 'resultado';
+type Tab = 'decidir' | 'resultado' | 'como';
 type Filter = 'tudo' | QueueGroup;
 
 const FILTER_ORDER: Filter[] = ['tudo', 'comprar', 'promover', 'capital', 'preco', 'entregas', 'outros'];
@@ -48,14 +48,15 @@ const Decide: React.FC = () => {
   const { marketId } = useAuth();
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
-  const tab: Tab = params.get('aba') === 'resultado' ? 'resultado' : 'decidir';
+  const aba = params.get('aba');
+  // ?config=1 é o endereço antigo de "Como o Tino trabalha".
+  const tab: Tab = aba === 'resultado' ? 'resultado' : aba === 'como' || params.get('config') === '1' ? 'como' : 'decidir';
   const filter = (FILTER_ORDER.includes(params.get('filtro') as Filter) ? params.get('filtro') : 'tudo') as Filter;
   const queue = useDecisionQueue(marketId);
   const [signals, setSignals] = useState<OpportunityItem[]>([]);
   const [locked, setLocked] = useState<{ total: number; impacto: number | null }>({ total: 0, impacto: null });
   const [selected, setSelected] = useState<string | null>(params.get('item'));
   // Item aberto: o escolhido, o primeiro por padrão, ou nenhum depois de fechar.
-  const [config, setConfig] = useState(params.get('config') === '1');
   const [paused, setPaused] = useState(false);
   const [anyAlone, setAnyAlone] = useState(false);
   const [checking, setChecking] = useState(false);
@@ -203,14 +204,11 @@ const Decide: React.FC = () => {
     </>
   );
 
-  const hub = (
+  const hub = tab === 'decidir' ? (
     <ActionHub icon={Sparkles} label="Ações do Decidir" actions={[
-      tab === 'resultado'
-        ? { label: 'Voltar às sugestões', icon: Inbox, onClick: () => setParam('aba', null) }
-        : { label: 'Ver o que já decidi', icon: History, onClick: () => setParam('aba', 'resultado') },
-      ...(tab === 'decidir' ? [{ label: checking ? 'Procurando…' : 'Procurar sugestões novas', icon: RefreshCw, onClick: check }] : []),
+      { label: checking ? 'Procurando…' : 'Procurar sugestões novas', icon: RefreshCw, onClick: check },
     ]} />
-  );
+  ) : undefined;
 
   const detail = (it: QueueItem) => {
     if (!marketId) return null;
@@ -225,20 +223,19 @@ const Decide: React.FC = () => {
     <Layout>
       <PageHero
         title={tab === 'resultado' ? <>No que deu o que <mark>você decidiu.</mark></>
-          : queue.loading ? <>Decidir.</>
+          : tab === 'como' ? <>Escolha até onde cada agente vai.</>
+          : queue.loading ? <>Procurando o que pede uma decisão…</>
             : decisions === 0 ? <>Nada esperando <mark>você.</mark></>
               : <>A loja pede <mark>{decisions} {decisions === 1 ? 'decisão.' : 'decisões.'}</mark></>}
-        subtitle={tab === 'decidir' && decisions > 0 ? 'Sugestões do Tino. Você aprova ou dispensa; nada muda sem o seu sim.' : undefined}
+        subtitle={tab === 'decidir' && decisions > 0 ? 'Sugestões do Tino. Você aprova ou dispensa; nada muda sem o seu sim.' : tab === 'como' ? 'Os limites ficam em "Ajustar".' : undefined}
         side={hub}
       />
 
-      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
-        {anyAlone && (
-          <button type="button" className={`fx-btn small ${paused ? 'dark' : 'ghost'}`} onClick={togglePause} aria-pressed={paused}>
-            {paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}{paused ? 'Retomar o que o Tino faz sozinho' : 'Pausar o que o Tino faz sozinho'}
-          </button>
-        )}
-      </div>
+      {anyAlone && tab !== 'resultado' && (
+        <button type="button" className={`fx-btn small ${paused ? 'dark' : 'ghost'}`} style={{ alignSelf: 'flex-start' }} onClick={togglePause} aria-pressed={paused}>
+          {paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}{paused ? 'Retomar o que o Tino faz sozinho' : 'Pausar o que o Tino faz sozinho'}
+        </button>
+      )}
       {note && <p role="status" className="fx-muted" style={{ margin: 0 }}>{note}</p>}
       {error && <p role="alert" className="fx-chip red" style={{ whiteSpace: 'normal', padding: '10px 14px' }}>{error}</p>}
       {feedback && marketId && <DecisionFeedback feedback={feedback} marketId={marketId} onChange={setFeedback} onUndone={reloadAll} />}
@@ -302,7 +299,7 @@ const Decide: React.FC = () => {
               <div style={{ marginTop: 14 }}>
                 <CapitalPlanTab marketId={marketId} onAddToList={async (productId, units, reason) => {
                   await addItem({ productId, quantityTarget: Math.max(1, Math.round(units)), sourceTag: 'RESTOCK', reasonSummary: reason });
-                  setNote('Foi para a lista de compras. Ela vira pedido em Comprar.');
+                  setNote('Foi para a lista de compras. Ela vira pedido em Pedidos.');
                 }} />
               </div>
             </Card>
@@ -318,7 +315,7 @@ const Decide: React.FC = () => {
         </>
       )}
 
-      {config && marketId && <HowItWorks marketId={marketId} onClose={() => { setConfig(false); setParam('config', null); }} onAloneChange={setAnyAlone} />}
+      {tab === 'como' && marketId && <HowItWorks marketId={marketId} onAloneChange={setAnyAlone} />}
     </Layout>
   );
 };

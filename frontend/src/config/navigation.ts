@@ -1,178 +1,185 @@
 import {
-  ClipboardList,
-  Factory,
-  ShieldCheck,
-  CreditCard,
-  Database,
-  Globe2,
-  Home,
-  Map,
-  Plug,
-  Megaphone,
-  PackageSearch,
-  Settings,
-  ShoppingCart,
-  Sparkles,
-  Store,
-  Tag,
-  Users,
-  type LucideIcon,
+  ClipboardList, CreditCard, Database, Factory, Globe2, Home, Map, Megaphone, Monitor, PackageSearch,
+  Settings, ShoppingCart, Sparkles, Users, type LucideIcon,
 } from 'lucide-react';
+import { IS_GESTAO_APP } from '../lib/nativeApp';
 import { FEATURE_STATE_PRICES_ENABLED } from './features';
 
 /**
- * Arquitetura de informação do mercado: cada área da doca responde a UMA
- * pergunta do dono (docs/PROPOSTA-PAINEL-3-PASSOS.md).
- *  - Início: como está a loja?        - Decidir: o que eu faço agora?
- *  - Comprar: o que peço e para quem?  - Produtos: como vai este produto?
- *  - Vender: como vendo mais?
- * "Loja" (caixas, assinatura, equipe, conta) é de configurar uma vez: fica no
- * menu do avatar, fora da doca. A doca, o mapa e as trilhas leem daqui.
+ * Navegação do painel do mercado. Dois níveis e nada mais: a tela no menu
+ * lateral e, dentro dela, uma linha de abas. Cada coisa tem um nome só, o mesmo
+ * no menu, no título e nos botões. O menu, a barra do celular e os títulos leem
+ * daqui.
  */
 
-export interface DestinationPage {
+export interface PageTab {
+  to: string;
+  label: string;
+  /** Valor de `?aba=` que abre esta parte. Sem valor, é a parte padrão da rota. */
+  aba?: string;
+  /** Outros valores de `aba` que caem aqui (links antigos). */
+  abaAliases?: string[];
+  alsoMatches?: string[];
+  ownerOnly?: boolean;
+}
+
+export interface NavPage {
   to: string;
   label: string;
   icon: LucideIcon;
-  /** Outras rotas que pertencem a esta página (ex.: detalhe do produto). */
+  /** Outras rotas desta tela; com "/" no fim, vale o prefixo. */
   alsoMatches?: string[];
-  exact?: boolean;
   adminOnly?: boolean;
-  /** Só para o dono da conta (equipe). */
   ownerOnly?: boolean;
-  /**
-   * Subitem: a página mora dentro de outra (o `to` da página-mãe). O menu
-   * mostra no máximo 9 itens principais (auditoria de 20/10, §4 C); os
-   * subitens aparecem em letra menor, logo abaixo da página-mãe.
-   */
-  parent?: string;
+  tabs?: PageTab[];
 }
 
-export interface Destination {
-  key: 'inicio' | 'decidir' | 'comprar' | 'produtos' | 'vender' | 'loja';
-  label: string;
-  /** Uma linha: para que serve o destino. */
-  hint: string;
-  icon: LucideIcon;
-  pages: DestinationPage[];
-  /** Fora da doca (fica no menu do avatar e no mapa). */
-  inDock?: boolean;
-}
+export interface NavGroup { title?: string; pages: NavPage[] }
 
-export const DESTINATIONS: Destination[] = [
+export const NAV_GROUPS: NavGroup[] = [
   {
-    key: 'inicio',
-    label: 'Início',
-    hint: 'Como está a loja',
-    icon: Home,
-    inDock: true,
     pages: [
-      { to: '/app', label: 'Início', icon: Home, exact: true, alsoMatches: ['/app/rede', '/app/clientes'] },
+      {
+        to: '/app', label: 'Início', icon: Home,
+        tabs: [
+          { to: '/app', label: 'Hoje' },
+          { to: '/app/rede', label: 'Semana e lojas' },
+          { to: '/app/clientes', label: 'Clientes' },
+        ],
+      },
+      {
+        to: '/app/decidir', label: 'Decidir', icon: Sparkles, alsoMatches: ['/app/copiloto', '/app/inteligencia'],
+        tabs: [
+          { to: '/app/decidir', label: 'Para decidir' },
+          { to: '/app/decidir?aba=resultado', label: 'No que deu', aba: 'resultado' },
+          { to: '/app/decidir?aba=como', label: 'Como o Tino trabalha', aba: 'como' },
+        ],
+      },
     ],
   },
   {
-    key: 'decidir',
-    label: 'Decidir',
-    hint: 'O que fazer agora',
-    icon: Sparkles,
-    inDock: true,
-    pages: [
-      { to: '/app/decidir', label: 'Decidir', icon: Sparkles, alsoMatches: ['/app/copiloto', '/app/inteligencia'] },
-    ],
-  },
-  {
-    key: 'comprar',
-    label: 'Comprar',
-    hint: 'Pedidos e fornecedores',
-    icon: ShoppingCart,
-    inDock: true,
+    title: 'Comprar',
     pages: [
       { to: '/app/lista-compras', label: 'Pedidos', icon: ShoppingCart },
-      // As duas páginas de fornecedor ficam juntas: quem vende e o que a loja deixa os vendedores verem.
-      { to: '/app/compras-digitais', label: 'Fornecedores', icon: Factory },
-      { to: '/app/vendedores', label: 'Vendedores e campanhas', icon: ShieldCheck, ownerOnly: true, parent: '/app/compras-digitais' },
+      {
+        to: '/app/compras-digitais', label: 'Fornecedores', icon: Factory,
+        tabs: [
+          { to: '/app/compras-digitais', label: 'Catálogos', aba: 'comprar' },
+          { to: '/app/compras-digitais?aba=campanhas', label: 'Ofertas recebidas', aba: 'campanhas' },
+          { to: '/app/compras-digitais?aba=pedidos', label: 'Pedidos digitais', aba: 'pedidos' },
+          { to: '/app/lista-compras?aba=fornecedores', label: 'Seus contatos', aba: 'fornecedores' },
+          { to: '/app/vendedores', label: 'Quem pode ver a loja', ownerOnly: true },
+        ],
+      },
     ],
   },
   {
-    key: 'produtos',
-    label: 'Produtos',
-    hint: 'Como vai cada produto',
-    icon: PackageSearch,
-    inDock: true,
+    title: 'Produtos',
     pages: [
       { to: '/app/produtos', label: 'Produtos', icon: PackageSearch, alsoMatches: ['/app/produtos/'] },
-      { to: '/app/contar', label: 'Contar estoque', icon: ClipboardList, parent: '/app/produtos' },
+      { to: '/app/contar', label: 'Contar estoque', icon: ClipboardList },
     ],
   },
   {
-    key: 'vender',
-    label: 'Vender',
-    hint: 'Ofertas, encartes, planta e prateleiras',
-    icon: Tag,
-    inDock: true,
+    title: 'Vender',
     pages: [
-      { to: '/app/promocoes', label: 'Ofertas', icon: Megaphone, alsoMatches: ['/app/encartes', '/app/encartes/'] },
-      { to: '/app/mapa-loja', label: 'Planta e prateleiras', icon: Map },
+      {
+        to: '/app/promocoes', label: 'Ofertas', icon: Megaphone,
+        tabs: [
+          { to: '/app/encartes', label: 'Encartes', alsoMatches: ['/app/encartes/'] },
+          { to: '/app/promocoes', label: 'Campanhas' },
+          { to: '/app/promocoes?aba=resultado', label: 'Resultado', aba: 'resultado' },
+        ],
+      },
+      { to: '/app/mapa-loja', label: 'Planta da loja', icon: Map },
     ],
   },
   {
-    key: 'loja',
-    label: 'Loja',
-    hint: 'Caixas, ERP, assinatura e conta',
-    icon: Store,
+    title: 'Loja',
     pages: [
-      // Conexões: caixas e ERP no mesmo lugar.
-      { to: '/app/pdvs', label: 'Caixas e ERP', icon: Store, alsoMatches: ['/app/download-agente'] },
-      { to: '/app/integracoes', label: 'Integrações (ERP)', icon: Plug, parent: '/app/pdvs' },
-      // Conta: perfil, plano e equipe.
-      { to: '/app/configuracoes', label: 'Conta', icon: Settings },
-      { to: '/app/assinatura', label: 'Assinatura e planos', icon: CreditCard, alsoMatches: ['/app/planos'], parent: '/app/configuracoes' },
-      { to: '/app/equipe', label: 'Equipe', icon: Users, ownerOnly: true, parent: '/app/configuracoes' },
-      { to: '/app/admin/catalogo', label: 'Catálogo global', icon: Database, adminOnly: true, parent: '/app/configuracoes' },
+      {
+        to: '/app/pdvs', label: 'Caixas e ERP', icon: Monitor,
+        tabs: [
+          { to: '/app/pdvs', label: 'Seus caixas' },
+          { to: '/app/pdvs?aba=ligar', label: 'Ligar um caixa', aba: 'ligar', abaAliases: ['agente', 'download'], alsoMatches: ['/app/download-agente'] },
+          { to: '/app/integracoes', label: 'ERP' },
+        ],
+      },
+      { to: '/app/equipe', label: 'Equipe', icon: Users, ownerOnly: true },
+      {
+        to: '/app/assinatura', label: 'Plano e pagamento', icon: CreditCard, alsoMatches: ['/app/planos'],
+        // No app Gestão as duas rotas mostram só o plano atual (regra das lojas de aplicativo).
+        tabs: IS_GESTAO_APP ? undefined : [
+          { to: '/app/assinatura', label: 'Seu plano' },
+          { to: '/app/planos', label: 'Comparar planos' },
+        ],
+      },
+      { to: '/app/configuracoes', label: 'Conta', icon: Settings, alsoMatches: ['/app/privacidade-clientes'] },
+    ],
+  },
+  {
+    title: 'Administração',
+    pages: [
+      { to: '/app/admin/catalogo', label: 'Catálogo global', icon: Database, adminOnly: true },
       ...(FEATURE_STATE_PRICES_ENABLED
-        ? [{ to: '/app/admin/precos-estaduais', label: 'Preços estaduais', icon: Globe2, adminOnly: true, parent: '/app/configuracoes' }]
+        ? [{ to: '/app/admin/precos-estaduais', label: 'Preços por estado', icon: Globe2, adminOnly: true }]
         : []),
     ],
   },
 ];
 
-const pageMatches = (page: DestinationPage, pathname: string) =>
-  page.exact
-    ? pathname === page.to
-    : pathname === page.to
-      || pathname.startsWith(`${page.to}/`)
-      || (page.alsoMatches ?? []).some((p) => (p.endsWith('/') ? pathname.startsWith(p) : pathname === p));
+/** Barra do pé do celular (o quinto lugar é o Menu). */
+export const BAR_PAGES = ['/app', '/app/decidir', '/app/lista-compras', '/app/produtos'];
 
-/** Páginas do destino visíveis para o papel do usuário. */
-export const visiblePages = (destination: Destination, isAdmin: boolean, isOwner = true) =>
-  destination.pages.filter((page) => (!page.adminOnly || isAdmin) && (!page.ownerOnly || isOwner || isAdmin));
+const pathOf = (to: string) => to.split('?')[0];
+const matches = (list: string[] | undefined, pathname: string) =>
+  (list ?? []).some((p) => (p.endsWith('/') ? pathname.startsWith(p) : pathname === p));
 
-/** Itens principais (sem subitens). Somados em todos os destinos, no máximo 9. */
-export const mainPages = (pages: DestinationPage[]) => pages.filter((page) => !page.parent);
-
-/** Subitens de uma página principal, na ordem do menu. */
-export const subPages = (pages: DestinationPage[], parentTo: string) => pages.filter((page) => page.parent === parentTo);
-
-/** Destino e página ativos para a rota atual (o Início é o padrão). */
-export const resolveLocation = (pathname: string) => {
-  for (const destination of DESTINATIONS) {
-    const page = destination.pages.find((p) => pageMatches(p, pathname));
-    if (page) return { destination, page };
-  }
-  return { destination: DESTINATIONS[0], page: DESTINATIONS[0].pages[0] };
+/** Aba aberta: a que declara o `?aba=` atual ou, sem ele, a padrão da rota. */
+const activeTab = (page: NavPage, pathname: string, aba: string | null) => {
+  const here = (page.tabs ?? []).filter((t) => pathOf(t.to) === pathname || matches(t.alsoMatches, pathname));
+  const exact = aba ? here.find((t) => t.aba === aba || t.abaAliases?.includes(aba)) : undefined;
+  if (exact) return exact;
+  // Sem ?aba= (ou com um valor de outra tela), vale a parte que abre pela rota limpa.
+  return here.find((t) => !t.to.includes('?') || matches(t.alsoMatches, pathname));
 };
 
-/** Nomes de telas que moram dentro de outra página do menu. */
+const pageMatches = (page: NavPage, pathname: string, aba: string | null) =>
+  page.to === pathname || matches(page.alsoMatches, pathname) || !!activeTab(page, pathname, aba);
+
+/** Tela e aba da rota atual; nulas em telas fora do menu (ex.: Perguntar ao Tino). */
+export const resolveLocation = (pathname: string, search = ''): { page: NavPage | null; tab: PageTab | null } => {
+  const query = new URLSearchParams(search);
+  // ?config=1 é o endereço antigo de "Como o Tino trabalha".
+  const aba = query.get('aba') ?? (query.get('config') === '1' ? 'como' : null);
+  const pages = NAV_GROUPS.flatMap((g) => g.pages);
+  // Uma aba declarada para este ?aba= manda mais que a tela da mesma rota:
+  // "Seus contatos" abre em /app/lista-compras, mas pertence a Fornecedores.
+  if (aba) {
+    const owner = pages.find((p) => p.tabs?.some((t) => pathOf(t.to) === pathname && t.aba === aba));
+    if (owner) return { page: owner, tab: activeTab(owner, pathname, aba) ?? null };
+  }
+  const page = pages.find((p) => pageMatches(p, pathname, aba)) ?? null;
+  return { page, tab: page ? activeTab(page, pathname, aba) ?? null : null };
+};
+
+interface Viewer { isAdmin: boolean; isOwner: boolean }
+const allowed = (x: { adminOnly?: boolean; ownerOnly?: boolean }, v: Viewer) =>
+  (!x.adminOnly || v.isAdmin) && (!x.ownerOnly || v.isOwner || v.isAdmin);
+
+/** Menu do papel de quem entrou. */
+export const visibleGroups = (viewer: Viewer) =>
+  NAV_GROUPS.map((g) => ({ ...g, pages: g.pages.filter((p) => allowed(p, viewer)) })).filter((g) => g.pages.length > 0);
+
+export const visibleTabs = (page: NavPage, viewer: Viewer) => (page.tabs ?? []).filter((t) => allowed(t, viewer));
+
+/** Nomes de telas que não estão no menu. */
 const TITLES: [RegExp, string][] = [
-  [/^\/app\/rede$/, 'Semana da loja'],
-  [/^\/app\/clientes$/, 'Clientes'],
   [/^\/app\/perguntar$/, 'Perguntar ao Tino'],
-  [/^\/app\/encartes(\/|$)/, 'Encartes'],
-  [/^\/app\/planos$/, 'Planos'],
   [/^\/app\/download-agente$/, 'Programa do caixa'],
   [/^\/app\/produtos\/.+/, 'Produto'],
 ];
 
 /** Nome da tela atual, como aparece no título da página. */
-export const pageTitle = (pathname: string) =>
-  TITLES.find(([re]) => re.test(pathname))?.[1] ?? resolveLocation(pathname).page.label;
+export const pageTitle = (pathname: string, search = '') =>
+  TITLES.find(([re]) => re.test(pathname))?.[1] ?? resolveLocation(pathname, search).page?.label ?? 'Início';

@@ -264,7 +264,7 @@ const SuperAdminCrawlerRunDetails: React.FC = () => {
           description="Acompanhe logs, throughput, checkpoints e artefatos deste run em tempo quase real. Quando houver falha, a retomada pode criar uma nova rodada aproveitando o progresso salvo."
           actions={
             <>
-              <ButtonLink variant="secondary" to="/super-admin/crawler">Voltar ao crawler</ButtonLink>
+              <ButtonLink variant="secondary" to="/super-admin/crawler">Voltar às coletas</ButtonLink>
               <Button variant="secondary" onClick={() => setAutoLive((current) => !current)}>
                 {autoLive ? 'Ao vivo ligado' : 'Ao vivo pausado'}
               </Button>

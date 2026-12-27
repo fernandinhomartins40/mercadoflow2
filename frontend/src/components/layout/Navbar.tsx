@@ -2,7 +2,7 @@ import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { LogOut, MessageSquare } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
-import { resolveLocation } from '../../config/navigation';
+import { resolveLocation } from '../../config/navigation.legacy';
 
 const FOCUS = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-700)]';
 

@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { formatDecimal } from '../utils/formatters';
-import SegmentedTabs from '../components/ui/SegmentedTabs';
 import { Link, useSearchParams } from 'react-router-dom';
 import Layout from '../components/layout/Layout';
 import Button from '../components/common/Button';
@@ -209,10 +208,10 @@ const CampanhasTab: React.FC<{ marketId: string; startOpen?: boolean }> = ({ mar
 
 const CLASS_CONFIG: Record<string, { bg: string; border: string; text: string; badge: string; icon: React.FC<any>; scoreColor: string }> = {
   BOOSTER:          { bg: 'var(--surface-success)', border: 'var(--border-success)', text: 'var(--brand-700)', badge: 'var(--brand-600)', icon: Zap, scoreColor: 'var(--brand-500)' },
-  REVENUE_LOSS:     { bg: '#fff7ed', border: '#fed7aa', text: '#9a3412', badge: '#ea580c', icon: AlertTriangle, scoreColor: '#f97316' },
-  BACKFIRE:         { bg: '#fef2f2', border: '#fecaca', text: '#991b1b', badge: '#dc2626', icon: TrendingDown, scoreColor: '#ef4444' },
-  NEUTRAL:          { bg: 'var(--surface-soft)', border: 'var(--border-soft)', text: 'var(--text-primary)', badge: 'var(--text-soft)', icon: Minus, scoreColor: '#94a3b8' },
-  INSUFFICIENT_DATA:{ bg: 'var(--surface-muted)', border: 'var(--border-soft)', text: 'var(--text-muted)', badge: 'var(--text-muted)', icon: Minus, scoreColor: '#cbd5e1' },
+  REVENUE_LOSS:     { bg: '#fff0cf', border: '#f0d391', text: '#7a4700', badge: '#ea580c', icon: AlertTriangle, scoreColor: '#f97316' },
+  BACKFIRE:         { bg: '#fde5e2', border: '#f5c2bc', text: '#b3261e', badge: '#b3261e', icon: TrendingDown, scoreColor: '#b3261e' },
+  NEUTRAL:          { bg: 'var(--surface-soft)', border: 'var(--border-soft)', text: 'var(--text-primary)', badge: 'var(--text-soft)', icon: Minus, scoreColor: '#5f7d70' },
+  INSUFFICIENT_DATA:{ bg: 'var(--surface-muted)', border: 'var(--border-soft)', text: 'var(--text-muted)', badge: 'var(--text-muted)', icon: Minus, scoreColor: '#a9c7b7' },
 };
 const DEFAULT_CFG = CLASS_CONFIG.NEUTRAL;
 
@@ -239,13 +238,13 @@ const LiftBar: React.FC<{ value: number; max: number; color: string }> = ({ valu
 const WindowRow: React.FC<{ w: PromoWindowSummary; idx: number }> = ({ w, idx }) => {
   const isPos = w.outcome === 'POSITIVE'; const isNeg = w.outcome === 'NEGATIVE';
   return (
-    <div className="flex flex-col gap-2 rounded-xl p-4" style={{ border: `1px solid ${isPos ? 'var(--border-success)' : isNeg ? '#fecaca' : 'var(--border-soft)'}`, background: isPos ? 'var(--surface-success)' : isNeg ? '#fef2f2' : 'var(--surface-soft)' }}>
+    <div className="flex flex-col gap-2 rounded-xl p-4" style={{ border: `1px solid ${isPos ? 'var(--border-success)' : isNeg ? '#f5c2bc' : 'var(--border-soft)'}`, background: isPos ? 'var(--surface-success)' : isNeg ? '#fde5e2' : 'var(--surface-soft)' }}>
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-xs font-semibold" style={{ color: 'var(--text-primary)' }}>Janela #{idx + 1} · {w.startAt || '—'}{w.endAt ? ` → ${w.endAt}` : ''} ({w.durationDays}d)</p>
           <p className="text-xs" style={{ color: 'var(--text-soft)' }}>Desconto: {fmtPct(w.discountPercent, false)}</p>
         </div>
-        <span className="shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold" style={{ background: isPos ? 'var(--brand-500)' : isNeg ? '#ef4444' : '#94a3b8', color: '#fff' }}>
+        <span className="shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold" style={{ background: isPos ? 'var(--brand-500)' : isNeg ? '#b3261e' : '#5f7d70', color: '#fff' }}>
           {isPos ? 'Positivo' : isNeg ? 'Negativo' : 'Neutro'}
         </span>
       </div>
@@ -253,8 +252,8 @@ const WindowRow: React.FC<{ w: PromoWindowSummary; idx: number }> = ({ w, idx })
         {[
           { label: 'Receita na promo', value: fmtMoney(w.promoRevenue) },
           { label: 'Receita sem promo', value: fmtMoney(w.normalRevenueEquivalent), sub: 'estimado' },
-          { label: 'Variação volume', value: fmtPct(w.qtyLiftPercent), color: Number(w.qtyLiftPercent) >= 0 ? 'var(--brand-600)' : '#dc2626' },
-          { label: 'Variação receita', value: fmtPct(w.revenueLiftPercent), color: Number(w.revenueLiftPercent) >= 0 ? 'var(--brand-600)' : '#dc2626' },
+          { label: 'Variação volume', value: fmtPct(w.qtyLiftPercent), color: Number(w.qtyLiftPercent) >= 0 ? 'var(--brand-600)' : '#b3261e' },
+          { label: 'Variação receita', value: fmtPct(w.revenueLiftPercent), color: Number(w.revenueLiftPercent) >= 0 ? 'var(--brand-600)' : '#b3261e' },
         ].map((cell) => (
           <div key={cell.label}>
             <p className="text-[0.62rem]" style={{ color: 'var(--text-soft)' }}>{cell.label}{(cell as any).sub ? <span className="italic"> ({(cell as any).sub})</span> : ''}</p>
@@ -299,13 +298,13 @@ const ProductCard: React.FC<{ item: ProductPromoEffectiveness; maxQtyLift: numbe
         <div className="grid grid-cols-2 gap-3 border-t px-4 py-3 sm:grid-cols-4" style={{ borderColor: cfg.border }}>
           <div>
             <p className="text-[0.62rem] font-medium uppercase tracking-wider" style={{ color: cfg.text, opacity: 0.7 }}>Volume promo</p>
-            <p className="text-lg font-bold" style={{ color: Number(item.qtyLiftPercent) >= 0 ? 'var(--brand-600)' : '#dc2626' }}>{fmtPct(item.qtyLiftPercent)}</p>
-            <LiftBar value={Number(item.qtyLiftPercent)} max={maxQtyLift} color={Number(item.qtyLiftPercent) >= 0 ? 'var(--brand-500)' : '#ef4444'} />
+            <p className="text-lg font-bold" style={{ color: Number(item.qtyLiftPercent) >= 0 ? 'var(--brand-600)' : '#b3261e' }}>{fmtPct(item.qtyLiftPercent)}</p>
+            <LiftBar value={Number(item.qtyLiftPercent)} max={maxQtyLift} color={Number(item.qtyLiftPercent) >= 0 ? 'var(--brand-500)' : '#b3261e'} />
           </div>
           <div>
             <p className="text-[0.62rem] font-medium uppercase tracking-wider" style={{ color: cfg.text, opacity: 0.7 }}>Receita promo</p>
-            <p className="text-lg font-bold" style={{ color: Number(item.revenueLiftPercent) >= 0 ? 'var(--brand-600)' : '#dc2626' }}>{fmtPct(item.revenueLiftPercent)}</p>
-            <LiftBar value={Number(item.revenueLiftPercent)} max={maxRevLift} color={Number(item.revenueLiftPercent) >= 0 ? 'var(--brand-500)' : '#ef4444'} />
+            <p className="text-lg font-bold" style={{ color: Number(item.revenueLiftPercent) >= 0 ? 'var(--brand-600)' : '#b3261e' }}>{fmtPct(item.revenueLiftPercent)}</p>
+            <LiftBar value={Number(item.revenueLiftPercent)} max={maxRevLift} color={Number(item.revenueLiftPercent) >= 0 ? 'var(--brand-500)' : '#b3261e'} />
           </div>
           <div>
             <p className="text-[0.62rem] font-medium uppercase tracking-wider" style={{ color: cfg.text, opacity: 0.7 }}>Vendas/dia normal</p>
@@ -428,8 +427,8 @@ const EfetividadeTab: React.FC<{ marketId: string }> = ({ marketId }) => {
         {[
           { label: 'Promoções efetivas', value: boosters.length, sub: `de ${withPromo.length} analisadas`, highlight: boosters.length > 0 },
           { label: 'Pontuação média', value: `${avgScore}/100`, sub: 'efetividade geral do mix' },
-          { label: 'Variação de volume', value: <span style={{ color: avgQtyLift >= 0 ? 'var(--brand-600)' : '#dc2626' }}>{fmtPct(avgQtyLift)}</span>, sub: 'un./dia promo vs. normal' },
-          { label: 'Variação de receita', value: <span style={{ color: avgRevLift >= 0 ? 'var(--brand-600)' : '#dc2626' }}>{fmtPct(avgRevLift)}</span>, sub: 'R$/dia promo vs. normal' },
+          { label: 'Variação de volume', value: <span style={{ color: avgQtyLift >= 0 ? 'var(--brand-600)' : '#b3261e' }}>{fmtPct(avgQtyLift)}</span>, sub: 'un./dia promo vs. normal' },
+          { label: 'Variação de receita', value: <span style={{ color: avgRevLift >= 0 ? 'var(--brand-600)' : '#b3261e' }}>{fmtPct(avgRevLift)}</span>, sub: 'R$/dia promo vs. normal' },
         ].map((k, i) => (
           <div key={i} className="flex flex-col gap-1 rounded-xl p-4" style={{ border: `1px solid ${k.highlight ? 'var(--border-success)' : 'var(--border-soft)'}`, background: k.highlight ? 'var(--surface-success)' : 'var(--surface-base)' }}>
             <span className="text-xs font-medium uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>{k.label}</span>
@@ -495,26 +494,17 @@ type PromoTab = 'campanhas' | 'resultado';
  */
 const Promocoes: React.FC = () => {
   const { marketId } = useAuth();
-  const [params, setParams] = useSearchParams();
+  const [params] = useSearchParams();
   const startOpen = params.get('nova') === '1';
-  const [tab, setTab] = useState<PromoTab>(params.get('aba') === 'resultado' ? 'resultado' : 'campanhas');
-
-  const TABS: Array<{ key: PromoTab; label: string; icon: React.ReactNode }> = [
-    { key: 'campanhas', label: 'Campanhas', icon: <Calendar className="h-4 w-4" /> },
-    { key: 'resultado', label: 'Resultado das promoções', icon: <BarChart2 className="h-4 w-4" /> },
-  ];
+  const tab: PromoTab = params.get('aba') === 'resultado' ? 'resultado' : 'campanhas';
 
   return (
     <Layout>
       <div className="flex flex-col gap-5">
         <PageHero
           title={tab === 'resultado' ? <>A promoção <mark>vendeu mais?</mark></> : <>Crie ofertas com desconto e veja se elas venderam mais.</>}
-          side={<ActionHub icon={HxTag} actions={[
-            { label: 'Montar encarte', icon: HxNewspaper, to: '/app/encartes' },
-          ]} />} />
+        />
         <RoleNotice area="OPERATION" what="criar nem mudar ofertas" />
-
-        <SegmentedTabs tabs={TABS} value={tab} onChange={setTab} fit label="Seções da tela" />
 
         {marketId && tab === 'campanhas' && <CampanhasTab key={startOpen ? 'nova' : 'lista'} marketId={marketId} startOpen={startOpen} />}
         {marketId && tab === 'resultado' && <EfetividadeTab marketId={marketId} />}

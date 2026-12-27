@@ -44,11 +44,7 @@ const SuperAdminIndustryBilling: React.FC = () => {
       <PageHero
         title={<>A indústria rende <mark>{cents(revenue?.monthlyRecurringCents ?? 0)} por mês</mark> com {revenue?.billedGtins ?? 0} produtos.</>}
         subtitle={overdue ? `${overdue.n} ${overdue.n === 1 ? 'fatura vencida' : 'faturas vencidas'} somando ${cents(overdue.cents)}. Contrato com fatura vencida há mais de 7 dias é suspenso sozinho.`
-          : 'Nenhuma fatura vencida. As faturas do mês que passou saem sozinhas entre os dias 1 e 5.'}
-        side={<ActionHub icon={Receipt} actions={[
-          { label: 'Indústrias', icon: Factory, to: '/super-admin/industria' },
-          { label: 'Privacidade e dados', icon: ShieldCheck, to: '/super-admin/industria/dados' },
-        ]} />} />
+          : 'Nenhuma fatura vencida. As faturas do mês que passou saem sozinhas entre os dias 1 e 5.'} />
       {msg && <Card role="status">{msg}</Card>}
 
       <Card as="section" aria-label="Mês">

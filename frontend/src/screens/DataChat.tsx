@@ -107,6 +107,7 @@ const DataChat: React.FC = () => {
     return (
       <Layout>
         <div className="mx-auto flex w-full flex-col gap-4" style={{ maxWidth: '48rem' }}>
+          <PageHero title="Pergunte sobre a sua loja como perguntaria a um gerente." />
           <div
             className="rounded-xl p-5"
             style={{ border: '1px solid var(--border-soft)', background: 'var(--surface-base)' }}
@@ -122,7 +123,7 @@ const DataChat: React.FC = () => {
             </p>
             {creditNotice && (
               <p className="mt-2 rounded-lg px-3 py-2 text-sm" role="status"
-                style={{ background: 'var(--surface-warning)', color: '#92400e' }}>
+                style={{ background: 'var(--surface-warning)', color: '#7a4700' }}>
                 {creditNotice}
               </p>
             )}
@@ -192,6 +193,7 @@ const DataChat: React.FC = () => {
   if (available === false) {
     return (
       <Layout>
+        <PageHero title="Pergunte sobre a sua loja como perguntaria a um gerente." />
         <div className="max-w-2xl">
           <div
             className="rounded-xl p-8 text-center"
@@ -209,7 +211,7 @@ const DataChat: React.FC = () => {
             </p>
             {creditNotice && (
               <p className="mx-auto mt-3 max-w-md rounded-lg px-3 py-2 text-sm" role="status"
-                style={{ background: 'var(--surface-warning)', color: '#92400e' }}>
+                style={{ background: 'var(--surface-warning)', color: '#7a4700' }}>
                 {creditNotice}
               </p>
             )}
@@ -263,9 +265,9 @@ const DataChat: React.FC = () => {
                   ? { background: 'var(--fx-forest)', color: '#fff', borderRadius: '22px 22px 6px 22px' }
                   : {
                     borderRadius: '22px 22px 22px 6px',
-                    border: `1px solid ${m.erro ? '#fecaca' : 'var(--fx-line)'}`,
-                    background: m.erro ? '#fef2f2' : 'var(--surface-base)',
-                    color: m.erro ? '#991b1b' : 'var(--text-primary)',
+                    border: `1px solid ${m.erro ? '#f5c2bc' : 'var(--fx-line)'}`,
+                    background: m.erro ? '#fde5e2' : 'var(--surface-base)',
+                    color: m.erro ? '#b3261e' : 'var(--text-primary)',
                   }}
               >
                 {m.erro && (
@@ -315,7 +317,7 @@ const DataChat: React.FC = () => {
         </div>
 
         {(voice.listening || voice.error) && (
-          <p className="text-sm" role="status" style={{ color: voice.error ? '#b91c1c' : 'var(--text-muted)' }}>
+          <p className="text-sm" role="status" style={{ color: voice.error ? '#b3261e' : 'var(--text-muted)' }}>
             {voice.error ?? (voice.mode === 'servidor' ? 'Gravando… toque de novo para enviar.' : 'Ouvindo… pode falar.')}
           </p>
         )}
@@ -350,7 +352,7 @@ const DataChat: React.FC = () => {
               title={voice.mode === 'servidor' ? 'Perguntar falando (usa créditos de IA)' : 'Perguntar falando'}
               className="flex items-center justify-center rounded-lg px-3 py-2.5 transition disabled:opacity-50"
               style={voice.listening
-                ? { background: '#b91c1c', color: '#fff' }
+                ? { background: '#b3261e', color: '#fff' }
                 : { border: '1px solid var(--border-strong)', background: 'var(--surface-base)', color: 'var(--text-primary)' }}
             >
               {voice.busy ? <Loader2 className="h-4 w-4 animate-spin" /> : voice.listening ? <Square className="h-4 w-4" /> : <Mic className="h-4 w-4" />}

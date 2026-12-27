@@ -84,7 +84,7 @@ const OrderSendOptions: React.FC<{
 
   const options: Array<{ key: Channel; label: string; hint: string; icon: React.ElementType; style: React.CSSProperties }> = [
     {
-      key: 'whatsapp', icon: MessageCircle, style: { background: '#16a34a', color: '#fff' },
+      key: 'whatsapp', icon: MessageCircle, style: { background: '#007741', color: '#fff' },
       label: 'WhatsApp',
       hint: phoneOk ? `para ${supplier?.telefone}` : 'escolha o contato no WhatsApp',
     },

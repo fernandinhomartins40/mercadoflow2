@@ -40,8 +40,8 @@ const UsageBanner: React.FC = () => {
 
   const reached = usage.limitReached;
   const palette = reached
-    ? { bg: '#fef2f2', border: '#fecaca', text: '#991b1b', accent: '#dc2626' }
-    : { bg: '#fffbeb', border: '#fde68a', text: '#92400e', accent: '#d97706' };
+    ? { bg: '#fde5e2', border: '#f5c2bc', text: '#b3261e', accent: '#b3261e' }
+    : { bg: '#fff0cf', border: '#f0d391', text: '#7a4700', accent: '#b86e00' };
 
   return (
     <div

@@ -96,12 +96,12 @@ const PrivacyRequests: React.FC = () => {
                     Continuar
                   </button>
                 ) : (
-                  <div className="flex flex-col gap-3 rounded-lg p-4" style={{ background: '#fef2f2', border: '1px solid #fecaca' }}>
-                    <p className="text-sm" style={{ color: '#991b1b' }}>
+                  <div className="flex flex-col gap-3 rounded-lg p-4" style={{ background: '#fde5e2', border: '1px solid #f5c2bc' }}>
+                    <p className="text-sm" style={{ color: '#b3261e' }}>
                       Confirma apagar o CPF {cpf} de todas as notas e o histórico desse cliente? Não dá para desfazer.
                     </p>
                     <div className="flex flex-wrap gap-2">
-                      <button type="button" className={BTN} style={{ background: '#dc2626', color: '#fff' }} disabled={busy} onClick={() => { void run(); }}>
+                      <button type="button" className={BTN} style={{ background: '#b3261e', color: '#fff' }} disabled={busy} onClick={() => { void run(); }}>
                         {busy ? 'Apagando...' : 'Sim, apagar'}
                       </button>
                       <button type="button" className={BTN} style={{ border: '1px solid var(--border-strong)', color: 'var(--text-primary)' }}
@@ -114,7 +114,7 @@ const PrivacyRequests: React.FC = () => {
               </form>
             )}
 
-            {message && <p className="text-sm" role="alert" style={{ color: '#dc2626' }}>{message}</p>}
+            {message && <p className="text-sm" role="alert" style={{ color: '#b3261e' }}>{message}</p>}
             {result && (
               <div className="rounded-lg p-4 text-sm" role="status" style={{ background: 'var(--surface-success)', color: 'var(--brand-700)' }}>
                 <p className="font-semibold">Pronto. Pedido atendido.</p>

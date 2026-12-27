@@ -86,7 +86,7 @@ const AiCreditsCard: React.FC<{ marketId: string }> = ({ marketId }) => {
             </div>
           </div>
 
-          {data.aviso && <p role="status" className="rounded-lg px-3 py-2 text-sm" style={{ background: 'var(--surface-warning)', color: '#92400e' }}>{data.aviso}</p>}
+          {data.aviso && <p role="status" className="rounded-lg px-3 py-2 text-sm" style={{ background: 'var(--surface-warning)', color: '#7a4700' }}>{data.aviso}</p>}
           {error && <p role="alert" className="text-sm" style={{ color: 'var(--danger)' }}>{error}</p>}
 
           {order ? (

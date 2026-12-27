@@ -41,7 +41,7 @@ const AppPlanInfo: React.FC = () => {
     <Layout>
       <div className="flex flex-col gap-5">
         <PageHero title="O plano da sua loja." />
-        {error && <p role="alert" className="rounded-xl p-3 text-sm" style={{ background: '#fef2f2', color: '#991b1b' }}>{error}</p>}
+        {error && <p role="alert" className="rounded-xl p-3 text-sm" style={{ background: '#fde5e2', color: '#b3261e' }}>{error}</p>}
         {!data && !error && <p className="text-sm" style={{ color: 'var(--text-muted)' }}>Carregando...</p>}
         {data && (
           <section className="fx-forest flex flex-col gap-2" aria-label="Plano atual">

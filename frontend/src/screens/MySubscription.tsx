@@ -47,14 +47,14 @@ const reasonOf = (err: any, fallback: string) => err?.response?.data?.userMessag
 
 const STATUS_LABEL: Record<string, { text: string; bg: string; fg: string }> = {
   FREE: { text: 'Grátis', bg: 'var(--surface-soft)', fg: 'var(--text-primary)' },
-  TRIAL: { text: 'Em teste', bg: '#fef3c7', fg: '#92400e' },
-  ACTIVE: { text: 'Ativa', bg: '#dcfce7', fg: '#166534' },
-  PAST_DUE: { text: 'Pagamento em atraso', bg: '#fef3c7', fg: '#92400e' },
-  RESTRICTED: { text: 'Só consulta', bg: '#fee2e2', fg: '#991b1b' },
+  TRIAL: { text: 'Em teste', bg: '#fff0cf', fg: '#7a4700' },
+  ACTIVE: { text: 'Ativa', bg: '#d6f7e0', fg: '#007741' },
+  PAST_DUE: { text: 'Pagamento em atraso', bg: '#fff0cf', fg: '#7a4700' },
+  RESTRICTED: { text: 'Só consulta', bg: '#fde5e2', fg: '#b3261e' },
   PAUSED: { text: 'Pausada', bg: '#e0e7ff', fg: '#3730a3' },
-  SUSPENDED: { text: 'Suspensa', bg: '#fee2e2', fg: '#991b1b' },
+  SUSPENDED: { text: 'Suspensa', bg: '#fde5e2', fg: '#b3261e' },
   PENDING: { text: 'Em análise', bg: 'var(--surface-soft)', fg: 'var(--text-primary)' },
-  CANCELLED: { text: 'Cancelada', bg: '#fee2e2', fg: '#991b1b' },
+  CANCELLED: { text: 'Cancelada', bg: '#fde5e2', fg: '#b3261e' },
 };
 
 const INVOICE_STATUS: Record<string, string> = {
@@ -86,7 +86,7 @@ const Meter: React.FC<{ label: string; used: number; limit: number }> = ({ label
       {!unlimited && (
         <div className="h-1.5 overflow-hidden rounded-full" style={{ background: 'var(--surface-soft)' }} role="progressbar"
           aria-label={label} aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
-          <div className="h-full rounded-full" style={{ width: `${pct}%`, background: used > limit ? '#dc2626' : pct >= 100 ? '#d97706' : 'var(--brand-500, #22c55e)' }} />
+          <div className="h-full rounded-full" style={{ width: `${pct}%`, background: used > limit ? '#b3261e' : pct >= 100 ? '#b86e00' : 'var(--brand-500, #00b96a)' }} />
         </div>
       )}
     </div>
@@ -178,7 +178,7 @@ const MySubscription: React.FC = () => {
   if (!data) {
     return (
       <Layout>
-        <p className="text-sm" style={{ color: error ? '#991b1b' : 'var(--text-muted)' }}>{error || 'Carregando assinatura...'}</p>
+        <p className="text-sm" style={{ color: error ? '#b3261e' : 'var(--text-muted)' }}>{error || 'Carregando assinatura...'}</p>
       </Layout>
     );
   }
@@ -193,11 +193,11 @@ const MySubscription: React.FC = () => {
   return (
     <Layout>
       <div className="flex flex-col gap-5">
-        <PageHero title="Seu plano, o que ele inclui e as faturas." side={<ActionHub icon={HxCreditCard} actions={[{ label: 'Comparar planos', icon: HxLayers, to: '/app/planos' }]} />} />
+        <PageHero title="Seu plano, o que ele inclui e as faturas." />
         <RoleNotice area="BILLING" what="mudar o plano, pagar, pausar nem cancelar" />
 
         {notice && <p role="status" className="rounded-xl p-3 text-sm" style={{ background: 'var(--surface-soft)', color: 'var(--text-primary)' }}>{notice}</p>}
-        {error && <p role="alert" className="rounded-xl p-3 text-sm" style={{ background: '#fef2f2', color: '#991b1b' }}>{error}</p>}
+        {error && <p role="alert" className="rounded-xl p-3 text-sm" style={{ background: '#fde5e2', color: '#b3261e' }}>{error}</p>}
 
         {/* Plano e estado */}
         <section className="fx-forest flex flex-col gap-3" aria-label="Plano atual">
@@ -250,7 +250,7 @@ const MySubscription: React.FC = () => {
             <ul className="flex flex-col gap-2">
               {enabledFeatures.map((f) => (
                 <li key={f.key} className="flex items-start gap-2 text-sm" style={{ color: 'var(--text-primary)' }}>
-                  <Check size={14} className="mt-0.5 shrink-0" style={{ color: '#16a34a' }} />
+                  <Check size={14} className="mt-0.5 shrink-0" style={{ color: '#007741' }} />
                   {featureText(f)}
                 </li>
               ))}
@@ -329,7 +329,7 @@ const MySubscription: React.FC = () => {
                 <li key={i.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 py-2 text-sm" style={{ color: 'var(--text-primary)' }}>
                   <span className="w-24 tabular-nums">{day(i.dueDate)}</span>
                   <span className="w-24 font-semibold tabular-nums">{new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(i.value)}</span>
-                  <span className="min-w-0 flex-1" style={{ color: i.status === 'OVERDUE' ? '#b91c1c' : 'var(--text-muted)' }}>
+                  <span className="min-w-0 flex-1" style={{ color: i.status === 'OVERDUE' ? '#b3261e' : 'var(--text-muted)' }}>
                     {INVOICE_STATUS[i.status] || i.status}{i.method ? ` · ${i.method === 'BOLETO' ? 'Boleto' : i.method === 'PIX' ? 'Pix' : i.method}` : ''}
                   </span>
                   {i.invoiceUrl && (
@@ -350,16 +350,16 @@ const MySubscription: React.FC = () => {
 
         {/* Desistência em 7 dias (CDC art. 49): visível só dentro do prazo */}
         {data.withdrawal?.eligible && (
-          <section className={CARD} style={{ border: '1px solid #fde68a', background: '#fffbeb' }} aria-label="Desistir da contratação" data-testid="withdrawal">
-            <h2 className={H2} style={{ color: '#78350f' }}>Mudou de ideia?</h2>
-            <p className="text-sm" style={{ color: '#78350f' }}>
+          <section className={CARD} style={{ border: '1px solid #f0d391', background: '#fff0cf' }} aria-label="Desistir da contratação" data-testid="withdrawal">
+            <h2 className={H2} style={{ color: '#7a4700' }}>Mudou de ideia?</h2>
+            <p className="text-sm" style={{ color: '#7a4700' }}>
               Você contratou pela internet e pode desistir em até 7 dias do primeiro pagamento
               {data.withdrawal.deadline ? ` (até ${new Date(data.withdrawal.deadline).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })})` : ''}.
               Devolvemos {data.withdrawal.valueCents != null ? brl(data.withdrawal.valueCents) : 'o valor pago'} inteiro e a conta volta ao plano Grátis na hora.
             </p>
             <div>
               <button type="button" disabled={busy !== null} onClick={withdraw}
-                className="rounded-lg px-3 py-1.5 text-sm font-semibold disabled:opacity-60" style={{ border: '1px solid #b45309', color: '#78350f', background: '#fff' }}>
+                className="rounded-lg px-3 py-1.5 text-sm font-semibold disabled:opacity-60" style={{ border: '1px solid #7a4700', color: '#7a4700', background: '#fff' }}>
                 {busy === 'withdraw' ? 'Pedindo a devolução...' : 'Desistir da contratação (7 dias)'}
               </button>
             </div>
@@ -415,7 +415,7 @@ const MySubscription: React.FC = () => {
                 <div className="flex flex-wrap gap-2">
                   {data.canCancel && (
                     <button type="button" disabled={busy !== null || !reason} onClick={cancel}
-                      className="rounded-lg px-3 py-1.5 text-sm font-semibold disabled:opacity-50" style={{ border: '1px solid #fecaca', color: '#b91c1c' }}>
+                      className="rounded-lg px-3 py-1.5 text-sm font-semibold disabled:opacity-50" style={{ border: '1px solid #f5c2bc', color: '#b3261e' }}>
                       {busy === 'cancel' ? 'Cancelando...' : 'Cancelar assinatura'}
                     </button>
                   )}

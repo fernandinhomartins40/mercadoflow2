@@ -134,7 +134,7 @@ const Settings: React.FC = () => {
             </div>
             <button type="button" onClick={() => { if (typeof logout === 'function') logout(); }}
               className="flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition hover:opacity-80"
-              style={{ background: '#fef2f2', color: '#dc2626', border: '1px solid #fecaca' }}>
+              style={{ background: '#fde5e2', color: '#b3261e', border: '1px solid #f5c2bc' }}>
               <LogOut className="h-4 w-4" /> Sair
             </button>
           </div>

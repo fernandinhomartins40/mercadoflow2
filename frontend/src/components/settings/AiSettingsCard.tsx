@@ -163,7 +163,7 @@ const AiSettingsCard: React.FC<{ marketId?: string | null }> = ({ marketId }) =>
         {cryptoOff && (
           <div
             className="flex gap-2 rounded-lg px-4 py-3 text-sm"
-            style={{ background: '#fff7ed', border: '1px solid #fed7aa', color: '#9a3412' }}
+            style={{ background: '#fff0cf', border: '1px solid #f0d391', color: '#7a4700' }}
           >
             <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
             <span>
@@ -176,7 +176,7 @@ const AiSettingsCard: React.FC<{ marketId?: string | null }> = ({ marketId }) =>
         {error && (
           <div
             className="flex gap-2 rounded-lg px-4 py-3 text-sm"
-            style={{ background: '#fef2f2', border: '1px solid #fecaca', color: '#991b1b' }}
+            style={{ background: '#fde5e2', border: '1px solid #f5c2bc', color: '#b3261e' }}
           >
             <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
             <span>{error}</span>
@@ -212,7 +212,7 @@ const AiSettingsCard: React.FC<{ marketId?: string | null }> = ({ marketId }) =>
                     </span>
                   )}
                   {c.lastCheckOk === false && (
-                    <span className="inline-flex items-center gap-1" style={{ color: '#b91c1c' }}>
+                    <span className="inline-flex items-center gap-1" style={{ color: '#b3261e' }}>
                       <X className="h-3 w-3" /> {c.lastCheckError || 'Falhou'}
                     </span>
                   )}
@@ -240,7 +240,7 @@ const AiSettingsCard: React.FC<{ marketId?: string | null }> = ({ marketId }) =>
                     type="button"
                     onClick={() => remove(c.id)}
                     className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition hover:opacity-80"
-                    style={{ border: '1px solid #fecaca', background: '#fef2f2', color: '#dc2626' }}
+                    style={{ border: '1px solid #f5c2bc', background: '#fde5e2', color: '#b3261e' }}
                   >
                     <Trash2 className="h-3 w-3" /> Remover
                   </button>

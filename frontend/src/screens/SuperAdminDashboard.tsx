@@ -55,12 +55,11 @@ const SuperAdminDashboard: React.FC = () => {
         ) : (
           <>
             <PageHeader
-              title={<>Visão <mark>geral</mark></>}
-              subtitle="Contas, acesso e catálogo em uma leitura rápida."
+              title="Contas, acesso e catálogo em uma leitura rápida."
               actions={
                 <>
                   <ButtonLink to="/super-admin/saas">Abrir contas</ButtonLink>
-                  <ButtonLink to="/super-admin/crawler" variant="secondary">Abrir crawler</ButtonLink>
+                  <ButtonLink to="/super-admin/crawler" variant="secondary">Abrir coletas</ButtonLink>
                 </>
               }
             />
@@ -82,8 +81,7 @@ const SuperAdminDashboard: React.FC = () => {
               <div className="flex flex-col gap-3">
                 <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-2">
                   <div>
-                    <p className="text-[0.65rem] font-semibold uppercase tracking-widest text-slate-400">Contas e acesso</p>
-                    <h3 className="text-sm font-semibold text-slate-900">Resumo</h3>
+                    <h2 className="text-lg font-bold text-slate-900">Contas e acesso</h2>
                   </div>
                   <ButtonLink to="/super-admin/saas" variant="secondary">Abrir contas</ButtonLink>
                 </div>
@@ -105,7 +103,7 @@ const SuperAdminDashboard: React.FC = () => {
               {/* Atalhos */}
               <div className="flex flex-col gap-3">
                 <div className="border-b border-slate-100 pb-2">
-                  <p className="text-[0.65rem] font-semibold uppercase tracking-widest text-slate-400">Atalhos</p>
+                  <h2 className="text-lg font-bold text-slate-900">Atalhos</h2>
                 </div>
                 <div className="grid gap-2">
                   <Link to="/super-admin/catalogo" className="flex flex-col gap-0.5 rounded-lg px-4 py-3 no-underline transition hover:border-green-300 hover:bg-green-50" style={{ border: '1px solid var(--border-soft)', background: 'var(--surface-base)' }}>
@@ -113,7 +111,7 @@ const SuperAdminDashboard: React.FC = () => {
                     <span className="text-xs text-slate-400">{overview?.totalCatalogProducts ?? 0} produtos consolidados</span>
                   </Link>
                   <Link to="/super-admin/crawler" className="flex flex-col gap-0.5 rounded-lg px-4 py-3 no-underline transition hover:border-green-300 hover:bg-green-50" style={{ border: '1px solid var(--border-soft)', background: 'var(--surface-base)' }}>
-                    <strong className="text-sm font-semibold text-slate-900">Crawler</strong>
+                    <strong className="text-sm font-semibold text-slate-900">Coletas</strong>
                     <span className="text-xs text-slate-400">Execuções e fontes web</span>
                   </Link>
                 </div>

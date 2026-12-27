@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { formatDecimal } from '../utils/formatters';
 import useModalBehavior from '../hooks/useModalBehavior';
 import SuperAdminLayout from '../components/layout/SuperAdminLayout';
+import SegmentedTabs from '../components/ui/SegmentedTabs';
 import PlanCatalogPanel from '../components/admin/PlanCatalogPanel';
 import BillingRulesPanel from '../components/admin/BillingRulesPanel';
 import AsaasBillingPanel from '../components/admin/AsaasBillingPanel';
@@ -57,8 +58,8 @@ const fmtDate = (v?: string | null) => {
 };
 
 const PLAN_STYLE: Record<PlanCode, { bg: string; color: string }> = {
-  FREE: { bg: '#f1f5f9', color: '#475569' },
-  ESSENCIAL: { bg: '#dcfce7', color: '#15803d' },
+  FREE: { bg: '#eef7f1', color: '#24483a' },
+  ESSENCIAL: { bg: '#d6f7e0', color: '#007741' },
   PROFISSIONAL: { bg: '#dbeafe', color: '#1d4ed8' },
   REDE: { bg: '#ede9fe', color: '#6d28d9' },
 };
@@ -79,7 +80,7 @@ const StatTile: React.FC<{
   hint?: string;
   tone?: 'neutral' | 'good' | 'warn';
 }> = ({ icon, label, value, hint, tone = 'neutral' }) => {
-  const color = tone === 'good' ? '#15803d' : tone === 'warn' ? '#b45309' : 'var(--text-primary)';
+  const color = tone === 'good' ? '#007741' : tone === 'warn' ? '#7a4700' : 'var(--text-primary)';
   return (
     <div
       className="flex flex-col gap-1 rounded-xl p-4"
@@ -109,7 +110,7 @@ const UsageBar: React.FC<{ percent: number; reached: boolean }> = ({ percent, re
       </span>
     );
   }
-  const color = reached ? '#dc2626' : percent >= 80 ? '#d97706' : '#16a34a';
+  const color = reached ? '#b3261e' : percent >= 80 ? '#b86e00' : '#007741';
   return (
     <div className="flex items-center gap-2">
       <div className="h-1.5 w-20 overflow-hidden rounded-full" style={{ background: 'var(--surface-soft)' }}>
@@ -240,8 +241,7 @@ const SuperAdminSubscriptions: React.FC = () => {
           <button
             type="button"
             onClick={load}
-            className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium"
-            style={{ border: '1px solid var(--border-soft)', color: 'var(--text-primary)' }}
+            className="fx-btn ghost small"
           >
             <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />
             Atualizar
@@ -251,7 +251,7 @@ const SuperAdminSubscriptions: React.FC = () => {
         {error && (
           <div
             className="flex items-center gap-2 rounded-xl p-3 text-sm"
-            style={{ background: '#fef2f2', border: '1px solid #fecaca', color: '#991b1b' }}
+            style={{ background: '#fde5e2', border: '1px solid #f5c2bc', color: '#b3261e' }}
           >
             <AlertTriangle size={16} />
             {error}
@@ -259,33 +259,13 @@ const SuperAdminSubscriptions: React.FC = () => {
         )}
 
         {/* Abas */}
-        <div
-          className="flex w-fit gap-1 rounded-xl p-1"
-          style={{ background: 'var(--surface-soft)', border: '1px solid var(--border-soft)' }}
-        >
-          {([
-            { key: 'contas', label: 'Contas', icon: <Users size={14} /> },
-            { key: 'planos', label: 'Planos e preços', icon: <Package size={14} /> },
-            { key: 'redes', label: 'Contratos de rede', icon: <Network size={14} /> },
-            { key: 'faturamento', label: 'Faturamento', icon: <DollarSign size={14} /> },
-            { key: 'avisos', label: 'Avisos', icon: <Bell size={14} /> },
-          ] as const).map((t) => (
-            <button
-              key={t.key}
-              type="button"
-              onClick={() => setTab(t.key)}
-              className="flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition"
-              style={
-                tab === t.key
-                  ? { background: 'var(--surface-base)', color: 'var(--text-primary)', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }
-                  : { color: 'var(--text-muted)' }
-              }
-            >
-              {t.icon}
-              {t.label}
-            </button>
-          ))}
-        </div>
+        <SegmentedTabs label="Partes de Assinaturas" value={tab} onChange={setTab} tabs={[
+          { key: 'contas', label: 'Contas', icon: <Users size={14} /> },
+          { key: 'planos', label: 'Planos e preços', icon: <Package size={14} /> },
+          { key: 'redes', label: 'Contratos de rede', icon: <Network size={14} /> },
+          { key: 'faturamento', label: 'Faturamento', icon: <DollarSign size={14} /> },
+          { key: 'avisos', label: 'Avisos', icon: <Bell size={14} /> },
+        ]} />
 
         {tab === 'planos' && (
           <div className="flex flex-col gap-5">
@@ -399,21 +379,21 @@ const SuperAdminSubscriptions: React.FC = () => {
             {suspected.length > 0 && (
               <div
                 className="rounded-xl p-4"
-                style={{ background: '#fffbeb', border: '1px solid #fde68a' }}
+                style={{ background: '#fff0cf', border: '1px solid #f0d391' }}
               >
                 <button
                   type="button"
                   onClick={() => setShowSuspected((v) => !v)}
                   className="flex w-full items-center gap-2 text-left"
                 >
-                  <Network size={16} style={{ color: '#b45309' }} />
-                  <span className="text-sm font-bold" style={{ color: '#92400e' }}>
+                  <Network size={16} style={{ color: '#7a4700' }} />
+                  <span className="text-sm font-bold" style={{ color: '#7a4700' }}>
                     {suspected.length} empresa(s) com contas separadas
                   </span>
-                  <span className="text-xs" style={{ color: '#92400e', opacity: 0.85 }}>
+                  <span className="text-xs" style={{ color: '#7a4700', opacity: 0.85 }}>
                     mesmo CNPJ raiz, sem vínculo de rede — cada uma é uma conversa comercial
                   </span>
-                  <span className="ml-auto text-xs font-semibold" style={{ color: '#92400e' }}>
+                  <span className="ml-auto text-xs font-semibold" style={{ color: '#7a4700' }}>
                     {showSuspected ? 'Ocultar' : 'Ver'}
                   </span>
                 </button>
@@ -452,7 +432,7 @@ const SuperAdminSubscriptions: React.FC = () => {
                                     disabled={saving}
                                     onClick={() => linkBranch(headquarters.marketId, account.marketId)}
                                     className="rounded px-2 py-0.5 text-[10px] font-semibold disabled:opacity-50"
-                                    style={{ background: '#fef3c7', color: '#92400e' }}
+                                    style={{ background: '#fff0cf', color: '#7a4700' }}
                                     title={`Vincular como filial de ${headquarters.name}`}
                                   >
                                     Vincular como filial
@@ -498,7 +478,7 @@ const SuperAdminSubscriptions: React.FC = () => {
                   className="rounded-lg px-3 py-2 text-xs font-semibold"
                   style={
                     planFilter === code
-                      ? { background: 'var(--brand-500, #22c55e)', color: '#fff' }
+                      ? { background: 'var(--brand-500, #00b96a)', color: '#fff' }
                       : { border: '1px solid var(--border-soft)', color: 'var(--text-muted)' }
                   }
                 >
@@ -511,7 +491,7 @@ const SuperAdminSubscriptions: React.FC = () => {
                 className="flex items-center gap-1 rounded-lg px-3 py-2 text-xs font-semibold"
                 style={
                   onlyCandidates
-                    ? { background: '#b45309', color: '#fff' }
+                    ? { background: '#7a4700', color: '#fff' }
                     : { border: '1px solid var(--border-soft)', color: 'var(--text-muted)' }
                 }
                 title="Contas gratuitas no limite ou acima de 80% — prontas para abordagem"
@@ -571,7 +551,7 @@ const SuperAdminSubscriptions: React.FC = () => {
                       <td className="px-3 py-2">
                         <span
                           className="inline-flex items-center gap-1"
-                          style={{ color: row.active ? '#15803d' : '#b91c1c' }}
+                          style={{ color: row.active ? '#007741' : '#b3261e' }}
                         >
                           {row.active ? <CheckCircle2 size={12} /> : <Ban size={12} />}
                           {STATUS_LABEL[row.billingStatus || ''] || row.billingStatus || '—'}
@@ -584,7 +564,7 @@ const SuperAdminSubscriptions: React.FC = () => {
                           </span>
                           <UsageBar percent={row.usagePercent} reached={row.limitReached} />
                           {row.invoicesRejected > 0 && (
-                            <span className="text-[10px]" style={{ color: '#b91c1c' }}>
+                            <span className="text-[10px]" style={{ color: '#b3261e' }}>
                               {fmtNumber(row.invoicesRejected)} recusadas
                             </span>
                           )}
@@ -619,7 +599,7 @@ const SuperAdminSubscriptions: React.FC = () => {
                             type="button"
                             onClick={() => openDetail(row)}
                             className="rounded-full px-3 py-1 text-[11px] font-bold"
-                            style={{ background: 'var(--fx-forest, #0F3A29)', color: '#fff' }}
+                            style={{ background: 'var(--fx-forest, #004831)', color: '#fff' }}
                           >
                             Liberar acesso
                           </button>

@@ -87,7 +87,7 @@ const NoticeTemplatesPanel: React.FC = () => {
                   ))}
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <button type="button" className="rounded-md px-3 py-1.5 text-xs font-semibold" style={{ background: 'var(--brand-500, #22c55e)', color: '#fff' }}
+                  <button type="button" className="rounded-md px-3 py-1.5 text-xs font-semibold" style={{ background: 'var(--brand-500, #00b96a)', color: '#fff' }}
                     onClick={() => save({ title: draft.title, body: draft.body, sendApp: draft.sendApp, sendEmail: draft.sendEmail, sendWhatsapp: draft.sendWhatsapp }, 'Modelo salvo.')}>
                     Salvar modelo
                   </button>

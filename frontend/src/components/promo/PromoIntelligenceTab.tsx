@@ -51,8 +51,8 @@ const CandidateCard: React.FC<{
   onCreateCampaign?: (candidate: PromoCandidate) => void;
 }> = ({ candidate, onCreateCampaign }) => {
   const isTraction = candidate.objective === 'TRACAO';
-  const accent = isTraction ? '#15803d' : '#b45309';
-  const accentBg = isTraction ? '#dcfce7' : '#fef3c7';
+  const accent = isTraction ? '#007741' : '#7a4700';
+  const accentBg = isTraction ? '#d6f7e0' : '#fff0cf';
 
   return (
     <div className="fx-row" style={{ alignItems: 'flex-start', cursor: 'default' }}>
@@ -99,7 +99,7 @@ const CandidateCard: React.FC<{
                     target.incrementalRevenue,
                   )} de receita adicional`}
                 >
-                  {target.name} <strong style={{ color: '#15803d' }}>+{fmtNumber(target.liftPercent, 0)}%</strong>
+                  {target.name} <strong style={{ color: '#007741' }}>+{fmtNumber(target.liftPercent, 0)}%</strong>
                 </span>
               ))}
             </div>
@@ -154,14 +154,14 @@ const SeasonalBar: React.FC<{ point: SeasonalIndex }> = ({ point }) => {
           className="h-full rounded-full"
           style={{
             width: `${width}%`,
-            background: above ? 'var(--brand-500, #22c55e)' : '#cbd5e1',
+            background: above ? 'var(--brand-500, #00b96a)' : '#a9c7b7',
             opacity: point.reliable ? 1 : 0.45,
           }}
         />
       </div>
       <span
         className="w-14 shrink-0 text-right text-[11px] font-semibold"
-        style={{ color: above ? '#15803d' : 'var(--text-muted)' }}
+        style={{ color: above ? '#007741' : 'var(--text-muted)' }}
         title={point.reliable ? undefined : 'Poucas observações — indicativo'}
       >
         {value >= 1 ? '+' : ''}
@@ -181,7 +181,7 @@ const UpgradeNotice: React.FC<{ gated?: { truncated: boolean; upgradeMessage?: s
     <a
       href="/app/planos"
       className="mt-2 flex items-center gap-2 rounded-lg p-2 text-xs"
-      style={{ background: '#fffbeb', border: '1px solid #fde68a', color: '#92400e' }}
+      style={{ background: '#fff0cf', border: '1px solid #f0d391', color: '#7a4700' }}
     >
       <Sparkles size={13} />
       {gated.upgradeMessage}
@@ -245,14 +245,14 @@ const PromoIntelligenceTab: React.FC<PromoIntelligenceTabProps> = ({ marketId, o
     return (
       <div
         className="flex items-start gap-3 rounded-xl p-4"
-        style={{ background: '#fef2f2', border: '1px solid #fecaca' }}
+        style={{ background: '#fde5e2', border: '1px solid #f5c2bc' }}
       >
-        <AlertTriangle size={18} style={{ color: '#b91c1c' }} />
+        <AlertTriangle size={18} style={{ color: '#b3261e' }} />
         <div>
-          <p className="text-sm font-semibold" style={{ color: '#991b1b' }}>
+          <p className="text-sm font-semibold" style={{ color: '#b3261e' }}>
             {error}
           </p>
-          <button type="button" onClick={load} className="mt-2 text-xs font-semibold underline" style={{ color: '#b91c1c' }}>
+          <button type="button" onClick={load} className="mt-2 text-xs font-semibold underline" style={{ color: '#b3261e' }}>
             Tentar novamente
           </button>
         </div>
@@ -306,7 +306,7 @@ const PromoIntelligenceTab: React.FC<PromoIntelligenceTabProps> = ({ marketId, o
                           <button type="button" className={`fx-row ${on ? 'selected' : ''}`} aria-current={on || undefined}
                             onClick={() => {
                               setSelected(`${c.objective}-${c.productId}`);
-                              if (window.innerWidth < 1100) requestAnimationFrame(() => document.getElementById('promo-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+                              if (window.innerWidth < 1280) requestAnimationFrame(() => document.getElementById('promo-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
                             }}>
                             <Thumb name={c.name} src={c.imageUrl} size={46} />
                             <span style={{ minWidth: 0, flex: 1 }}>
@@ -387,7 +387,7 @@ const PromoIntelligenceTab: React.FC<PromoIntelligenceTabProps> = ({ marketId, o
       {driverRows.length > 0 && (
         <section>
           <SectionHeader
-            icon={<TrendingUp size={16} style={{ color: 'var(--brand-600, #16a34a)' }} />}
+            icon={<TrendingUp size={16} style={{ color: 'var(--brand-600, #007741)' }} />}
             title="Efeito medido nas promoções passadas"
             hint="receita adicional gerada nos demais produtos"
           />
@@ -412,7 +412,7 @@ const PromoIntelligenceTab: React.FC<PromoIntelligenceTabProps> = ({ marketId, o
                     <td className="px-3 py-2" style={{ color: 'var(--text-muted)' }}>
                       {driver.affectedProducts}
                     </td>
-                    <td className="px-3 py-2 font-semibold" style={{ color: '#15803d' }}>
+                    <td className="px-3 py-2 font-semibold" style={{ color: '#007741' }}>
                       +{fmtNumber(driver.averageLiftPercent, 0)}%
                     </td>
                     <td className="px-3 py-2 font-semibold" style={{ color: 'var(--text-primary)' }}>

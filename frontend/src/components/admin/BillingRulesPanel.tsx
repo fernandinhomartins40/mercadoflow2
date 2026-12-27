@@ -110,7 +110,7 @@ const BillingRulesPanel: React.FC = () => {
           disabled={!changed || saving}
           onClick={save}
           className="rounded-lg px-3 py-1.5 text-sm font-semibold disabled:opacity-50"
-          style={{ background: 'var(--brand-500, #22c55e)', color: '#fff' }}
+          style={{ background: 'var(--brand-500, #00b96a)', color: '#fff' }}
         >
           {saving ? 'Salvando...' : 'Salvar regras'}
         </button>

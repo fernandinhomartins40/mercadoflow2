@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, KeyRound, Loader2, Play, Plus, Power, Save, Search, Trash2, X, XCircle } from 'lucide-react';
 import SuperAdminLayout from '../components/layout/SuperAdminLayout';
+import SegmentedTabs from '../components/ui/SegmentedTabs';
 import Button from '../components/common/Button';
 import {
   aiAdminService, type AiLedgerRow, type AiOrderRow, type AiOverview, type AiPlanRow, type AiProviderRow, type AiRouteRow,
@@ -1030,12 +1031,7 @@ const SuperAdminAi: React.FC = () => {
         {data && !data.settings.encryptionReady && (
           <p role="alert" className="flex items-center gap-2 rounded-lg bg-amber-50 p-3 text-sm text-amber-900"><KeyRound className="h-4 w-4 shrink-0" />O servidor está sem AI_ENCRYPTION_KEY: as chaves não podem ser guardadas.</p>
         )}
-        <div className="lg-glass grid grid-cols-2 gap-1 rounded-2xl p-1 sm:flex sm:flex-wrap sm:rounded-full" role="tablist" aria-label="Seções do painel de IA">
-          {TABS.map(([k, l], i) => (
-            <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)}
-              className={`rounded-full px-4 py-2 text-sm font-medium ${i === 0 ? 'col-span-2' : ''} ${tab === k ? 'lg-tab-on' : 'lg-tab'}`}>{l}</button>
-          ))}
-        </div>
+        <SegmentedTabs label="Seções do painel de IA" value={tab} onChange={setTab} tabs={TABS.map(([key, label]) => ({ key, label }))} />
         {!data ? <Loader2 className="h-6 w-6 animate-spin text-slate-400" /> : (
           <>
             {tab === 'comecar' && <SetupGuide data={data} usage={usage} onSettings={(s) => patch({ settings: s })} go={go} />}

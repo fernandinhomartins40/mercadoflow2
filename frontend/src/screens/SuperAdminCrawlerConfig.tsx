@@ -180,7 +180,7 @@ const SuperAdminCrawlerConfig: React.FC = () => {
       await Promise.all([loadJobs(), loadMonitor(), loadAutoConfig()]);
       setError(null);
     } catch (err: any) {
-      setError(err?.message || 'Falha ao carregar o painel do crawler');
+      setError(err?.message || 'Falha ao carregar o painel de coletas');
     } finally {
       setLoading(false);
     }
@@ -313,9 +313,8 @@ const SuperAdminCrawlerConfig: React.FC = () => {
     <SuperAdminLayout>
       <div className="page super-admin-page super-admin-crawler-page">
         <PageHeader
-          title={<mark>Crawler</mark>}
-          subtitle="Coleta automática, uma fonte por vez, ou disparo manual por fonte."
-          actions={latestRun?.id ?<ButtonLink variant="secondary" to={`/super-admin/crawler/runs/${latestRun.id}`}>Ver último run</ButtonLink> : null}
+          title="Coleta automática, uma fonte por vez, ou disparo manual por fonte."
+          actions={latestRun?.id ?<ButtonLink variant="secondary" to={`/super-admin/crawler/runs/${latestRun.id}`}>Ver a última coleta</ButtonLink> : null}
         />
 
         {error ? <p style={{ color: 'var(--danger)' }}>{error}</p> : null}
@@ -489,7 +488,7 @@ const SuperAdminCrawlerConfig: React.FC = () => {
                   <span className="section-kicker">{categoryJob.provider}</span>
                   <h3 id="crawler-category-modal-title">Selecionar categorias de {categoryJob.name}</h3>
                   <p className="super-admin-crawler-job-text">
-                    Escolha apenas as categorias que devem ser capturadas neste run. Se nenhuma categoria ficar marcada, o crawler roda o catálogo inteiro do supermercado.
+                    Escolha apenas as categorias que devem ser capturadas nesta coleta. Se nenhuma categoria ficar marcada, a coleta roda o catálogo inteiro do supermercado.
                   </p>
                 </div>
                 <Button variant="secondary" onClick={closeCategoryModal} disabled={triggeringProvider === categoryJob.provider}>

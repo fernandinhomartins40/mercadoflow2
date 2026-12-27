@@ -8,7 +8,7 @@ import { LEGAL_VERSION, UPDATED_AT } from '../screens/legal/LegalPage';
  * só sai aceitando ou saindo da conta. O DPA só vale para o dono da loja.
  */
 
-const link: React.CSSProperties = { color: '#045e48', fontWeight: 600, textDecoration: 'underline' };
+const link: React.CSSProperties = { color: '#004831', fontWeight: 600, textDecoration: 'underline' };
 
 const LegalAcceptanceGate: React.FC = () => {
   const { role, acceptLegal, logout } = useAuth();
@@ -54,7 +54,7 @@ const LegalAcceptanceGate: React.FC = () => {
             type="checkbox"
             checked={checked}
             onChange={(e) => setChecked(e.target.checked)}
-            style={{ width: 22, height: 22, marginTop: 3, flexShrink: 0, accentColor: '#157A3D' }}
+            style={{ width: 22, height: 22, marginTop: 3, flexShrink: 0, accentColor: '#007741' }}
           />
           <span>
             {owner
@@ -62,14 +62,14 @@ const LegalAcceptanceGate: React.FC = () => {
               : 'Li e aceito os Termos de uso e a Política de privacidade.'}
           </span>
         </label>
-        {error && <p role="alert" style={{ margin: '12px 0 0', color: '#991b1b' }}>{error}</p>}
+        {error && <p role="alert" style={{ margin: '12px 0 0', color: '#b3261e' }}>{error}</p>}
         <button
           type="button"
           onClick={() => { void accept(); }}
           disabled={!checked || busy}
           style={{
             marginTop: 16, width: '100%', minHeight: 52, borderRadius: 14, border: 0, fontSize: 18, fontWeight: 700,
-            color: '#fff', background: !checked || busy ? '#9bb5a8' : '#157A3D', cursor: !checked || busy ? 'not-allowed' : 'pointer',
+            color: '#fff', background: !checked || busy ? '#9bb5a8' : '#007741', cursor: !checked || busy ? 'not-allowed' : 'pointer',
           }}
         >
           {busy ? 'Registrando…' : 'Aceitar e continuar'}

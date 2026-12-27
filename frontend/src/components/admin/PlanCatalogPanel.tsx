@@ -135,8 +135,8 @@ const PlanCatalogPanel: React.FC = () => {
           className="flex items-start gap-2 rounded-xl p-3 text-sm"
           style={
             message.tone === 'ok'
-              ? { background: '#dcfce7', border: '1px solid #bbf7d0', color: '#15803d' }
-              : { background: '#fffbeb', border: '1px solid #fde68a', color: '#92400e' }
+              ? { background: '#d6f7e0', border: '1px solid #d6f7e0', color: '#007741' }
+              : { background: '#fff0cf', border: '1px solid #f0d391', color: '#7a4700' }
           }
         >
           {message.tone === 'ok' ? <Check size={16} /> : <AlertTriangle size={16} />}
@@ -335,7 +335,7 @@ const PlanCatalogPanel: React.FC = () => {
                 onClick={applyPrice}
                 disabled={saving}
                 className="flex flex-1 items-center justify-center gap-2 rounded-lg py-2 text-sm font-semibold disabled:opacity-60"
-                style={{ background: 'var(--brand-500, #22c55e)', color: '#fff' }}
+                style={{ background: 'var(--brand-500, #00b96a)', color: '#fff' }}
               >
                 <CreditCard size={14} />
                 {saving ? 'Aplicando...' : 'Aplicar'}

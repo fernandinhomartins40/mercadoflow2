@@ -184,7 +184,7 @@ const NewSupplierForm: React.FC<{
           </button>
         </div>
         {fetchError && (
-          <p className="mt-1.5 flex items-center gap-1 text-xs" style={{ color: '#dc2626' }}>
+          <p className="mt-1.5 flex items-center gap-1 text-xs" style={{ color: '#b3261e' }}>
             <AlertTriangle className="h-3 w-3" /> {fetchError}
           </p>
         )}
@@ -194,7 +194,7 @@ const NewSupplierForm: React.FC<{
       {draft && (
         <div className="rounded-xl p-4 flex flex-col gap-3" style={{ background: 'var(--surface-soft)', border: '1px solid var(--border-soft)' }}>
           <div className="flex items-start gap-2">
-            <CheckCircle2 className="h-4 w-4 mt-0.5 shrink-0" style={{ color: '#16a34a' }} />
+            <CheckCircle2 className="h-4 w-4 mt-0.5 shrink-0" style={{ color: '#007741' }} />
             <div className="flex-1 min-w-0">
               <p className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
                 {draft.nomeFantasia || draft.razaoSocial}
@@ -208,7 +208,7 @@ const NewSupplierForm: React.FC<{
           <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs" style={{ color: 'var(--text-soft)' }}>
             {draft.situacaoCadastral && (
               <p><span style={{ color: 'var(--text-muted)' }}>Situação: </span>
-                <span className="font-medium" style={{ color: draft.situacaoCadastral.toLowerCase().includes('ativa') ? '#16a34a' : '#dc2626' }}>
+                <span className="font-medium" style={{ color: draft.situacaoCadastral.toLowerCase().includes('ativa') ? '#007741' : '#b3261e' }}>
                   {draft.situacaoCadastral}
                 </span>
               </p>
@@ -242,7 +242,7 @@ const NewSupplierForm: React.FC<{
           </div>
 
           {saveError && (
-            <p className="text-xs" style={{ color: '#dc2626' }}>{saveError}</p>
+            <p className="text-xs" style={{ color: '#b3261e' }}>{saveError}</p>
           )}
 
           <div className="flex gap-2 pt-1">

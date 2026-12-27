@@ -200,7 +200,7 @@ const CustomerIntelligence: React.FC = () => {
                               <button type="button" className={`fx-row ${on ? 'selected' : ''}`} aria-current={on || undefined}
                                 onClick={() => {
                                   setHabId(r.productId);
-                                  if (window.innerWidth < 1100) requestAnimationFrame(() => document.getElementById('habit-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+                                  if (window.innerWidth < 1280) requestAnimationFrame(() => document.getElementById('habit-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
                                 }}>
                                 <Thumb name={r.name} src={r.imageUrl} size={46} />
                                 <span style={{ minWidth: 0, flex: 1 }}>

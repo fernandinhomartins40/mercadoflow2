@@ -160,7 +160,7 @@ const Plans: React.FC = () => {
   return (
     <Layout>
       <div className="flex flex-col gap-5">
-        <PageHero title={<>Comece de graça. <mark>Cresça com a loja.</mark></>} subtitle="Escolha o plano conforme sua operação. O Grátis continua grátis." side={<ActionHub icon={HxLayers} actions={[{ label: 'Minha assinatura', icon: HxCreditCard, to: '/app/assinatura' }]} />} />
+        <PageHero title={<>Comece de graça. <mark>Cresça com a loja.</mark></>} subtitle="Escolha o plano conforme sua operação. O Grátis continua grátis." />
         <RoleNotice area="BILLING" what="trocar de plano nem pagar" />
 
         {usage && (
@@ -201,8 +201,8 @@ const Plans: React.FC = () => {
         )}
 
         {late && (
-          <div className="flex flex-wrap items-center gap-3 rounded-xl p-3" style={{ background: '#fef2f2', border: '1px solid #fecaca' }}>
-            <p className="min-w-0 flex-1 text-sm" style={{ color: '#991b1b' }}>
+          <div className="flex flex-wrap items-center gap-3 rounded-xl p-3" style={{ background: '#fde5e2', border: '1px solid #f5c2bc' }}>
+            <p className="min-w-0 flex-1 text-sm" style={{ color: '#b3261e' }}>
               {sub?.bannerMessage || 'Há um pagamento em aberto.'}
             </p>
             <button
@@ -210,7 +210,7 @@ const Plans: React.FC = () => {
               disabled={paying}
               onClick={payNow}
               className="rounded-lg px-3 py-1.5 text-sm font-semibold disabled:opacity-60"
-              style={{ background: '#dc2626', color: '#fff' }}
+              style={{ background: '#b3261e', color: '#fff' }}
             >
               {paying ? 'Abrindo...' : 'Pagar agora'}
             </button>
@@ -226,7 +226,7 @@ const Plans: React.FC = () => {
             <a
               href={sub.pendingInvoiceUrl}
               className="flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-semibold"
-              style={{ background: 'var(--brand-500, #22c55e)', color: '#fff' }}
+              style={{ background: 'var(--brand-500, #00b96a)', color: '#fff' }}
             >
               Abrir fatura
               <ExternalLink size={13} />
@@ -249,7 +249,7 @@ const Plans: React.FC = () => {
         {error && (
           <div
             className="flex items-center gap-2 rounded-xl p-3 text-sm"
-            style={{ background: '#fef2f2', border: '1px solid #fecaca', color: '#991b1b' }}
+            style={{ background: '#fde5e2', border: '1px solid #f5c2bc', color: '#b3261e' }}
           >
             <AlertTriangle size={16} />
             {error}
@@ -292,7 +292,7 @@ const Plans: React.FC = () => {
                     {inTrial && (
                       <span
                         className="flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold"
-                        style={{ background: '#fef3c7', color: '#92400e' }}
+                        style={{ background: '#fff0cf', color: '#7a4700' }}
                       >
                         <Clock size={10} />
                         Em teste

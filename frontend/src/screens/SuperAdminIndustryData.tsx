@@ -94,11 +94,7 @@ const SuperAdminIndustryData: React.FC = () => {
     <SuperAdminLayout>
       <PageHero
         title={status ? <><mark>{status.stores.length - missing.length} de {status.stores.length} lojas</mark> localizadas alimentam os dados da indústria.</> : <>Privacidade e <mark>dados.</mark></>}
-        subtitle={policy ? `Cada número publicado soma pelo menos ${policy.minStoresPerCell} lojas, e nenhuma loja passa de ${Math.round(policy.maxStoreShare * 100)}% dele.` : undefined}
-        side={<ActionHub icon={ShieldCheck} actions={[
-          { label: 'Indústrias', icon: Factory, to: '/super-admin/industria' },
-          { label: 'Cobrança', icon: Receipt, to: '/super-admin/industria/cobranca' },
-        ]} />} />
+        subtitle={policy ? `Cada número publicado soma pelo menos ${policy.minStoresPerCell} lojas, e nenhuma loja passa de ${Math.round(policy.maxStoreShare * 100)}% dele.` : undefined} />
       {msg && <Card role="status">{msg}</Card>}
 
       <div className="fx-split" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))' }}>

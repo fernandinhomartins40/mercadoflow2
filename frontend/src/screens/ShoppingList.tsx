@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { formatDecimal, formatQuantityTrim } from '../utils/formatters';
-import SegmentedTabs from '../components/ui/SegmentedTabs';
 import { Link, useSearchParams } from 'react-router-dom';
 import Layout from '../components/layout/Layout';
 import useModalBehavior from '../hooks/useModalBehavior';
@@ -76,10 +75,10 @@ const UNIT_TYPES = ['UN', 'CX', 'KG', 'DZ', 'FD', 'PC'];
 const UNIT_LABELS: Record<string, string> = { UN: 'Unidade', CX: 'Caixa', KG: 'Kg', DZ: 'Dúzia', FD: 'Fardo', PC: 'Pacote' };
 
 const STATUS_CFG: Record<string, { label: string; bg: string; text: string; dot: string }> = {
-  RASCUNHO:  { label: 'Rascunho',  bg: '#f1f5f9', text: '#475569', dot: '#94a3b8' },
+  RASCUNHO:  { label: 'Rascunho',  bg: '#eef7f1', text: '#24483a', dot: '#5f7d70' },
   ENVIADO:   { label: 'Enviado',   bg: '#eff6ff', text: '#1d4ed8', dot: '#3b82f6' },
-  ENTREGUE:  { label: 'Entregue', bg: '#f0fdf4', text: '#15803d', dot: '#22c55e' },
-  CANCELADO: { label: 'Cancelado', bg: '#fef2f2', text: '#b91c1c', dot: '#f87171' },
+  ENTREGUE:  { label: 'Entregue', bg: '#f3faf5', text: '#007741', dot: '#00b96a' },
+  CANCELADO: { label: 'Cancelado', bg: '#fde5e2', text: '#b3261e', dot: '#f87171' },
 };
 
 /* ════════════════════════════════════════════════════════════════════
@@ -158,7 +157,7 @@ const RecordPurchaseModal: React.FC<{ item: ShoppingListItem; marketId: string; 
           <div className="flex flex-col gap-4 p-4 sm:p-5">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
-                <label htmlFor="f-shoppinglist-1" className="mb-1 block text-xs font-medium" style={{ color: 'var(--text-primary)' }}>Custo unitário <span style={{ color: '#ef4444' }}>*</span></label>
+                <label htmlFor="f-shoppinglist-1" className="mb-1 block text-xs font-medium" style={{ color: 'var(--text-primary)' }}>Custo unitário <span style={{ color: '#b3261e' }}>*</span></label>
                 <div className="relative">
                   <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs" style={{ color: 'var(--text-soft)' }}>R$</span>
                   <input id="f-shoppinglist-1" type="text" inputMode="decimal" placeholder="0,00" value={unitCost} onChange={(e) => setUnitCost(e.target.value)}
@@ -166,7 +165,7 @@ const RecordPurchaseModal: React.FC<{ item: ShoppingListItem; marketId: string; 
                     style={{ border: '1px solid var(--border-strong)', color: 'var(--text-primary)', background: 'var(--surface-base)' }} />
                 </div>
                 {delta !== null && cost > 0 && (
-                  <p className="mt-1 flex items-center gap-1 text-xs font-semibold" style={{ color: delta > 1 ? '#dc2626' : delta < -1 ? '#16a34a' : 'var(--text-soft)' }}>
+                  <p className="mt-1 flex items-center gap-1 text-xs font-semibold" style={{ color: delta > 1 ? '#b3261e' : delta < -1 ? '#007741' : 'var(--text-soft)' }}>
                     {delta > 1 ? <TrendingUp className="h-3 w-3" /> : delta < -1 ? <TrendingDown className="h-3 w-3" /> : <Minus className="h-3 w-3" />}
                     {delta > 0 ? '+' : ''}{formatDecimal(delta, 1)}% vs. última
                   </p>
@@ -180,7 +179,7 @@ const RecordPurchaseModal: React.FC<{ item: ShoppingListItem; marketId: string; 
                     className="h-10 w-full rounded-lg pl-8 pr-3 text-sm outline-none"
                     style={{ border: '1px solid var(--border-strong)', color: 'var(--text-primary)', background: 'var(--surface-base)' }} />
                 </div>
-                {margin !== null && <p className="mt-1 text-xs font-semibold" style={{ color: margin >= 20 ? '#16a34a' : margin >= 10 ? '#d97706' : '#dc2626' }}>Margem: {formatDecimal(margin, 1)}%</p>}
+                {margin !== null && <p className="mt-1 text-xs font-semibold" style={{ color: margin >= 20 ? '#007741' : margin >= 10 ? '#b86e00' : '#b3261e' }}>Margem: {formatDecimal(margin, 1)}%</p>}
               </div>
             </div>
 
@@ -234,7 +233,7 @@ const RecordPurchaseModal: React.FC<{ item: ShoppingListItem; marketId: string; 
                       </div>
                     </div>
                     {h.costDeltaPercent != null && (
-                      <span className="shrink-0 text-xs font-semibold" style={{ color: Number(h.costDeltaPercent) > 1 ? '#dc2626' : Number(h.costDeltaPercent) < -1 ? '#16a34a' : 'var(--text-soft)' }}>
+                      <span className="shrink-0 text-xs font-semibold" style={{ color: Number(h.costDeltaPercent) > 1 ? '#b3261e' : Number(h.costDeltaPercent) < -1 ? '#007741' : 'var(--text-soft)' }}>
                         {fmtPct(h.costDeltaPercent)}
                       </span>
                     )}
@@ -344,7 +343,7 @@ const ListItem: React.FC<{
           onClick={() => onSelect(!selected)}
           className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded border-2 transition"
           style={{
-            borderColor: selected ? 'var(--brand-500)' : '#cbd5e1',
+            borderColor: selected ? 'var(--brand-500)' : '#a9c7b7',
             background: selected ? 'var(--brand-500)' : 'transparent',
           }}
           title={selected ? 'Remover da seleção' : 'Selecionar para pedido'}>
@@ -359,7 +358,7 @@ const ListItem: React.FC<{
             type="button"
             onClick={() => void onToggle(!item.checked)}
             className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-white transition"
-            style={{ background: item.checked ? '#22c55e' : '#e2e8f0' }}
+            style={{ background: item.checked ? '#00b96a' : '#d9e8df' }}
             title={item.checked ? 'Desmarcar comprado' : 'Marcar como comprado'}>
             {item.checked && <Check className="h-2.5 w-2.5 text-white" />}
           </button>
@@ -379,7 +378,7 @@ const ListItem: React.FC<{
             <div className="mt-1 flex items-center gap-2 text-xs" style={{ color: 'var(--text-soft)' }}>
               <Clock className="h-3 w-3 shrink-0" />
               <span>Última: {fmtMoney(last.unitCost)}</span>
-              {last.costDeltaPercent != null && <span style={{ color: Number(last.costDeltaPercent) > 1 ? '#dc2626' : Number(last.costDeltaPercent) < -1 ? '#16a34a' : 'var(--text-soft)' }}>({fmtPct(last.costDeltaPercent)})</span>}
+              {last.costDeltaPercent != null && <span style={{ color: Number(last.costDeltaPercent) > 1 ? '#b3261e' : Number(last.costDeltaPercent) < -1 ? '#007741' : 'var(--text-soft)' }}>({fmtPct(last.costDeltaPercent)})</span>}
               {last.supplierName && <span style={{ color: 'var(--text-muted)' }}>· {last.supplierName}</span>}
             </div>
           )}
@@ -398,7 +397,7 @@ const ListItem: React.FC<{
             <Link to={`/app/produtos/${item.productId}`} className="flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold no-underline transition hover:opacity-80" style={{ background: 'var(--surface-soft)', color: 'var(--text-primary)', border: '1px solid var(--border-soft)' }}>
               Desempenho <ArrowRight className="h-3 w-3" />
             </Link>
-            <button type="button" onClick={() => void onRemove()} className="text-xs hover:opacity-70" style={{ color: '#ef4444' }}><Trash2 className="h-3.5 w-3.5" /></button>
+            <button type="button" onClick={() => void onRemove()} className="text-xs hover:opacity-70" style={{ color: '#b3261e' }}><Trash2 className="h-3.5 w-3.5" /></button>
             <button type="button" onClick={() => { if (!expanded && !histLoaded) loadHist(); setExpanded(v => !v); }} className="ml-auto flex items-center gap-1 text-xs transition hover:opacity-70" style={{ color: 'var(--text-muted)' }}>
               <Clock className="h-3.5 w-3.5" />{expanded ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
             </button>
@@ -425,7 +424,7 @@ const ListItem: React.FC<{
                       <p className="text-[10px]" style={{ color: 'var(--text-soft)' }}>{fmtDate(h.purchasedAt)}{h.supplierName ? ` · ${h.supplierName}` : ''}</p>
                     </div>
                   </div>
-                  {h.costDeltaPercent != null && <span className="shrink-0 rounded-full px-2 py-0.5 text-xs font-bold" style={{ background: Number(h.costDeltaPercent) > 1 ? '#fee2e2' : Number(h.costDeltaPercent) < -1 ? '#dcfce7' : 'var(--surface-muted)', color: Number(h.costDeltaPercent) > 1 ? '#dc2626' : Number(h.costDeltaPercent) < -1 ? '#16a34a' : 'var(--text-soft)' }}>{fmtPct(h.costDeltaPercent)}</span>}
+                  {h.costDeltaPercent != null && <span className="shrink-0 rounded-full px-2 py-0.5 text-xs font-bold" style={{ background: Number(h.costDeltaPercent) > 1 ? '#fde5e2' : Number(h.costDeltaPercent) < -1 ? '#d6f7e0' : 'var(--surface-muted)', color: Number(h.costDeltaPercent) > 1 ? '#b3261e' : Number(h.costDeltaPercent) < -1 ? '#007741' : 'var(--text-soft)' }}>{fmtPct(h.costDeltaPercent)}</span>}
                 </div>
               ))}
             </div>
@@ -658,7 +657,7 @@ const AddItemForm: React.FC<{
               className="h-9 w-full rounded-lg pl-7 pr-2 text-sm outline-none"
               style={{ border: '1px solid var(--border-strong)', background: 'var(--surface-base)', color: 'var(--text-primary)' }} />
           </div>
-          {margin !== null && <p className="mt-0.5 text-xs font-semibold" style={{ color: margin >= 20 ? '#16a34a' : margin >= 10 ? '#d97706' : '#dc2626' }}>Margem: {formatDecimal(margin, 1)}%</p>}
+          {margin !== null && <p className="mt-0.5 text-xs font-semibold" style={{ color: margin >= 20 ? '#007741' : margin >= 10 ? '#b86e00' : '#b3261e' }}>Margem: {formatDecimal(margin, 1)}%</p>}
         </div>
         <div className={needsPack ? 'sm:col-span-2' : 'sm:col-span-4'}>
           <label htmlFor="f-shoppinglist-10" className="mb-1 block text-xs font-medium" style={{ color: 'var(--text-primary)' }}>Observação</label>
@@ -759,14 +758,14 @@ const OrderDetailModal: React.FC<{ order: SupplierOrder; marketId: string; onClo
                           <span>{formatQuantityTrim(Number(item.quantityRequested))} {UNIT_LABELS[item.unitType] || item.unitType}</span>
                           <span>· custo {fmtMoney(item.unitCost)}</span>
                           {item.unitSalePrice && <span>· venda {fmtMoney(item.unitSalePrice)}</span>}
-                          {item.marginPercent != null && <span className="font-semibold" style={{ color: Number(item.marginPercent) >= 20 ? '#16a34a' : Number(item.marginPercent) >= 10 ? '#d97706' : '#dc2626' }}>· {formatDecimal(Number(item.marginPercent), 1)}%</span>}
+                          {item.marginPercent != null && <span className="font-semibold" style={{ color: Number(item.marginPercent) >= 20 ? '#007741' : Number(item.marginPercent) >= 10 ? '#b86e00' : '#b3261e' }}>· {formatDecimal(Number(item.marginPercent), 1)}%</span>}
                           {item.quantityReceived != null && <span className="font-medium" style={{ color: 'var(--brand-700)' }}>· recebido: {formatQuantityTrim(Number(item.quantityReceived))}</span>}
                         </div>
                         {item.note && <p className="mt-0.5 text-xs italic" style={{ color: 'var(--text-muted)' }}>{item.note}</p>}
                       </div>
                       <div className="text-right shrink-0">
                         <p className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>{fmtMoney(item.subtotal)}</p>
-                        {order.canEdit && <button type="button" onClick={() => removeItem(item.id)} disabled={loading} className="mt-1 transition hover:opacity-70 disabled:opacity-30" style={{ color: '#ef4444' }}><Trash2 className="h-3.5 w-3.5" /></button>}
+                        {order.canEdit && <button type="button" onClick={() => removeItem(item.id)} disabled={loading} className="mt-1 transition hover:opacity-70 disabled:opacity-30" style={{ color: '#b3261e' }}><Trash2 className="h-3.5 w-3.5" /></button>}
                       </div>
                     </div>
                   ))}
@@ -797,14 +796,14 @@ const OrderDetailModal: React.FC<{ order: SupplierOrder; marketId: string; onClo
           )}
 
           {confirm === 'cancel' && (
-            <div className="mx-5 mb-3 rounded-xl p-4" style={{ background: '#fef2f2', border: '1px solid #fecaca' }}>
+            <div className="mx-5 mb-3 rounded-xl p-4" style={{ background: '#fde5e2', border: '1px solid #f5c2bc' }}>
               <p className="mb-2 text-sm font-semibold text-red-700">Cancelar pedido?</p>
               <input type="text" aria-label="Motivo do cancelamento" placeholder="Motivo (opcional)" value={cancelReason} onChange={(e) => setCancelReason(e.target.value)}
                 className="mb-3 h-9 w-full rounded-lg px-3 text-sm outline-none"
-                style={{ border: '1px solid #fecaca', background: 'var(--surface-base)', color: 'var(--text-primary)' }} />
+                style={{ border: '1px solid #f5c2bc', background: 'var(--surface-base)', color: 'var(--text-primary)' }} />
               <div className="flex gap-2">
                 <button type="button" onClick={() => setConfirm(null)} className="flex-1 rounded-lg py-2 text-sm font-medium" style={{ border: '1px solid var(--border-strong)', background: 'var(--surface-base)', color: 'var(--text-primary)' }}>Voltar</button>
-                <button type="button" onClick={doCancel} disabled={loading} className="flex-1 flex items-center justify-center gap-2 rounded-lg py-2 text-sm font-semibold disabled:opacity-50" style={{ background: '#dc2626', color: '#fff' }}><Ban className="h-3.5 w-3.5" />{loading ? 'Cancelando...' : 'Confirmar'}</button>
+                <button type="button" onClick={doCancel} disabled={loading} className="flex-1 flex items-center justify-center gap-2 rounded-lg py-2 text-sm font-semibold disabled:opacity-50" style={{ background: '#b3261e', color: '#fff' }}><Ban className="h-3.5 w-3.5" />{loading ? 'Cancelando...' : 'Confirmar'}</button>
               </div>
             </div>
           )}
@@ -815,7 +814,7 @@ const OrderDetailModal: React.FC<{ order: SupplierOrder; marketId: string; onClo
         <div className="flex flex-wrap items-center justify-between gap-3 p-5" style={{ borderTop: '1px solid var(--border-soft)' }}>
           <button type="button" onClick={onClose} className="rounded-lg px-4 py-2 text-sm font-medium transition hover:opacity-80" style={{ border: '1px solid var(--border-strong)', background: 'var(--surface-base)', color: 'var(--text-primary)' }}>Fechar</button>
           <div className="flex gap-2">
-            {order.canCancel && !confirm && <button type="button" onClick={() => setConfirm('cancel')} className="flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition hover:opacity-80" style={{ border: '1px solid #fecaca', background: '#fef2f2', color: '#dc2626' }}><Ban className="h-3.5 w-3.5" /> Cancelar</button>}
+            {order.canCancel && !confirm && <button type="button" onClick={() => setConfirm('cancel')} className="flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition hover:opacity-80" style={{ border: '1px solid #f5c2bc', background: '#fde5e2', color: '#b3261e' }}><Ban className="h-3.5 w-3.5" /> Cancelar</button>}
             {order.canSend && !confirm && order.items.length > 0 && !!order.supplierId && <button type="button" onClick={() => setConfirm('send')} className="flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold transition hover:opacity-90" style={{ background: '#2563eb', color: '#fff' }}><Send className="h-3.5 w-3.5" /> Enviar pedido</button>}
           </div>
         </div>
@@ -886,7 +885,7 @@ const ReceiveOrderModal: React.FC<{ order: SupplierOrder; marketId: string; onCl
 
         <div className="flex items-center justify-end gap-3 p-5" style={{ borderTop: '1px solid var(--border-soft)' }}>
           <button type="button" onClick={onClose} className="rounded-lg px-4 py-2 text-sm font-medium transition hover:opacity-80" style={{ border: '1px solid var(--border-strong)', background: 'var(--surface-base)', color: 'var(--text-primary)' }}>Cancelar</button>
-          <button type="button" onClick={handleReceive} disabled={saving} className="flex items-center gap-2 rounded-lg px-5 py-2 text-sm font-semibold transition hover:opacity-90 disabled:opacity-50" style={{ background: '#16a34a', color: '#fff' }}>
+          <button type="button" onClick={handleReceive} disabled={saving} className="flex items-center gap-2 rounded-lg px-5 py-2 text-sm font-semibold transition hover:opacity-90 disabled:opacity-50" style={{ background: '#007741', color: '#fff' }}>
             <Truck className="h-4 w-4" />{saving ? 'Registrando...' : 'Confirmar recebimento'}
           </button>
         </div>
@@ -1245,14 +1244,14 @@ const NewOrderFlow: React.FC<NewOrderFlowProps> = ({
                           {item.unitsPerPack && <span>· {item.unitsPerPack} un./emb.</span>}
                           <span>· {fmtMoney(item.unitCost)}</span>
                           {item.marginPercent != null && (
-                            <span className="font-semibold" style={{ color: Number(item.marginPercent) >= 20 ? '#16a34a' : Number(item.marginPercent) >= 10 ? '#d97706' : '#dc2626' }}>· {formatDecimal(Number(item.marginPercent), 1)}%</span>
+                            <span className="font-semibold" style={{ color: Number(item.marginPercent) >= 20 ? '#007741' : Number(item.marginPercent) >= 10 ? '#b86e00' : '#b3261e' }}>· {formatDecimal(Number(item.marginPercent), 1)}%</span>
                           )}
                         </div>
                       </div>
                       <div className="shrink-0 text-right">
                         <p className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>{fmtMoney(item.subtotal)}</p>
                         <button type="button" onClick={async () => { if (!order) return; await marketService.removeSupplierOrderItem(marketId, order.id, item.id); refreshOrder(); }}
-                          className="mt-0.5 transition hover:opacity-70" style={{ color: '#ef4444' }}><Trash2 className="h-3.5 w-3.5" /></button>
+                          className="mt-0.5 transition hover:opacity-70" style={{ color: '#b3261e' }}><Trash2 className="h-3.5 w-3.5" /></button>
                       </div>
                     </div>
                   )} />
@@ -1333,7 +1332,7 @@ const SuggestionRow: React.FC<{
   return (
     <div className="flex items-start gap-3 rounded-xl px-4 py-3 transition"
       style={{
-        border: `1.5px solid ${highlighted ? 'var(--brand-500)' : isAvoid ? '#fecaca' : fromList ? 'var(--border-success)' : 'var(--border-soft)'}`,
+        border: `1.5px solid ${highlighted ? 'var(--brand-500)' : isAvoid ? '#f5c2bc' : fromList ? 'var(--border-success)' : 'var(--border-soft)'}`,
         background: highlighted ? 'var(--surface-success)' : isAvoid ? '#fff7f7' : fromList ? 'var(--surface-success)' : 'var(--surface-base)',
         opacity: added ? 0.6 : 1,
         boxShadow: highlighted ? '0 0 0 3px rgba(34,197,94,0.15)' : undefined,
@@ -1348,7 +1347,7 @@ const SuggestionRow: React.FC<{
             <span className="rounded-full px-1.5 py-0.5 text-[10px] font-bold" style={{ background: 'var(--brand-100)', color: 'var(--brand-700)' }}>Na lista</span>
           )}
           {isAvoid && (
-            <span className="flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[10px] font-bold" style={{ background: '#fee2e2', color: '#b91c1c' }}>
+            <span className="flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[10px] font-bold" style={{ background: '#fde5e2', color: '#b3261e' }}>
               <AlertTriangle className="h-2.5 w-2.5" /> Evitar compra
             </span>
           )}
@@ -1356,16 +1355,16 @@ const SuggestionRow: React.FC<{
         <div className="flex flex-wrap items-center gap-x-3 gap-y-0 text-xs" style={{ color: 'var(--text-soft)' }}>
           <span className="flex items-center gap-1">
             {momentum >= 1.1 ? <TrendingUp className="h-3 w-3 text-green-600" /> : momentum <= 0.7 ? <TrendingDown className="h-3 w-3 text-red-500" /> : null}
-            <span style={{ color: velocity >= 4 ? '#16a34a' : velocity >= 1 ? 'var(--text-soft)' : '#dc2626' }}>{formatDecimal(velocity, 1)} un./dia</span>
+            <span style={{ color: velocity >= 4 ? '#007741' : velocity >= 1 ? 'var(--text-soft)' : '#b3261e' }}>{formatDecimal(velocity, 1)} un./dia</span>
           </span>
           {health != null && (
-            <span style={{ color: health >= 70 ? '#16a34a' : health >= 40 ? '#d97706' : '#dc2626' }}>saúde {formatDecimal(health, 0)}</span>
+            <span style={{ color: health >= 70 ? '#007741' : health >= 40 ? '#b86e00' : '#b3261e' }}>saúde {formatDecimal(health, 0)}</span>
           )}
           {perf.category && <span>{perf.category}</span>}
           {listItem && <span>meta: {listItem.quantityTarget} un.</span>}
         </div>
         {isAvoid && (
-          <p className="mt-0.5 text-[11px]" style={{ color: '#b91c1c' }}>
+          <p className="mt-0.5 text-[11px]" style={{ color: '#b3261e' }}>
             {perf.turnoverBand === 'SLOW' ? 'Baixo giro — produto parado em estoque.' : 'Saúde crítica — revise antes de comprar.'}
           </p>
         )}
@@ -1375,7 +1374,7 @@ const SuggestionRow: React.FC<{
           ? <span className="flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold" style={{ background: 'var(--surface-success)', color: 'var(--brand-700)' }}><CheckCircle2 className="h-3 w-3" /> Adicionado</span>
           : <button type="button" onClick={onSelect}
               className="flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition hover:opacity-80"
-              style={{ background: isAvoid ? '#fef2f2' : 'var(--surface-success)', color: isAvoid ? '#dc2626' : 'var(--brand-700)', border: `1px solid ${isAvoid ? '#fecaca' : 'var(--border-success)'}` }}>
+              style={{ background: isAvoid ? '#fde5e2' : 'var(--surface-success)', color: isAvoid ? '#b3261e' : 'var(--brand-700)', border: `1px solid ${isAvoid ? '#f5c2bc' : 'var(--border-success)'}` }}>
               <Plus className="h-3 w-3" /> Adicionar
             </button>}
       </div>
@@ -1387,7 +1386,7 @@ const SuggestionRow: React.FC<{
    PÁGINA PRINCIPAL COM ABAS
 ════════════════════════════════════════════════════════════════════ */
 
-/** 'lista' não é aba: abre a partir da mesa ou da órbita e volta para Pedidos. */
+/** Cada parte tem endereço (?aba=): "fornecedores" é a aba Seus contatos de Fornecedores. */
 type Tab = 'pedidos' | 'lista' | 'fornecedores';
 
 interface NewOrderState { supplier?: Supplier | null; highlightProductId?: string; selectedProductIds?: string[] }
@@ -1400,7 +1399,12 @@ const ShoppingListPage: React.FC = () => {
 
   // Abre em Pedidos: a mesa do que pede ação (enviar, receber, lista sem
   // pedido) e, embaixo, os concluídos. Sugestões de compra ficam no Decidir.
-  const [tab, setTab] = useState<Tab>('pedidos');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const aba = searchParams.get('aba');
+  const tab: Tab = aba === 'fornecedores' || aba === 'lista' ? aba : 'pedidos';
+  const setTab = useCallback((t: Tab) => {
+    if (t !== tab) setSearchParams(t === 'pedidos' ? {} : { aba: t });
+  }, [tab, setSearchParams]);
   const [suggestions, setSuggestions] = useState<RecommendationItem[]>([]);
   const loadSuggestions = useCallback(async () => {
     if (!marketId) return;
@@ -1466,7 +1470,6 @@ const ShoppingListPage: React.FC = () => {
   }, [marketId]);
 
   // `?pedido=<id>`: quem chega da Central depois de aceitar uma compra cai direto no pedido.
-  const [searchParams, setSearchParams] = useSearchParams();
   const linkedOrderId = searchParams.get('pedido');
   useEffect(() => {
     if (!marketId || !linkedOrderId) return;
@@ -1475,7 +1478,8 @@ const ShoppingListPage: React.FC = () => {
       .then((o: SupplierOrder) => setDetailOrder(o))
       .catch(() => { /* pedido apagado ou de outra loja: fica na lista */ })
       .finally(() => setSearchParams((prev) => { const next = new URLSearchParams(prev); next.delete('pedido'); return next; }, { replace: true }));
-  }, [marketId, linkedOrderId, setSearchParams]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [marketId, linkedOrderId]);
 
   const handleOrderUpdated = useCallback((updated: SupplierOrder) => {
     setOrders(prev => {
@@ -1493,10 +1497,6 @@ const ShoppingListPage: React.FC = () => {
 
   const drafts = orders.filter(o => o.status === 'RASCUNHO');
   const head = buyHeadline(drafts, suggestions, orders.filter(o => o.status === 'ENVIADO'));
-  const TABS: Array<{ key: Tab; label: string; icon: React.ReactNode; badge?: number }> = [
-    { key: 'pedidos', label: 'Pedidos', icon: <ClipboardList className="h-4 w-4" />, badge: drafts.length || undefined },
-    { key: 'fornecedores', label: 'Fornecedores', icon: <Building2 className="h-4 w-4" /> },
-  ];
 
 
   // Agrupados pelo que falta fazer, não por filtro: o que enviar vem primeiro.
@@ -1560,11 +1560,8 @@ const ShoppingListPage: React.FC = () => {
           side={<ActionHub icon={HxShoppingCart} actions={canBuy ? [{ label: 'Novo pedido', icon: HxPlus, onClick: () => { setTab('pedidos'); setNewOrder({}); } }] : []} />} />
         <RoleNotice area="PURCHASING" what="montar, enviar nem receber pedidos" />
 
-        {/* Abas */}
-        {tab === 'lista' ? (
+        {tab === 'lista' && (
           <button type="button" className="fx-btn ghost small" style={{ alignSelf: 'flex-start' }} onClick={() => setTab('pedidos')}>Voltar aos pedidos</button>
-        ) : (
-          <SegmentedTabs tabs={TABS} value={tab} onChange={setTab} label="Seções da tela" />
         )}
 
         {/* ── ABA: LISTA ── */}
@@ -1573,7 +1570,7 @@ const ShoppingListPage: React.FC = () => {
             <div className="grid gap-3 sm:grid-cols-4">
               {[
                 { label: 'Na lista', value: overview.totalItems, color: 'var(--text-primary)' },
-                { label: 'Pendentes', value: overview.pendingItems, color: '#d97706' },
+                { label: 'Pendentes', value: overview.pendingItems, color: '#b86e00' },
                 { label: 'Comprados', value: overview.checkedItems, color: 'var(--brand-700)' },
                 { label: 'Sugestões', value: restockSuggestions.length, color: '#1d4ed8' },
               ].map(k => (
@@ -1631,8 +1628,8 @@ const ShoppingListPage: React.FC = () => {
               {items.length === 0
                 ? <div className="rounded-xl p-8 text-center" style={{ border: '1px solid var(--border-soft)', background: 'var(--surface-base)' }}><ShoppingCart className="mx-auto mb-3 h-8 w-8 opacity-30" style={{ color: 'var(--text-muted)' }} /><p style={{ color: 'var(--text-muted)' }}>Lista vazia. Use a busca acima para começar.</p></div>
                 : <>
-                    {renderGroup('Urgente — quantidade alta', <AlertTriangle className="h-4 w-4 text-red-600" />, { background: '#fef2f2', color: '#991b1b' }, urgentItems)}
-                    {renderGroup('Reforçar — vendas acelerando', <Clock className="h-4 w-4 text-amber-600" />, { background: '#fffbeb', color: '#92400e' }, reinforceItems)}
+                    {renderGroup('Urgente — quantidade alta', <AlertTriangle className="h-4 w-4 text-red-600" />, { background: '#fde5e2', color: '#b3261e' }, urgentItems)}
+                    {renderGroup('Reforçar — vendas acelerando', <Clock className="h-4 w-4 text-amber-600" />, { background: '#fff0cf', color: '#7a4700' }, reinforceItems)}
                     {renderGroup('Manter — compra regular', <CheckCircle2 className="h-4 w-4 text-green-600" />, { background: 'var(--surface-success)', color: 'var(--brand-700)' }, regularItems)}
                     {renderGroup('Comprados', <CheckCircle2 className="h-4 w-4" style={{ color: 'var(--text-soft)' }} />, { background: 'var(--surface-soft)', color: 'var(--text-muted)' }, checkedItems)}
                   </>}
@@ -1772,7 +1769,7 @@ const ShoppingListPage: React.FC = () => {
                                   )}
                                   {order.status === 'RASCUNHO' && (
                                     <button type="button" aria-label={`Excluir ${order.orderNumber}`} onClick={async () => { if (!(await confirmDialog(`Excluir ${order.orderNumber}?`))) return; await marketService.deleteSupplierOrder(marketId!, order.id); fetchOrders(); }}
-                                      className="inline-flex h-11 w-11 items-center justify-center rounded-lg transition hover:opacity-70" style={{ color: '#dc2626', border: '1px solid var(--border-soft)' }}>
+                                      className="inline-flex h-11 w-11 items-center justify-center rounded-lg transition hover:opacity-70" style={{ color: '#b3261e', border: '1px solid var(--border-soft)' }}>
                                       <Trash2 className="h-4 w-4" aria-hidden="true" />
                                     </button>
                                   )}
@@ -1860,7 +1857,7 @@ const ShoppingListPage: React.FC = () => {
                             if (!(await confirmDialog(`Remover ${s.nomeFantasia || s.razaoSocial}?`))) return;
                             await marketService.deleteSupplier(marketId!, s.id);
                             setSuppliers(prev => prev.filter(x => x.id !== s.id));
-                          }} className="rounded-lg p-1.5 transition hover:opacity-70" style={{ color: '#ef4444' }}>
+                          }} className="rounded-lg p-1.5 transition hover:opacity-70" style={{ color: '#b3261e' }}>
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
                         </div>

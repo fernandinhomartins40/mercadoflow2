@@ -57,7 +57,7 @@ const Home: React.FC = () => {
               {data.products.map((p) => (
                 <li key={p.gtin}>
                   <button type="button" className={`fx-row ${p.gtin === gtin ? 'selected' : ''}`} aria-current={p.gtin === gtin || undefined}
-                    onClick={() => { setGtin(p.gtin); if (window.innerWidth < 1100) requestAnimationFrame(() => document.getElementById('produto')?.scrollIntoView({ behavior: 'smooth' })); }}>
+                    onClick={() => { setGtin(p.gtin); if (window.innerWidth < 1280) requestAnimationFrame(() => document.getElementById('produto')?.scrollIntoView({ behavior: 'smooth' })); }}>
                     <Thumb name={p.name ?? p.gtin} size={44} />
                     <span style={{ minWidth: 0, flex: 1, textAlign: 'left' }}>
                       <b style={{ display: 'block', fontSize: 15 }}>{p.name ?? p.gtin}</b>

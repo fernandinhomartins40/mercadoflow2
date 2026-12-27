@@ -125,8 +125,7 @@ const SuperAdminCollections: React.FC = () => {
             <button
               type="button"
               onClick={() => crmService.downloadExport('overdue')}
-              className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium"
-              style={{ border: '1px solid var(--border-soft)', color: 'var(--text-primary)' }}
+              className="fx-btn ghost small"
             >
               <Download size={14} />
               Exportar vencidas
@@ -135,8 +134,7 @@ const SuperAdminCollections: React.FC = () => {
               type="button"
               onClick={runNow}
               disabled={saving}
-              className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold disabled:opacity-60"
-              style={{ background: 'var(--brand-500, #22c55e)', color: '#fff' }}
+              className="fx-btn primary small"
             >
               <Play size={14} />
               Executar régua agora
@@ -147,7 +145,7 @@ const SuperAdminCollections: React.FC = () => {
         {message && (
           <div
             className="flex items-center gap-2 rounded-xl p-3 text-sm"
-            style={{ background: '#dcfce7', border: '1px solid #bbf7d0', color: '#15803d' }}
+            style={{ background: '#d6f7e0', border: '1px solid #d6f7e0', color: '#007741' }}
           >
             <Check size={16} />
             {message}
@@ -165,9 +163,9 @@ const SuperAdminCollections: React.FC = () => {
               <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                 {[
                   ['A receber', formatPrice(summary.openCents), `${summary.openCount} fatura(s)`, 'var(--text-primary)'],
-                  ['Vencido', formatPrice(summary.overdueCents), `${summary.overdueCount} fatura(s)`, summary.overdueCents > 0 ? '#b91c1c' : 'var(--text-primary)'],
-                  ['Pior atraso', `${summary.worstDelayDays} dias`, '', summary.worstDelayDays > 15 ? '#b91c1c' : 'var(--text-primary)'],
-                  ['Recebido (30d)', formatPrice(summary.paidLast30DaysCents), '', '#15803d'],
+                  ['Vencido', formatPrice(summary.overdueCents), `${summary.overdueCount} fatura(s)`, summary.overdueCents > 0 ? '#b3261e' : 'var(--text-primary)'],
+                  ['Pior atraso', `${summary.worstDelayDays} dias`, '', summary.worstDelayDays > 15 ? '#b3261e' : 'var(--text-primary)'],
+                  ['Recebido (30d)', formatPrice(summary.paidLast30DaysCents), '', '#007741'],
                 ].map(([label, value, hint, tone]) => (
                   <div
                     key={label as string}
@@ -185,7 +183,7 @@ const SuperAdminCollections: React.FC = () => {
             {/* Faturas vencidas */}
             <section>
               <h2 className="mb-2 flex items-center gap-2 text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
-                <AlertTriangle size={15} style={{ color: '#b45309' }} />
+                <AlertTriangle size={15} style={{ color: '#7a4700' }} />
                 Faturas vencidas
               </h2>
               {!receivables || receivables.overdue.length === 0 ? (
@@ -198,13 +196,13 @@ const SuperAdminCollections: React.FC = () => {
                     <div
                       key={invoice.id}
                       className="flex flex-wrap items-center gap-3 rounded-xl p-3"
-                      style={{ background: '#fffbeb', border: '1px solid #fde68a' }}
+                      style={{ background: '#fff0cf', border: '1px solid #f0d391' }}
                     >
                       <div className="min-w-0 flex-1">
-                        <div className="text-sm font-semibold" style={{ color: '#92400e' }}>
+                        <div className="text-sm font-semibold" style={{ color: '#7a4700' }}>
                           {invoice.market?.name || '—'}
                         </div>
-                        <div className="text-[11px]" style={{ color: '#92400e', opacity: 0.85 }}>
+                        <div className="text-[11px]" style={{ color: '#7a4700', opacity: 0.85 }}>
                           {formatPrice(invoice.amountDueCents)} · venceu {fmtDate(invoice.dueDate)} ·{' '}
                           <strong>{daysSince(invoice.dueDate)} dia(s)</strong>
                         </div>
@@ -215,7 +213,7 @@ const SuperAdminCollections: React.FC = () => {
                           target="_blank"
                           rel="noreferrer"
                           className="flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold"
-                          style={{ background: 'var(--surface-base)', color: '#92400e' }}
+                          style={{ background: 'var(--surface-base)', color: '#7a4700' }}
                         >
                           Ver <ExternalLink size={11} />
                         </a>
@@ -245,7 +243,7 @@ const SuperAdminCollections: React.FC = () => {
                         key={task.id}
                         className="flex items-center gap-3 rounded-xl p-3"
                         style={{
-                          background: overdue ? '#fffbeb' : 'var(--surface-base)',
+                          background: overdue ? '#fff0cf' : 'var(--surface-base)',
                           border: '1px solid var(--border-soft)',
                         }}
                       >
@@ -263,7 +261,7 @@ const SuperAdminCollections: React.FC = () => {
                           onClick={() => complete(task.id)}
                           disabled={saving}
                           className="rounded-lg px-2 py-1 text-[11px] font-semibold disabled:opacity-50"
-                          style={{ background: '#dcfce7', color: '#15803d' }}
+                          style={{ background: '#d6f7e0', color: '#007741' }}
                         >
                           <Check size={12} />
                         </button>
@@ -356,7 +354,7 @@ const SuperAdminCollections: React.FC = () => {
                           <td className="px-3 py-2" style={{ color: 'var(--text-primary)' }}>
                             {ACTION_LABEL[log.action] || log.action}
                           </td>
-                          <td className="px-3 py-2" style={{ color: log.success ? 'var(--text-muted)' : '#b91c1c' }}>
+                          <td className="px-3 py-2" style={{ color: log.success ? 'var(--text-muted)' : '#b3261e' }}>
                             {log.detail}
                           </td>
                         </tr>

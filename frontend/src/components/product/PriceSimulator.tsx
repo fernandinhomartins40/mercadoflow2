@@ -31,7 +31,7 @@ const fmt = {
 };
 
 const toneOf = (v?: number | null) =>
-  v == null ? 'var(--text-muted)' : Number(v) >= 0 ? '#15803d' : '#b91c1c';
+  v == null ? 'var(--text-muted)' : Number(v) >= 0 ? '#007741' : '#b3261e';
 
 const PriceSimulator: React.FC<{ marketId: string; productId: string }> = ({
   marketId, productId,
@@ -123,7 +123,7 @@ const PriceSimulator: React.FC<{ marketId: string; productId: string }> = ({
           </strong> a mais
         </span>
         {!first.confiavel && (
-          <span style={{ color: '#9a3412' }}>· estimativa, sem histórico de promoção</span>
+          <span style={{ color: '#7a4700' }}>· estimativa, sem histórico de promoção</span>
         )}
       </div>
 
@@ -145,7 +145,7 @@ const PriceSimulator: React.FC<{ marketId: string; productId: string }> = ({
                 <td className="py-2.5" style={{ color: 'var(--text-primary)' }}>
                   −{s.descontoPercent}%
                   {s.extrapolando && (
-                    <span className="ml-1.5 text-[0.65rem]" style={{ color: '#9a3412' }}>
+                    <span className="ml-1.5 text-[0.65rem]" style={{ color: '#7a4700' }}>
                       fora da faixa
                     </span>
                   )}
@@ -173,8 +173,8 @@ const PriceSimulator: React.FC<{ marketId: string; productId: string }> = ({
       <div className="flex items-start gap-2 rounded-lg px-3 py-2"
         style={{ background: 'var(--surface-soft)' }}>
         {(first.variacaoMargemPercent ?? 0) >= 0
-          ? <TrendingUp className="mt-0.5 h-3.5 w-3.5 shrink-0" style={{ color: '#15803d' }} />
-          : <TrendingDown className="mt-0.5 h-3.5 w-3.5 shrink-0" style={{ color: '#b91c1c' }} />}
+          ? <TrendingUp className="mt-0.5 h-3.5 w-3.5 shrink-0" style={{ color: '#007741' }} />
+          : <TrendingDown className="mt-0.5 h-3.5 w-3.5 shrink-0" style={{ color: '#b3261e' }} />}
         <p className="text-xs leading-relaxed" style={{ color: 'var(--text-primary)' }}>
           Com {first.descontoPercent}% de desconto: {first.veredito}
         </p>
@@ -184,7 +184,7 @@ const PriceSimulator: React.FC<{ marketId: string; productId: string }> = ({
         <div className="flex flex-col gap-1.5">
           {commonWarnings.map((r, i) => (
             <div key={i} className="flex items-start gap-1.5">
-              <AlertTriangle className="mt-0.5 h-3 w-3 shrink-0" style={{ color: '#9a3412' }} />
+              <AlertTriangle className="mt-0.5 h-3 w-3 shrink-0" style={{ color: '#7a4700' }} />
               <p className="text-[0.7rem] leading-relaxed" style={{ color: 'var(--text-soft)' }}>
                 {r}
               </p>

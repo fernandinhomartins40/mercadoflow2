@@ -29,7 +29,7 @@ const day = (d: Date) => d.toLocaleDateString('pt-BR');
 const inDays = (n: number) => { const d = new Date(); d.setDate(d.getDate() + n); return d; };
 
 const chip = (on: boolean): React.CSSProperties => (on
-  ? { background: 'var(--fx-forest, #0F3A29)', color: '#fff', border: '1px solid var(--fx-forest, #0F3A29)' }
+  ? { background: 'var(--fx-forest, #004831)', color: '#fff', border: '1px solid var(--fx-forest, #004831)' }
   : { background: '#fff', color: 'var(--text-primary)', border: '1px solid var(--border-soft)' });
 
 const GrantAccessPanel: React.FC<{ marketId: string; marketName?: string; onChanged?: () => void }> = ({ marketId, marketName, onChanged }) => {
@@ -107,7 +107,7 @@ const GrantAccessPanel: React.FC<{ marketId: string; marketName?: string; onChan
         </div>
         <button type="button" disabled={busy !== null} onClick={() => run('plan')}
           className="mt-3 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold disabled:opacity-60"
-          style={{ background: 'var(--fx-forest, #0F3A29)', color: '#fff' }}>
+          style={{ background: 'var(--fx-forest, #004831)', color: '#fff' }}>
           {busy === 'plan' ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} />}
           Liberar {PLAN_NAME[plan]} por {days} dias (até {day(inDays(days))})
         </button>
@@ -132,7 +132,7 @@ const GrantAccessPanel: React.FC<{ marketId: string; marketName?: string; onChan
         </div>
         <button type="button" disabled={busy !== null} onClick={() => run('credits')}
           className="mt-3 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold disabled:opacity-60"
-          style={{ background: 'var(--fx-forest, #0F3A29)', color: '#fff' }}>
+          style={{ background: 'var(--fx-forest, #004831)', color: '#fff' }}>
           {busy === 'credits' ? <Loader2 size={16} className="animate-spin" /> : <Coins size={16} />}
           Pôr {credits.toLocaleString('pt-BR')} créditos
         </button>
@@ -143,7 +143,7 @@ const GrantAccessPanel: React.FC<{ marketId: string; marketName?: string; onChan
 
       {done && (
         <p role="status" className="flex items-start gap-2 rounded-lg px-3 py-2 text-sm"
-          style={done.ok ? { background: '#E2F3E7', color: '#0F6332' } : { background: '#FDE4E1', color: '#C2362B' }}>
+          style={done.ok ? { background: '#d6f7e0', color: '#0F6332' } : { background: '#fde5e2', color: '#b3261e' }}>
           {done.ok && <Check size={16} className="mt-0.5 shrink-0" />}{done.text}
         </p>
       )}

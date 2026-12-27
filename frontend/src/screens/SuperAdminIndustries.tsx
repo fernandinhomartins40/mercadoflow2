@@ -65,8 +65,6 @@ const SuperAdminIndustries: React.FC = () => {
         subtitle={pendingTotal > 0 ? `${pendingTotal} ${pendingTotal === 1 ? 'produto espera' : 'produtos esperam'} a análise da carteira.` : 'Nenhum produto esperando análise.'}
         side={<ActionHub icon={Factory} actions={[
           { label: 'Nova indústria', icon: Plus, onClick: () => { setCreating(true); setSelected(null); } },
-          { label: 'Privacidade e dados', icon: ShieldCheck, to: '/super-admin/industria/dados' },
-          { label: 'Cobrança', icon: Receipt, to: '/super-admin/industria/cobranca' },
         ]} />} />
 
       <div className="fx-split">

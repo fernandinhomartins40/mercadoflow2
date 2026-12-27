@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { CheckCircle2, Factory, Megaphone, Minus, Network, Package, Plus, Search, ShoppingBag, ShoppingCart, Store, Truck, XCircle } from 'lucide-react';
 import Layout from '../../components/layout/Layout';
-import { Card, Chip, Forest, PageHero, PanelTitle, PillTabs, Thumb } from '../../components/flow/Flow';
+import { Card, Chip, Forest, PageHero, PanelTitle, Row, Thumb } from '../../components/flow/Flow';
 import { promptDialog } from '../../components/common/Dialogs';
 import { useAuth } from '../../context/AuthContext';
 import {
@@ -16,7 +16,7 @@ import RoleNotice from '../../components/common/RoleNotice';
 /**
  * Compras digitais da loja: catálogo de cada indústria e distribuidor que
  * atende a loja (com o preço que vale para ela), campanhas recebidas e os
- * pedidos. Cada pedido também aparece em Comprar → Pedidos.
+ * pedidos. Cada pedido também aparece em Pedidos.
  */
 
 type Tab = 'comprar' | 'campanhas' | 'pedidos';
@@ -38,14 +38,15 @@ const DigitalSuppliersPage: React.FC = () => {
 
   return (
     <>
-      <PageHero title="Catálogos de quem atende a sua loja, com o preço que vale para você."
+      <PageHero title={tab === 'campanhas' ? 'Condições especiais que os fornecedores mandaram para a sua loja.' : tab === 'pedidos' ? 'O que você pediu pela plataforma e em que passo está.' : 'Catálogos de quem atende a sua loja, com o preço que vale para você.'}
         subtitle="O pedido vai para o fornecedor e também aparece em Pedidos." />
       <RoleNotice area="OPERATION" what="enviar pedidos digitais nem responder campanhas" />
-      <PillTabs label="Compras digitais" value={tab} onChange={setTab} tabs={[
-        { key: 'comprar', label: 'Fornecedores', icon: Store },
-        { key: 'campanhas', label: 'Campanhas recebidas', icon: Megaphone, count: fresh },
-        { key: 'pedidos', label: 'Pedidos digitais', icon: ShoppingBag },
-      ]} />
+      {tab === 'comprar' && fresh > 0 && (
+        <Row to="/app/compras-digitais?aba=campanhas">
+          <span className="fx-icon-tile" style={{ width: 40, height: 40 }}><Megaphone aria-hidden="true" /></span>
+          <b style={{ flex: 1 }}>{fresh === 1 ? '1 oferta nova esperando' : `${fresh} ofertas novas esperando`} sua resposta</b>
+        </Row>
+      )}
       {tab === 'comprar' && <Buy marketId={marketId} onOrdered={() => setTab('pedidos')} />}
       {tab === 'campanhas' && <Inbox marketId={marketId} list={inbox.data} error={inbox.error} reload={inbox.reload} onOrdered={() => setTab('pedidos')} />}
       {tab === 'pedidos' && <MyOrders marketId={marketId} />}
@@ -223,7 +224,7 @@ const CampaignOrder: React.FC<{ marketId: string; c: InboxCampaign; onClose: () 
         <PanelTitle icon={c.channel === 'DISTRIBUIDOR' ? Network : Factory}
           title={c.channel === 'DISTRIBUIDOR' ? `Atendida por ${c.fulfilled_by ?? c.distributor_name}` : `Direto de ${c.seller_name}`} sub={c.channel_reason} />
         {c.channel === 'DISTRIBUIDOR' && !c.fulfilled_by && (
-          <p className="fx-muted" style={{ margin: '10px 0 0' }}>Este distribuidor ainda não vende pela plataforma: o pedido fica pronto em Comprar → Pedidos, com os preços da campanha, para você enviar a ele.</p>
+          <p className="fx-muted" style={{ margin: '10px 0 0' }}>Este distribuidor ainda não vende pela plataforma: o pedido fica pronto em Pedidos, com os preços da campanha, para você enviar a ele.</p>
         )}
       </Card>
       <Card>
@@ -266,7 +267,7 @@ const CampaignOrder: React.FC<{ marketId: string; c: InboxCampaign; onClose: () 
       )}
       {draftNote && (
         <Forest>
-          <p style={{ margin: 0 }}>Pedido montado em <b>Comprar → Pedidos</b>, com os preços da campanha, para enviar a {draftNote}.</p>
+          <p style={{ margin: 0 }}>Pedido montado em <b>Pedidos</b>, com os preços da campanha, para enviar a {draftNote}.</p>
           <p style={{ margin: '10px 0 0' }}><Link to="/app/lista-compras" className="fx-btn lime"><Package aria-hidden="true" />Abrir os pedidos</Link></p>
         </Forest>
       )}
@@ -349,7 +350,7 @@ const OrderDrawer: React.FC<{ marketId: string; id: string; onClose: () => void 
         {(o.status === 'CONFIRMADO' || o.status === 'FATURADO') && <button type="button" className="fx-btn primary" disabled={act.busy} onClick={async () => {
           const r = await act.run(() => svc.received(marketId, o.id), 'Recebimento registrado.'); if (r) setO(r);
         }}><Truck aria-hidden="true" />A mercadoria chegou</button>}
-        {o.supplier_order_id && <Link to="/app/lista-compras" className="fx-btn ghost"><Package aria-hidden="true" />Ver em Comprar → Pedidos</Link>}
+        {o.supplier_order_id && <Link to="/app/lista-compras" className="fx-btn ghost"><Package aria-hidden="true" />Ver em Pedidos</Link>}
       </div>
       {act.msg}
       <Card>

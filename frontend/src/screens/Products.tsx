@@ -77,7 +77,7 @@ const DesempenhoTab: React.FC = () => {
 
     // Spike: strong positive trend right now
     if (trend >= 20 || (trend >= 10 && momentum > 1.2))
-      return { text: 'Em alta', style: { background: '#dcfce7', color: '#166534' } };
+      return { text: 'Em alta', style: { background: '#d6f7e0', color: '#007741' } };
 
     // Accelerating: momentum above 1 even if trend modest
     if (momentum >= 1.15 && trend >= 0)
@@ -89,15 +89,15 @@ const DesempenhoTab: React.FC = () => {
 
     // Medium band or high band losing speed but not crashing
     if (band === 'MEDIUM' || (band === 'HIGH' && trend <= -10))
-      return { text: 'Giro médio', style: { background: 'var(--surface-warning)', color: '#92400e' } };
+      return { text: 'Giro médio', style: { background: 'var(--surface-warning)', color: '#7a4700' } };
 
     // Declining: active downtrend
     if (trend <= -20 || (trend < -10 && momentum < 0.8))
-      return { text: 'Em queda', style: { background: '#fee2e2', color: '#991b1b' } };
+      return { text: 'Em queda', style: { background: '#fde5e2', color: '#b3261e' } };
 
     // Decelerating but not crashing
     if (momentum < 0.85 && momentum > 0)
-      return { text: 'Desacelerando', style: { background: '#fef3c7', color: '#92400e' } };
+      return { text: 'Desacelerando', style: { background: '#fff0cf', color: '#7a4700' } };
 
     // True low / no signal
     return { text: 'Baixo giro', style: { background: 'var(--surface-muted)', color: 'var(--text-muted)' } };
@@ -254,7 +254,7 @@ const Products: React.FC = () => {
           title="Busque um produto para ver venda, preço e estoque." 
           subtitle={[low ? `${low} acabando` : '', down ? `${down} vendendo menos` : ''].filter(Boolean).join(' · ')
             ? <>{[low ? `${low} acabando` : '', down ? `${down} vendendo menos` : ''].filter(Boolean).join(' · ')}. O que fazer com eles está em <a href="/app/decidir">Decidir</a>.</>
-            : 'Busque um produto para ver venda, preço, se ele puxa venda e estoque.'}
+            : undefined}
  />
 
         <div className="fx-filters" role="group" aria-label="Filtrar produtos">

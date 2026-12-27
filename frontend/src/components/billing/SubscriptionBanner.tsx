@@ -15,9 +15,9 @@ import { useAuth } from '../../context/AuthContext';
 const DISMISS_KEY = 'mf.subscriptionBanner.dismissed';
 
 const PALETTE = {
-  INFO: { bg: 'var(--surface-soft)', border: 'var(--border-soft)', text: 'var(--text-primary)', accent: 'var(--brand-600, #16a34a)' },
-  WARNING: { bg: '#fffbeb', border: '#fde68a', text: '#92400e', accent: '#d97706' },
-  DANGER: { bg: '#fef2f2', border: '#fecaca', text: '#991b1b', accent: '#dc2626' },
+  INFO: { bg: 'var(--surface-soft)', border: 'var(--border-soft)', text: 'var(--text-primary)', accent: 'var(--brand-600, #007741)' },
+  WARNING: { bg: '#fff0cf', border: '#f0d391', text: '#7a4700', accent: '#b86e00' },
+  DANGER: { bg: '#fde5e2', border: '#f5c2bc', text: '#b3261e', accent: '#b3261e' },
 } as const;
 
 const readDismissed = () => {

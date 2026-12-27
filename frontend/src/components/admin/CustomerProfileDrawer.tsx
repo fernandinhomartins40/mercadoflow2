@@ -47,9 +47,9 @@ const fmtDateTime = (v?: string | null) => {
 };
 
 const HEALTH: Record<HealthBand, { label: string; bg: string; color: string }> = {
-  SAUDAVEL: { label: 'Saudável', bg: '#dcfce7', color: '#15803d' },
-  ATENCAO: { label: 'Atenção', bg: '#fef3c7', color: '#92400e' },
-  RISCO: { label: 'Risco', bg: '#fee2e2', color: '#b91c1c' },
+  SAUDAVEL: { label: 'Saudável', bg: '#d6f7e0', color: '#007741' },
+  ATENCAO: { label: 'Atenção', bg: '#fff0cf', color: '#7a4700' },
+  RISCO: { label: 'Risco', bg: '#fde5e2', color: '#b3261e' },
 };
 
 const ACTIVITY_META: Record<ActivityType, { label: string; icon: React.ReactNode }> = {
@@ -66,11 +66,11 @@ const ACTIVITY_META: Record<ActivityType, { label: string; icon: React.ReactNode
 };
 
 const INVOICE_STATUS: Record<string, { label: string; bg: string; color: string }> = {
-  draft: { label: 'Rascunho', bg: '#f1f5f9', color: '#475569' },
-  open: { label: 'Em aberto', bg: '#fef3c7', color: '#92400e' },
-  paid: { label: 'Paga', bg: '#dcfce7', color: '#15803d' },
-  void: { label: 'Cancelada', bg: '#f1f5f9', color: '#64748b' },
-  uncollectible: { label: 'Incobrável', bg: '#fee2e2', color: '#b91c1c' },
+  draft: { label: 'Rascunho', bg: '#eef7f1', color: '#24483a' },
+  open: { label: 'Em aberto', bg: '#fff0cf', color: '#7a4700' },
+  paid: { label: 'Paga', bg: '#d6f7e0', color: '#007741' },
+  void: { label: 'Cancelada', bg: '#eef7f1', color: '#4b6b5e' },
+  uncollectible: { label: 'Incobrável', bg: '#fde5e2', color: '#b3261e' },
 };
 
 type Tab = 'resumo' | 'faturas' | 'historico' | 'tarefas';
@@ -183,7 +183,7 @@ const CustomerProfileDrawer: React.FC<Props> = ({ marketId, onClose, onChanged }
           </div>
         ) : !profile ? (
           <div className="p-6">
-            <p className="text-sm" style={{ color: '#b91c1c' }}>{error || 'Cliente não encontrado.'}</p>
+            <p className="text-sm" style={{ color: '#b3261e' }}>{error || 'Cliente não encontrado.'}</p>
             <button type="button" onClick={onClose} className="mt-3 text-sm underline">Fechar</button>
           </div>
         ) : (
@@ -268,7 +268,7 @@ const CustomerProfileDrawer: React.FC<Props> = ({ marketId, onClose, onChanged }
 
             <div className="flex flex-col gap-4 p-5">
               {error && (
-                <div className="rounded-lg p-2 text-xs" style={{ background: '#fef2f2', color: '#991b1b' }}>
+                <div className="rounded-lg p-2 text-xs" style={{ background: '#fde5e2', color: '#b3261e' }}>
                   {error}
                 </div>
               )}
@@ -439,7 +439,7 @@ const CustomerProfileDrawer: React.FC<Props> = ({ marketId, onClose, onChanged }
                         onClick={addNote}
                         disabled={saving || !noteTitle.trim()}
                         className="self-start rounded-lg px-3 py-1.5 text-xs font-semibold disabled:opacity-50"
-                        style={{ background: 'var(--brand-500, #22c55e)', color: '#fff' }}
+                        style={{ background: 'var(--brand-500, #00b96a)', color: '#fff' }}
                       >
                         Registrar
                       </button>
@@ -536,7 +536,7 @@ const CustomerProfileDrawer: React.FC<Props> = ({ marketId, onClose, onChanged }
                           onClick={addTask}
                           disabled={saving || !taskTitle.trim()}
                           className="flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold disabled:opacity-50"
-                          style={{ background: 'var(--brand-500, #22c55e)', color: '#fff' }}
+                          style={{ background: 'var(--brand-500, #00b96a)', color: '#fff' }}
                         >
                           <Plus size={12} /> Criar
                         </button>
@@ -558,7 +558,7 @@ const CustomerProfileDrawer: React.FC<Props> = ({ marketId, onClose, onChanged }
                           key={task.id}
                           className="flex items-center gap-3 rounded-xl p-3"
                           style={{
-                            background: overdue ? '#fffbeb' : 'var(--surface-soft)',
+                            background: overdue ? '#fff0cf' : 'var(--surface-soft)',
                             opacity: task.status === 'OPEN' ? 1 : 0.6,
                           }}
                         >
@@ -566,7 +566,7 @@ const CustomerProfileDrawer: React.FC<Props> = ({ marketId, onClose, onChanged }
                             <div
                               className="text-xs font-semibold"
                               style={{
-                                color: overdue ? '#92400e' : 'var(--text-primary)',
+                                color: overdue ? '#7a4700' : 'var(--text-primary)',
                                 textDecoration: task.status === 'DONE' ? 'line-through' : 'none',
                               }}
                             >
@@ -584,7 +584,7 @@ const CustomerProfileDrawer: React.FC<Props> = ({ marketId, onClose, onChanged }
                               onClick={() => completeTask(task.id)}
                               disabled={saving}
                               className="rounded-lg px-2 py-1 text-[11px] font-semibold disabled:opacity-50"
-                              style={{ background: '#dcfce7', color: '#15803d' }}
+                              style={{ background: '#d6f7e0', color: '#007741' }}
                             >
                               <Check size={12} />
                             </button>

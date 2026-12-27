@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import SuperAdminLayout from '../components/layout/SuperAdminLayout';
 import Button from '../components/common/Button';
-import ButtonLink from '../components/common/ButtonLink';
 import MetricsCard from '../components/dashboard/MetricsCard';
 import PageHeader from '../components/layout/PageHeader';
 import PanelSection from '../components/dashboard/PanelSection';
@@ -555,13 +554,11 @@ const SuperAdminUsers: React.FC = () => {
     <SuperAdminLayout>
       <div className="page super-admin-page">
         <PageHeader
-          title={<>Assinaturas e <mark>acesso</mark></>}
-          subtitle="Gerencie contas, usuários e permissões."
+          title="Gerencie contas, usuários e permissões."
           actions={
             <>
               <Button onClick={openCreateMarketModal}>Nova conta</Button>
-              <Button onClick={openCreateUserModal}>Novo usuário</Button>
-              <ButtonLink to="/super-admin" variant="secondary">Voltar ao painel</ButtonLink>
+              <Button variant="secondary" onClick={openCreateUserModal}>Novo usuário</Button>
             </>
           }
         />
@@ -671,7 +668,6 @@ const SuperAdminUsers: React.FC = () => {
         <PanelSection
           kicker="Usuários"
           title="Acessos e vínculo com conta"
-          action={<ButtonLink to="/super-admin" variant="secondary">Voltar ao painel</ButtonLink>}
         >
           <div className="filter-bar-controls page-data-grid super-admin-filters-grid">
             <input className="input" aria-label="Buscar usuário por nome, e-mail ou conta" placeholder="Buscar por nome, e-mail ou conta" value={userDraftFilters.search} onChange={(e) => setUserDraftFilters({ ...userDraftFilters, search: e.target.value })} />

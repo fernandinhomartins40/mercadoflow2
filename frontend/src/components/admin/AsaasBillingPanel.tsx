@@ -108,7 +108,7 @@ const AsaasBillingPanel: React.FC = () => {
             className="rounded-lg px-3 py-1.5 text-sm font-semibold disabled:opacity-50"
             style={status.webhookRegistered
               ? { border: '1px solid var(--border-soft)', color: 'var(--text-primary)' }
-              : { background: 'var(--brand-500, #22c55e)', color: '#fff' }}
+              : { background: 'var(--brand-500, #00b96a)', color: '#fff' }}
           >
             {busy === 'webhook' ? 'Conectando...' : status.webhookRegistered ? 'Reconectar avisos' : 'Conectar avisos de pagamento'}
           </button>
@@ -155,7 +155,7 @@ const AsaasBillingPanel: React.FC = () => {
             disabled={busy !== null}
             onClick={saveNfse}
             className="rounded-lg px-3 py-1.5 text-sm font-semibold disabled:opacity-50"
-            style={{ background: 'var(--brand-500, #22c55e)', color: '#fff' }}
+            style={{ background: 'var(--brand-500, #00b96a)', color: '#fff' }}
           >
             {busy === 'nfse' ? 'Salvando...' : 'Salvar nota fiscal'}
           </button>

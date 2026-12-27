@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { LogOut } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { cn } from '../../lib/cn';
-import { DESTINATIONS, resolveLocation, visiblePages } from '../../config/navigation';
+import { DESTINATIONS, resolveLocation, visiblePages } from '../../config/navigation.legacy';
 
 /**
  * Lateral do desktop (≥ 1024 px): os 5 destinos (R-14). As páginas internas do
@@ -43,10 +43,10 @@ const Sidebar: React.FC = () => {
                   isActive ? 'lg-tab-on' : 'lg-tab',
                 )}
               >
-                <Icon className={cn('h-5 w-5 shrink-0', isActive ? 'text-[#0a7a3d]' : 'text-slate-500 group-hover:text-slate-700')} strokeWidth={isActive ? 2.3 : 2} />
+                <Icon className={cn('h-5 w-5 shrink-0', isActive ? 'text-[#007741]' : 'text-slate-500 group-hover:text-slate-700')} strokeWidth={isActive ? 2.3 : 2} />
                 <span className="min-w-0">
                   <span className="block text-sm font-semibold">{destination.label}</span>
-                  <span className={cn('block truncate text-xs', isActive ? 'text-[#0a7a3d]/75' : 'text-slate-500')}>{destination.hint}</span>
+                  <span className={cn('block truncate text-xs', isActive ? 'text-[#007741]/75' : 'text-slate-500')}>{destination.hint}</span>
                 </span>
               </Link>
 
@@ -62,7 +62,7 @@ const Sidebar: React.FC = () => {
                         className={cn(
                           'rounded-xl px-3 py-1.5 text-sm no-underline transition-colors',
                           'focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-600',
-                          pageActive ? 'bg-white/70 font-semibold text-[#0a7a3d] shadow-sm' : 'text-slate-600 hover:bg-slate-900/5 hover:text-slate-900',
+                          pageActive ? 'bg-white/70 font-semibold text-[#007741] shadow-sm' : 'text-slate-600 hover:bg-slate-900/5 hover:text-slate-900',
                         )}
                       >
                         {page.label}

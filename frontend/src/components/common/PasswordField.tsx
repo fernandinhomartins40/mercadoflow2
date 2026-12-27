@@ -77,7 +77,7 @@ const PasswordField: React.FC<Props> = ({
       </div>
 
       {error && (
-        <p className="mt-1 text-xs font-medium" style={{ color: '#dc2626' }}>
+        <p className="mt-1 text-xs font-medium" style={{ color: '#b3261e' }}>
           {error}
         </p>
       )}
@@ -87,7 +87,7 @@ const PasswordField: React.FC<Props> = ({
           <div className="flex items-center gap-2">
             <div
               className="h-1.5 flex-1 overflow-hidden rounded-full"
-              style={{ background: 'var(--surface-soft, #e2e8f0)' }}
+              style={{ background: 'var(--surface-soft, #d9e8df)' }}
             >
               <div
                 className="h-full rounded-full transition-all duration-200"
@@ -104,7 +104,7 @@ const PasswordField: React.FC<Props> = ({
               <li
                 key={rule.id}
                 className="flex items-center gap-1.5 text-[11px]"
-                style={{ color: rule.satisfied ? '#15803d' : 'var(--text-muted, #64748b)' }}
+                style={{ color: rule.satisfied ? '#007741' : 'var(--text-muted, #4b6b5e)' }}
               >
                 {rule.satisfied ? <Check size={11} /> : <X size={11} />}
                 {rule.label}

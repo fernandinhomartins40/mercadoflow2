@@ -153,7 +153,7 @@ const WorkspaceSidebar: React.FC<WorkspaceSidebarProps> = ({
                       {({ isActive }) => (
                         <>
                           <item.icon
-                            className={cn('h-4 w-4 shrink-0', isActive ? 'text-[#0a7a3d]' : 'text-slate-500 group-hover:text-slate-700')}
+                            className={cn('h-4 w-4 shrink-0', isActive ? 'text-[#007741]' : 'text-slate-500 group-hover:text-slate-700')}
                             strokeWidth={2}
                           />
                           {!iconOnlyDesktop ? <span className="truncate">{item.label}</span> : null}

@@ -82,9 +82,9 @@ const SecurityCard: React.FC<{ variant?: 'store' | 'staff' }> = ({ variant = 'st
         ))}
 
         {status?.recommended && (
-          <div role="alert" className="rounded-lg p-3" style={{ background: '#fffbeb', border: '1px solid #fde68a' }} data-testid="2fa-recommended">
-            <p className="text-sm font-semibold" style={{ color: '#92400e' }}>Recomendado: ligue a verificação em duas etapas</p>
-            <p className="text-xs" style={{ color: '#92400e' }}>
+          <div role="alert" className="rounded-lg p-3" style={{ background: '#fff0cf', border: '1px solid #f0d391' }} data-testid="2fa-recommended">
+            <p className="text-sm font-semibold" style={{ color: '#7a4700' }}>Recomendado: ligue a verificação em duas etapas</p>
+            <p className="text-xs" style={{ color: '#7a4700' }}>
               Esta conta vê todos os mercados. Com a segunda etapa, uma senha vazada não basta para entrar.
             </p>
           </div>
@@ -102,17 +102,17 @@ const SecurityCard: React.FC<{ variant?: 'store' | 'staff' }> = ({ variant = 'st
             </div>
 
             {codes && (
-              <div className="rounded-lg p-3" style={{ background: '#fffbeb', border: '1px solid #fde68a' }} data-testid="recovery-codes">
-                <p className="text-sm font-semibold" style={{ color: '#92400e' }}>Guarde estes códigos de recuperação</p>
-                <p className="text-xs" style={{ color: '#92400e' }}>Cada um entra uma vez, se você ficar sem o celular. Eles não aparecem de novo.</p>
-                <p className="mt-2 grid grid-cols-2 gap-1 font-mono text-sm" style={{ color: '#78350f' }}>
+              <div className="rounded-lg p-3" style={{ background: '#fff0cf', border: '1px solid #f0d391' }} data-testid="recovery-codes">
+                <p className="text-sm font-semibold" style={{ color: '#7a4700' }}>Guarde estes códigos de recuperação</p>
+                <p className="text-xs" style={{ color: '#7a4700' }}>Cada um entra uma vez, se você ficar sem o celular. Eles não aparecem de novo.</p>
+                <p className="mt-2 grid grid-cols-2 gap-1 font-mono text-sm" style={{ color: '#7a4700' }}>
                   {codes.map((c) => <span key={c}>{c}</span>)}
                 </p>
               </div>
             )}
 
             {!status.enabled && !setup && (
-              <button type="button" disabled={busy} className={BTN} style={{ background: 'var(--brand-500, #22c55e)', color: '#fff', alignSelf: 'flex-start' }}
+              <button type="button" disabled={busy} className={BTN} style={{ background: 'var(--brand-500, #00b96a)', color: '#fff', alignSelf: 'flex-start' }}
                 onClick={() => run(async () => { const { data } = await api.post<Setup>('/v1/me/2fa/setup'); setSetup(data); })}>
                 Ligar a verificação em duas etapas
               </button>
@@ -137,7 +137,7 @@ const SecurityCard: React.FC<{ variant?: 'store' | 'staff' }> = ({ variant = 'st
                   2. Digite o código de 6 números que aparece
                   <input className={INPUT} style={INPUT_STYLE} inputMode="numeric" maxLength={6} required value={code} onChange={(e) => setCode(e.target.value)} />
                 </label>
-                <button type="submit" disabled={busy} className={BTN} style={{ background: 'var(--brand-500, #22c55e)', color: '#fff', alignSelf: 'flex-start' }}>
+                <button type="submit" disabled={busy} className={BTN} style={{ background: 'var(--brand-500, #00b96a)', color: '#fff', alignSelf: 'flex-start' }}>
                   Confirmar e ligar
                 </button>
               </form>
@@ -164,7 +164,7 @@ const SecurityCard: React.FC<{ variant?: 'store' | 'staff' }> = ({ variant = 'st
               }}>
                 <input className={INPUT} style={INPUT_STYLE} type="password" placeholder="Sua senha" aria-label="Sua senha" required value={password} onChange={(e) => setPassword(e.target.value)} />
                 <input className={INPUT} style={INPUT_STYLE} inputMode="numeric" placeholder="Código do aplicativo" aria-label="Código do aplicativo" required value={code} onChange={(e) => setCode(e.target.value)} />
-                <button type="submit" disabled={busy} className={BTN} style={{ color: '#b91c1c', border: '1px solid #fecaca' }}>Confirmar e desligar</button>
+                <button type="submit" disabled={busy} className={BTN} style={{ color: '#b3261e', border: '1px solid #f5c2bc' }}>Confirmar e desligar</button>
               </form>
             )}
           </div>

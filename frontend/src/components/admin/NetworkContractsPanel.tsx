@@ -56,11 +56,11 @@ const parseLimit = (input: string): number | null => {
 };
 
 const INVOICE_STATUS: Record<string, { label: string; bg: string; color: string }> = {
-  draft: { label: 'Rascunho', bg: '#f1f5f9', color: '#475569' },
-  open: { label: 'Em aberto', bg: '#fef3c7', color: '#92400e' },
-  paid: { label: 'Paga', bg: '#dcfce7', color: '#15803d' },
-  void: { label: 'Cancelada', bg: '#f1f5f9', color: '#64748b' },
-  uncollectible: { label: 'Incobrável', bg: '#fee2e2', color: '#b91c1c' },
+  draft: { label: 'Rascunho', bg: '#eef7f1', color: '#24483a' },
+  open: { label: 'Em aberto', bg: '#fff0cf', color: '#7a4700' },
+  paid: { label: 'Paga', bg: '#d6f7e0', color: '#007741' },
+  void: { label: 'Cancelada', bg: '#eef7f1', color: '#4b6b5e' },
+  uncollectible: { label: 'Incobrável', bg: '#fde5e2', color: '#b3261e' },
 };
 
 interface ContractFormState {
@@ -239,8 +239,8 @@ const NetworkContractsPanel: React.FC<Props> = ({ markets }) => {
           className="flex items-start gap-2 rounded-xl p-3 text-sm"
           style={
             message.tone === 'ok'
-              ? { background: '#dcfce7', border: '1px solid #bbf7d0', color: '#15803d' }
-              : { background: '#fffbeb', border: '1px solid #fde68a', color: '#92400e' }
+              ? { background: '#d6f7e0', border: '1px solid #d6f7e0', color: '#007741' }
+              : { background: '#fff0cf', border: '1px solid #f0d391', color: '#7a4700' }
           }
         >
           {message.tone === 'ok' ? <Check size={16} /> : <AlertTriangle size={16} />}
@@ -269,7 +269,7 @@ const NetworkContractsPanel: React.FC<Props> = ({ markets }) => {
             <div className="flex items-center gap-2 text-xs" style={{ color: 'var(--text-muted)' }}>
               <AlertTriangle size={13} /> Vencido
             </div>
-            <div className="text-xl font-bold" style={{ color: summary.overdueCents > 0 ? '#b45309' : 'var(--text-primary)' }}>
+            <div className="text-xl font-bold" style={{ color: summary.overdueCents > 0 ? '#7a4700' : 'var(--text-primary)' }}>
               {formatPrice(summary.overdueCents)}
             </div>
             <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
@@ -281,7 +281,7 @@ const NetworkContractsPanel: React.FC<Props> = ({ markets }) => {
             <div className="flex items-center gap-2 text-xs" style={{ color: 'var(--text-muted)' }}>
               <Check size={13} /> Recebido (30d)
             </div>
-            <div className="text-xl font-bold" style={{ color: '#15803d' }}>
+            <div className="text-xl font-bold" style={{ color: '#007741' }}>
               {formatPrice(summary.paidLast30DaysCents)}
             </div>
             <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
@@ -302,7 +302,7 @@ const NetworkContractsPanel: React.FC<Props> = ({ markets }) => {
       {/* Inadimplência */}
       {receivables && receivables.overdue.length > 0 && (
         <section>
-          <h3 className="mb-2 flex items-center gap-2 text-sm font-bold" style={{ color: '#b45309' }}>
+          <h3 className="mb-2 flex items-center gap-2 text-sm font-bold" style={{ color: '#7a4700' }}>
             <Clock size={15} />
             Faturas vencidas
           </h3>
@@ -311,13 +311,13 @@ const NetworkContractsPanel: React.FC<Props> = ({ markets }) => {
               <div
                 key={invoice.id}
                 className="flex flex-wrap items-center gap-3 rounded-xl p-3"
-                style={{ background: '#fffbeb', border: '1px solid #fde68a' }}
+                style={{ background: '#fff0cf', border: '1px solid #f0d391' }}
               >
                 <div className="min-w-0 flex-1">
-                  <div className="text-sm font-semibold" style={{ color: '#92400e' }}>
+                  <div className="text-sm font-semibold" style={{ color: '#7a4700' }}>
                     {invoice.market?.name || '—'}
                   </div>
-                  <div className="text-[11px]" style={{ color: '#92400e', opacity: 0.85 }}>
+                  <div className="text-[11px]" style={{ color: '#7a4700', opacity: 0.85 }}>
                     {formatPrice(invoice.amountDueCents)} · venceu em {fmtDate(invoice.dueDate)} ·{' '}
                     <strong>{daysBetween(invoice.dueDate)} dia(s) de atraso</strong>
                   </div>
@@ -328,7 +328,7 @@ const NetworkContractsPanel: React.FC<Props> = ({ markets }) => {
                     target="_blank"
                     rel="noreferrer"
                     className="flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold"
-                    style={{ background: 'var(--surface-base)', color: '#92400e' }}
+                    style={{ background: 'var(--surface-base)', color: '#7a4700' }}
                   >
                     Ver boleto <ExternalLink size={11} />
                   </a>
@@ -338,7 +338,7 @@ const NetworkContractsPanel: React.FC<Props> = ({ markets }) => {
                   onClick={() => resend(invoice.id)}
                   disabled={saving}
                   className="flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold disabled:opacity-50"
-                  style={{ background: '#b45309', color: '#fff' }}
+                  style={{ background: '#7a4700', color: '#fff' }}
                 >
                   <Send size={11} /> Reenviar
                 </button>
@@ -437,7 +437,7 @@ const NetworkContractsPanel: React.FC<Props> = ({ markets }) => {
                   onClick={() => endContract(contract)}
                   disabled={saving}
                   className="rounded-lg px-2.5 py-1 text-[11px] font-medium disabled:opacity-50"
-                  style={{ border: '1px solid #fecaca', color: '#b91c1c' }}
+                  style={{ border: '1px solid #f5c2bc', color: '#b3261e' }}
                 >
                   Encerrar
                 </button>
@@ -569,7 +569,7 @@ const NetworkContractsPanel: React.FC<Props> = ({ markets }) => {
                 onClick={submit}
                 disabled={saving}
                 className="flex flex-1 items-center justify-center gap-2 rounded-lg py-2 text-sm font-semibold disabled:opacity-60"
-                style={{ background: 'var(--brand-500, #22c55e)', color: '#fff' }}
+                style={{ background: 'var(--brand-500, #00b96a)', color: '#fff' }}
               >
                 <Plus size={14} />
                 {saving ? 'Salvando...' : 'Salvar e cobrar'}

@@ -28,9 +28,9 @@ const fmtDate = (v?: string | null) => {
 };
 
 const HEALTH: Record<HealthBand, { label: string; bg: string; color: string }> = {
-  SAUDAVEL: { label: 'Saudável', bg: '#dcfce7', color: '#15803d' },
-  ATENCAO: { label: 'Atenção', bg: '#fef3c7', color: '#92400e' },
-  RISCO: { label: 'Risco', bg: '#fee2e2', color: '#b91c1c' },
+  SAUDAVEL: { label: 'Saudável', bg: '#d6f7e0', color: '#007741' },
+  ATENCAO: { label: 'Atenção', bg: '#fff0cf', color: '#7a4700' },
+  RISCO: { label: 'Risco', bg: '#fde5e2', color: '#b3261e' },
 };
 
 const HealthBadge: React.FC<{ band: HealthBand; score: number }> = ({ band, score }) => {
@@ -122,8 +122,7 @@ const SuperAdminCustomers: React.FC = () => {
             <button
               type="button"
               onClick={() => crmService.downloadExport('customers')}
-              className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium"
-              style={{ border: '1px solid var(--border-soft)', color: 'var(--text-primary)' }}
+              className="fx-btn ghost small"
             >
               <Download size={14} />
               Exportar CSV
@@ -132,8 +131,7 @@ const SuperAdminCustomers: React.FC = () => {
               type="button"
               onClick={refreshHealth}
               disabled={loading}
-              className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium disabled:opacity-60"
-              style={{ border: '1px solid var(--border-soft)', color: 'var(--text-primary)' }}
+              className="fx-btn ghost small"
             >
               <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />
               Recalcular saúde
@@ -144,7 +142,7 @@ const SuperAdminCustomers: React.FC = () => {
         {error && (
           <div
             className="flex items-center gap-2 rounded-xl p-3 text-sm"
-            style={{ background: '#fef2f2', border: '1px solid #fecaca', color: '#991b1b' }}
+            style={{ background: '#fde5e2', border: '1px solid #f5c2bc', color: '#b3261e' }}
           >
             <AlertTriangle size={16} />
             {error}
@@ -154,10 +152,10 @@ const SuperAdminCustomers: React.FC = () => {
         {/* Indicadores */}
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {[
-            { label: 'Receita recorrente', value: formatPrice(stats.mrr), tone: '#15803d', icon: <Users size={13} /> },
-            { label: 'Em risco', value: fmtNumber(stats.risco), tone: '#b91c1c', icon: <AlertTriangle size={13} /> },
-            { label: 'Requer atenção', value: fmtNumber(stats.atencao), tone: '#b45309', icon: <HeartPulse size={13} /> },
-            { label: 'Vencido', value: formatPrice(stats.overdue), tone: stats.overdue > 0 ? '#b91c1c' : 'var(--text-primary)', icon: <AlertTriangle size={13} /> },
+            { label: 'Receita recorrente', value: formatPrice(stats.mrr), tone: '#007741', icon: <Users size={13} /> },
+            { label: 'Em risco', value: fmtNumber(stats.risco), tone: '#b3261e', icon: <AlertTriangle size={13} /> },
+            { label: 'Requer atenção', value: fmtNumber(stats.atencao), tone: '#7a4700', icon: <HeartPulse size={13} /> },
+            { label: 'Vencido', value: formatPrice(stats.overdue), tone: stats.overdue > 0 ? '#b3261e' : 'var(--text-primary)', icon: <AlertTriangle size={13} /> },
           ].map((tile) => (
             <div
               key={tile.label}
@@ -200,7 +198,7 @@ const SuperAdminCustomers: React.FC = () => {
               className="rounded-lg px-3 py-2 text-xs font-semibold"
               style={
                 bandFilter === band
-                  ? { background: 'var(--brand-500, #22c55e)', color: '#fff' }
+                  ? { background: 'var(--brand-500, #00b96a)', color: '#fff' }
                   : { border: '1px solid var(--border-soft)', color: 'var(--text-muted)' }
               }
             >
@@ -262,7 +260,7 @@ const SuperAdminCustomers: React.FC = () => {
                     <td className="px-3 py-2" style={{ color: 'var(--text-muted)' }}>
                       {c.planName}
                       {!c.active && (
-                        <div className="text-[10px]" style={{ color: '#b91c1c' }}>
+                        <div className="text-[10px]" style={{ color: '#b3261e' }}>
                           inativo
                         </div>
                       )}
@@ -279,7 +277,7 @@ const SuperAdminCustomers: React.FC = () => {
                     <td className="px-3 py-2" style={{ color: 'var(--text-muted)' }}>
                       {c.branchCount} loja(s) · {c.pdvCount} PDV(s)
                     </td>
-                    <td className="px-3 py-2 font-semibold" style={{ color: c.overdueCents > 0 ? '#b91c1c' : 'var(--text-muted)' }}>
+                    <td className="px-3 py-2 font-semibold" style={{ color: c.overdueCents > 0 ? '#b3261e' : 'var(--text-muted)' }}>
                       {c.overdueCents > 0 ? formatPrice(c.overdueCents) : '—'}
                     </td>
                     <td className="px-3 py-2" style={{ color: 'var(--text-muted)' }}>

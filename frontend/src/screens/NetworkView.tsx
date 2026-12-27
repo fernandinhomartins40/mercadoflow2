@@ -143,7 +143,7 @@ const NetworkView: React.FC = () => {
                       <button type="button" className={`fx-row ${on ? 'selected' : ''}`} aria-current={on || undefined}
                         onClick={() => {
                           setWeekId(d.id);
-                          if (window.innerWidth < 1100) requestAnimationFrame(() => document.getElementById('week-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+                          if (window.innerWidth < 1280) requestAnimationFrame(() => document.getElementById('week-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
                         }}>
                         <span className="fx-icon-tile" style={{ width: 44, height: 44 }}><CalendarDays aria-hidden="true" /></span>
                         <span style={{ minWidth: 0, flex: 1 }}>
@@ -273,7 +273,7 @@ const NetworkView: React.FC = () => {
                           {fmt.money(b.inventoryValue)}
                         </td>
                         <td className="py-2.5 text-right"
-                          style={{ color: Number(b.frozenPercent) > 30 ? '#b91c1c' : 'var(--text-muted)' }}>
+                          style={{ color: Number(b.frozenPercent) > 30 ? '#b3261e' : 'var(--text-muted)' }}>
                           {b.frozenPercent != null ? `${b.frozenPercent}%` : '--'}
                         </td>
                       </tr>
@@ -327,7 +327,7 @@ const NetworkView: React.FC = () => {
                         {d.cheapestBranch} {fmt.money(d.cheapestPrice)} ·{' '}
                         {d.priciestBranch} {fmt.money(d.priciestPrice)}
                       </span>
-                      <span className="ml-auto font-semibold" style={{ color: '#9a3412' }}>
+                      <span className="ml-auto font-semibold" style={{ color: '#7a4700' }}>
                         +{d.differencePercent}%
                       </span>
                     </div>

@@ -8,7 +8,7 @@ import { ChevronRight, MoreHorizontal, X, type LucideIcon } from 'lucide-react';
  * explicação. As telas montam a página com estes blocos.
  */
 
-/** Nome da tela atual, dado pela casca do mercado (Layout). Fora dela, nulo. */
+/** Nome da tela atual, dado pela casca dos painéis (PanelShell). Fora dela, nulo. */
 export const PageNameContext = React.createContext<string | null>(null);
 
 /**
@@ -171,7 +171,7 @@ export const PagedBox: React.FC<{ page: number; pages: number; total: number; si
 };
 
 /** Tela larga o bastante para lista e painel lado a lado (igual ao .fx-split). */
-export function useWide(min = 1100) {
+export function useWide(min = 1280) {
   const q = `(min-width: ${min}px)`;
   const [wide, setWide] = React.useState(() => typeof window !== 'undefined' && window.matchMedia(q).matches);
   React.useEffect(() => {

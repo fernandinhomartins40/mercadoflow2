@@ -83,8 +83,8 @@ const ProgressBar: React.FC<{ pct: number; color?: string }> = ({ pct, color = '
 const DECISION_CONFIG: Record<string, { bg: string; border: string; text: string; icon: React.FC<any> }> = {
   BUY:     { bg: 'var(--surface-success)', border: 'var(--border-success)', text: 'var(--brand-700)', icon: ShoppingCart },
   HOLD:    { bg: 'var(--surface-muted)',   border: 'var(--border-soft)',    text: 'var(--text-primary)', icon: Minus },
-  REDUCE:  { bg: '#fff7ed',               border: '#fed7aa',               text: '#9a3412', icon: TrendingDown },
-  CAUTION: { bg: '#fef2f2',               border: '#fecaca',               text: '#991b1b', icon: AlertTriangle },
+  REDUCE:  { bg: '#fff0cf',               border: '#f0d391',               text: '#7a4700', icon: TrendingDown },
+  CAUTION: { bg: '#fde5e2',               border: '#f5c2bc',               text: '#b3261e', icon: AlertTriangle },
 };
 
 const PurchaseSignalBanner: React.FC<{ signal: ProductPurchaseSignal }> = ({ signal }) => {
@@ -152,7 +152,7 @@ const PurchaseSignalBanner: React.FC<{ signal: ProductPurchaseSignal }> = ({ sig
 /* ─── Seasonal performance card ─── */
 const SIGNAL_CONFIG: Record<string, { bg: string; border: string; badge: string; label: string }> = {
   HIGH_SEASON: { bg: 'var(--surface-success)', border: 'var(--border-success)', badge: 'var(--brand-700)', label: 'Alta temporada' },
-  LOW_SEASON:  { bg: '#fef2f2',               border: '#fecaca',               badge: '#991b1b',          label: 'Baixa temporada' },
+  LOW_SEASON:  { bg: '#fde5e2',               border: '#f5c2bc',               badge: '#b3261e',          label: 'Baixa temporada' },
   NEUTRAL:     { bg: 'var(--surface-base)',    border: 'var(--border-soft)',    badge: 'var(--text-soft)', label: 'Normal' },
 };
 

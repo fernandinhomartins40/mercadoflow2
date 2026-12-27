@@ -1,5 +1,6 @@
 import React from 'react';
 import { cn } from '../../lib/cn';
+import { PageNameContext } from '../flow/Flow';
 
 interface PageHeroProps {
   badge: React.ReactNode;
@@ -31,11 +32,13 @@ const PageHero: React.FC<PageHeroProps> = ({
   visualFirst = false,
 }) => {
   const hasAside = Boolean(aside);
+  // Nos painéis, o título é o nome da tela no menu e a frase vira a linha de baixo.
+  const name = React.useContext(PageNameContext);
 
   const copyBlock = (
     <div className={cn('flex min-w-0 flex-col gap-3', copyClassName)}>
-      {badge ? <p className="text-[13px] font-semibold" style={{ color: 'var(--fx-green)' }}>{badge}</p> : null}
-      {typeof title === 'string' ? <h1 className="fx-title" style={{ fontSize: 'clamp(30px, 4vw, 52px)' }}>{title}</h1> : title}
+      {badge && !name ? <p className="text-[13px] font-semibold" style={{ color: 'var(--fx-green)' }}>{badge}</p> : null}
+      {name && typeof title === 'string' ? <div><h1 className="fx-title">{name}</h1><p className="fx-lead">{title}</p></div> : typeof title === 'string' ? <h1 className="fx-title" style={{ fontSize: 'clamp(30px, 4vw, 52px)' }}>{title}</h1> : title}
       {typeof description === 'string' ? <p className="fx-sub">{description}</p> : description}
       {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
     </div>
