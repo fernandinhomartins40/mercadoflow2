@@ -265,17 +265,19 @@ const Dashboard: React.FC = () => {
   const [period, setPeriod] = useState<OperationPeriod>('dia');
   const [why, setWhy] = useState<OperationMetric | null>(null);
   const [downloading, setDownloading] = useState<string | null>(null);
+  // "Mais números da loja" começa fechado: o que só aparece lá dentro é buscado ao abrir.
+  const [more, setMore] = useState(false);
   const queue = useDecisionQueue(marketId, ready);
-  const traction = useCached<ProductTraction[]>(marketId && ready ? `tracao:${marketId}` : null,
+  const traction = useCached<ProductTraction[]>(marketId && ready && more ? `tracao:${marketId}` : null,
     () => tractionService.list(marketId!, true, 50), 10 * 60_000);
   // Placar do capital (F2): o número principal do Início é o dinheiro da loja.
-  const score = useCached<ScoreData>(marketId && ready ? `placar:${marketId}` : null,
+  const score = useCached<ScoreData>(marketId && ready && more ? `placar:${marketId}` : null,
     () => workingCapitalService.getScoreboard(marketId!), 10 * 60_000);
-  const results = useCached<OutcomesSummary>(marketId && ready ? `resultado30:${marketId}` : null,
+  const results = useCached<OutcomesSummary>(marketId && ready && more ? `resultado30:${marketId}` : null,
     () => marketService.getOutcomesSummary(marketId!, 30), 10 * 60_000);
-  const portfolio = useCached<GiroSummary>(marketId && ready ? `giro2:${marketId}` : null,
+  const portfolio = useCached<GiroSummary>(marketId && ready && more ? `giro2:${marketId}` : null,
     () => workingCapitalService.getGiro(marketId!), 10 * 60_000);
-  const extras = useExtras(ready ? marketId ?? null : null);
+  const extras = useExtras(ready && more ? marketId ?? null : null);
 
   // O número do dia muda a cada nota: fresco por 1 minuto, depois atualiza em segundo plano.
   const op = useCached<OperationPanel>(marketId && ready ? `operacao:${marketId}:${period}` : null,
@@ -391,7 +393,7 @@ const Dashboard: React.FC = () => {
       <DailyBriefCard marketId={marketId} />
 
       {/* 3. O resto fica recolhido: quem quer mais detalhe abre. */}
-      <details className="fx-more">
+      <details className="fx-more" onToggle={(e) => { if (e.target === e.currentTarget && e.currentTarget.open) setMore(true); }}>
         <summary>Mais números da loja<small>Vendas por hora, departamentos, giro e dinheiro na prateleira</small></summary>
         <div className="fx-stack" style={{ gap: 'clamp(14px, 1.6vw, 22px)', marginTop: 16 }}>
           {stockMeasured && <CapitalScoreboard score={sc} loading={score.loading} results={results.data} />}
@@ -414,7 +416,7 @@ const Dashboard: React.FC = () => {
 
           {!stockMeasured && <CapitalScoreboard score={sc} loading={score.loading} results={results.data} hideActions />}
 
-          <CostCoverageCard marketId={marketId} withCount={!stockMeasured} />
+          <CostCoverageCard marketId={more ? marketId : null} withCount={!stockMeasured} />
 
           {/* Uma linha para cada coisa que antes era uma página inteira. */}
           <div className="fx-stack" style={{ gap: 10 }}>

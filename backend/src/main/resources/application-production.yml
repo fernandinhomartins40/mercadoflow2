@@ -8,9 +8,11 @@ spring:
       # do Spring Boot (10) mantinha 10 conexoes OCIOSAS o tempo todo, e cada
       # conexao custa ~5-10 MB de RSS no servidor. Com minimum-idle baixo o pool
       # encolhe fora do horario de uso e cresce sob demanda ate maximum-pool-size.
-      maximum-pool-size: ${DB_POOL_MAX:8}
+      maximum-pool-size: ${DB_POOL_MAX:12}
       minimum-idle: ${DB_POOL_MIN_IDLE:2}
       idle-timeout: 300000
+      # Fila acima disso é defeito, não demora: falha logo em vez de prender a tela 30 s.
+      connection-timeout: ${DB_POOL_WAIT_MS:10000}
       max-lifetime: 1800000
   jpa:
     properties:
@@ -20,7 +22,7 @@ spring:
 server:
   tomcat:
     threads:
-      # Default do Tomcat e 200. Com no maximo 8 conexoes de banco, uma rajada
+      # Default do Tomcat e 200. Com no maximo 12 conexoes de banco, uma rajada
       # alem disso so empilharia threads (pilha + buffers dentro do limite de
       # 1 GiB do container) esperando o pool. Requisicoes excedentes aguardam na
       # fila de accept em vez de virar threads.

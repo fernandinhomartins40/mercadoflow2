@@ -84,6 +84,9 @@ const PanelStyles = lazy(() => import('./styles/PanelStyles'));
 const ContratoOperador = lazy(() => import('./screens/legal/ContratoOperador'));
 const LegalAcceptanceGate = lazy(() => import('./components/LegalAcceptanceGate'));
 
+// A tela de abertura começa a baixar junto com a conferência do login, não depois dela.
+if (/^\/(login|app)\/?$/.test(window.location.pathname)) void import('./screens/Dashboard').catch(() => undefined);
+
 const PageLoader = () => (
   <div className="card flex min-h-[220px] items-center justify-center text-base font-medium text-[color:var(--text-muted)]">
     Carregando...

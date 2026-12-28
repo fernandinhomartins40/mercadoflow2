@@ -153,8 +153,8 @@ confere "health falha: termina com erro" "[[ $ST -eq 1 ]]"
 confere "health falha: sobe a anterior e avisa" "[[ \"\$(ups)\" == '$NOVA_B $VELHA_B' ]] && voltou"
 confere "health falha: frontend e coletores tambem voltam" "tail -1 '$DIR/estado/no_ar_outros' | grep -qxF '$VELHA_F $VELHA_C'"
 confere "health falha: baixa as imagens anteriores" "grep -qF 'pull $VELHA_B' '$DIR/estado/docker.log'"
-confere "health falha: o up da volta recria os 7 servicos" \
-  "grep ' up ' '$DIR/estado/docker.log' | tail -1 | grep -q 'mercadoflow-postgres.*mercadoflow-barcode-enricher'"
+confere "health falha: o up da volta recria os servicos, sem o banco" \
+  "grep ' up ' '$DIR/estado/docker.log' | tail -1 | grep 'mercadoflow-backend.*mercadoflow-barcode-enricher' | grep -qv 'mercadoflow-postgres'"
 confere "health falha: .env aponta as imagens que estao no ar" \
   "grep -qxF 'MERCADOFLOW_BACKEND_IMAGE=$VELHA_B' '$DIR/.env' && grep -qxF 'MERCADOFLOW_FRONTEND_IMAGE=$VELHA_F' '$DIR/.env' && grep -qxF 'MERCADOFLOW_COLLECTORS_IMAGE=$VELHA_C' '$DIR/.env'"
 confere "health falha: o resto do .env fica como esta" "grep -qxF 'OUTRA_CONFIG=valor-ficticio' '$DIR/.env'"

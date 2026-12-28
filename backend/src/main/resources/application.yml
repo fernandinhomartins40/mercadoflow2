@@ -15,6 +15,13 @@ spring:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
         format_sql: true
+        # Devolve a conexão ao pool assim que a consulta (ou a transação) termina. O
+        # padrão do Spring prende a conexão até o fim da requisição; como quase toda
+        # rota confere o acesso por JPA e lê os números por JdbcTemplate, cada pedido
+        # segurava uma conexão e esperava outra: com 8 pedidos juntos, o painel
+        # travava 30 s (28/12/2026, SimultaneousRequestsIntegrationTest).
+        connection:
+          handling_mode: DELAYED_ACQUISITION_AND_RELEASE_AFTER_TRANSACTION
         type:
           preferred_uuid_jdbc_type: UUID
   flyway:

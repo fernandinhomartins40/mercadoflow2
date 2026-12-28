@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { AlertTriangle, ArrowUpRight, Gauge } from 'lucide-react';
 import subscriptionService, { MarketUsage, isUnlimited } from '../../services/subscription.service';
+import { useCached } from '../../hooks/useCached';
 import { useAuth } from '../../context/AuthContext';
 
 /**
@@ -15,24 +16,11 @@ const fmt = (v?: number | null) => new Intl.NumberFormat('pt-BR').format(Number(
 
 const UsageBanner: React.FC = () => {
   const { marketId } = useAuth();
-  const [usage, setUsage] = useState<MarketUsage | null>(null);
+  // O medidor é acessório: falhar aqui não polui a tela.
+  const { data: usage } = useCached<MarketUsage>(marketId ? `consumo:${marketId}` : null,
+    () => subscriptionService.getMarketUsage(marketId!), 5 * 60_000);
   const [dismissed, setDismissed] = useState(false);
 
-  useEffect(() => {
-    if (!marketId) return;
-    let cancelled = false;
-    subscriptionService
-      .getMarketUsage(marketId)
-      .then((data) => {
-        if (!cancelled) setUsage(data);
-      })
-      .catch(() => {
-        // O medidor é acessório: falhar aqui não deve poluir a tela.
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [marketId]);
 
   if (!usage || dismissed) return null;
   if (isUnlimited(usage.invoiceLimit)) return null;

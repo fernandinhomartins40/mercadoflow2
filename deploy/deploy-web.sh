@@ -45,8 +45,9 @@ HEALTH_URL="${HEALTH_URL:-http://127.0.0.1:3300/health}"
 HEALTH_ATTEMPTS="${HEALTH_ATTEMPTS:-24}"
 HEALTH_SLEEP_SECONDS="${HEALTH_SLEEP_SECONDS:-10}"
 # Servicos da aplicacao recriados a cada deploy (e na volta para a anterior).
+# O PostgreSQL fica fora: recria-lo a cada deploy esvaziava o cache e deixava os
+# primeiros acessos lentos. O compose so o troca quando a configuracao dele muda.
 APP_SERVICES=(
-  mercadoflow-postgres
   mercadoflow-backend
   mercadoflow-frontend
   mercadoflow-cron
@@ -863,7 +864,7 @@ main() {
   # recusada. O compose ja tem depends_on por saude, mas quem cria a role e este
   # script, entao a ordem tem de ser explicita aqui.
   log "Subindo PostgreSQL antes da aplicacao"
-  compose up -d --force-recreate mercadoflow-postgres
+  compose up -d mercadoflow-postgres
   local tentativa=0
   until docker exec mercadoflow-postgres pg_isready -U "${POSTGRES_USER}" -d "${POSTGRES_DB}" >/dev/null 2>&1; do
     tentativa=$((tentativa + 1))

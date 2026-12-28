@@ -1,5 +1,7 @@
 package com.pdv2cloud.service;
 
+import java.time.Duration;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -26,13 +28,34 @@ public class CatalogImageLookupService {
     @Autowired
     private CatalogImageUrlResolver catalogImageUrlResolver;
 
+    /** De quanto em quanto tempo o catálogo inteiro é conferido; entre uma e outra, só os produtos novos. */
+    static final Duration FULL_SCAN_EVERY = Duration.ofHours(12);
+    /** Folga maior que FULL_SCAN_EVERY: nenhum produto novo escapa entre duas conferências completas. */
+    static final int RECENT_DAYS = 2;
+
+    /** A primeira conferência completa espera uma hora, para não disputar com a subida do sistema. */
+    private volatile Instant nextFullScan = Instant.now().plus(Duration.ofHours(1));
+
     @Transactional(readOnly = true)
     public List<Map<String, Object>> pending(int limit) {
+        if (Instant.now().isBefore(nextFullScan)) {
+            return pending(limit, false);
+        }
+        List<Map<String, Object>> rows = pending(limit, true);
+        // Página cheia: ainda há fila, a próxima consulta continua completa.
+        if (rows.size() < Math.max(1, Math.min(limit, 500))) {
+            nextFullScan = Instant.now().plus(FULL_SCAN_EVERY);
+        }
+        return rows;
+    }
+
+    List<Map<String, Object>> pending(int limit, boolean fullScan) {
         int safeLimit = Math.max(1, Math.min(limit, 500));
         // EAN iniciado em 2 é código interno da loja (pesáveis, etiqueta de balança):
         // não existe em outro mercado, então nem entra na fila.
-        // Parte dos poucos sem imagem (índice parcial de V97) e dos sem enriquecimento,
-        // em vez de testar os ~400 mil produtos: 2,4 s -> menos de 1 s a cada 5 minutos.
+        // Parte dos poucos sem imagem (índice parcial de V97) e dos sem enriquecimento.
+        // Achar estes no catálogo inteiro custava 12 s a cada 5 minutos (28/12/2026, 445 mil
+        // produtos): no dia a dia basta olhar os criados há pouco (índice de V118).
         return jdbc.queryForList(
             """
             with pending as (
@@ -41,6 +64,7 @@ public class CatalogImageLookupService {
                 union
                 select p.id from products p
                  where not exists (select 1 from product_enrichments e where e.product_id = p.id)
+                   %s
             )
             select p.ean as gtin, p.name as name
               from pending
@@ -51,7 +75,7 @@ public class CatalogImageLookupService {
                and (l.product_id is null or l.next_attempt_at <= now())
              order by p.last_seen_at desc nulls last, p.created_at desc
              limit ?
-            """,
+            """.formatted(fullScan ? "" : "and p.created_at >= now() - interval '" + RECENT_DAYS + " days'"),
             safeLimit
         );
     }

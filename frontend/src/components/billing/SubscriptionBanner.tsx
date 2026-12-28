@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { AlertTriangle, Clock, Lock, X } from 'lucide-react';
 import subscriptionService, { MarketSubscription, SUBSCRIPTION_CHANGED } from '../../services/subscription.service';
+import { useCached } from '../../hooks/useCached';
 import { useAuth } from '../../context/AuthContext';
 
 /**
@@ -31,29 +32,16 @@ const readDismissed = () => {
 const SubscriptionBanner: React.FC = () => {
   const { marketId } = useAuth();
   const location = useLocation();
-  const [sub, setSub] = useState<MarketSubscription | null>(null);
+  // A faixa acessória não atrapalha a tela se falhar; entre uma tela e outra não pede de novo.
+  const { data: sub, refresh } = useCached<MarketSubscription>(marketId ? `assinatura:${marketId}` : null,
+    () => subscriptionService.getSubscription(marketId!), 60_000);
   const [dismissed, setDismissed] = useState<string | null>(readDismissed);
 
   useEffect(() => {
-    if (!marketId) return;
-    let cancelled = false;
-    const load = () => {
-      subscriptionService
-        .getSubscription(marketId)
-        .then((data) => {
-          if (!cancelled) setSub(data);
-        })
-        .catch(() => {
-          // A faixa é acessória: falhar aqui não deve atrapalhar a tela.
-        });
-    };
-    load();
-    window.addEventListener(SUBSCRIPTION_CHANGED, load);
-    return () => {
-      cancelled = true;
-      window.removeEventListener(SUBSCRIPTION_CHANGED, load);
-    };
-  }, [marketId]);
+    const reload = () => { void refresh(); };
+    window.addEventListener(SUBSCRIPTION_CHANGED, reload);
+    return () => window.removeEventListener(SUBSCRIPTION_CHANGED, reload);
+  }, [refresh]);
 
   if (!sub?.bannerMessage || !sub.bannerTone) return null;
   const tone = sub.bannerTone;

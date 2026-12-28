@@ -15,15 +15,88 @@ const cache = new Map<string, Entry>();
 const inflight = new Map<string, Promise<unknown>>();
 const listeners = new Map<string, Set<() => void>>();
 
+// ── Guardado entre visitas ──────────────────────────────────────────────────
+// Só os números das telas de abertura ficam no aparelho: ao voltar no mesmo dia, o
+// painel mostra o último dado na hora e atualiza por trás. Nada de cliente final entra
+// aqui, e tudo some ao sair da conta ou quando outra pessoa entra.
+const PERSISTED = /^(operacao|recs|tino|ativacao|completude|assinatura):/;
+const STORE_PREFIX = 'mf.tela:';
+const OWNER_KEY = 'mf.tela-dono';
+const MAX_AGE_MS = 12 * 60 * 60_000;
+const MAX_CHARS = 200_000;
+
+/** O arquivo de entrada muda a cada versão publicada: dado de versão anterior não é lido. */
+const release = () => document.querySelector<HTMLScriptElement>('script[type="module"][src]')?.src ?? '';
+
+const store = (key: string, entry: Entry) => {
+  if (!PERSISTED.test(key)) return;
+  try {
+    const text = JSON.stringify({ ...entry, v: release() });
+    if (text.length <= MAX_CHARS) localStorage.setItem(STORE_PREFIX + key, text);
+    else localStorage.removeItem(STORE_PREFIX + key);
+  } catch { /* sem espaço ou sem armazenamento: segue só na memória */ }
+};
+
+const eraseStored = (prefix = '') => {
+  try {
+    Object.keys(localStorage).filter((k) => k.startsWith(STORE_PREFIX + prefix)).forEach((k) => localStorage.removeItem(k));
+  } catch { /* sem armazenamento */ }
+};
+
+/** Memória primeiro; sem ela, o que ficou guardado hoje nesta versão do painel. */
+const read = (key: string): Entry | undefined => {
+  const hit = cache.get(key);
+  if (hit || !PERSISTED.test(key)) return hit;
+  try {
+    const text = localStorage.getItem(STORE_PREFIX + key);
+    if (!text) return undefined;
+    const saved = JSON.parse(text) as Entry & { v: string };
+    const sameDay = new Date(saved.at).toDateString() === new Date().toDateString();
+    if (saved.v !== release() || !sameDay || Date.now() - saved.at > MAX_AGE_MS) {
+      localStorage.removeItem(STORE_PREFIX + key);
+      return undefined;
+    }
+    const entry = { data: saved.data, at: saved.at };
+    cache.set(key, entry);
+    return entry;
+  } catch {
+    return undefined;
+  }
+};
+
+/** Chamado ao saber quem entrou: outra pessoa no mesmo aparelho não vê os dados da anterior. */
+export const setCacheOwner = (userId: string) => {
+  try {
+    if (localStorage.getItem(OWNER_KEY) === userId) return;
+    clearCached();
+    localStorage.setItem(OWNER_KEY, userId);
+  } catch { /* sem armazenamento */ }
+};
+
+/** Último dado conhecido da chave, sem buscar. */
+export const peekCached = <T,>(key: string): T | undefined => read(key)?.data as T | undefined;
+
+/** Vale enquanto a conta for a mesma: resposta que chega depois de sair não é guardada. */
+let session = 0;
+
 const notify = (key: string) => listeners.get(key)?.forEach((fn) => fn());
 
 /** Busca com deduplicação; grava no cache e avisa quem está olhando a chave. */
 export const fetchCached = <T,>(key: string, fetcher: () => Promise<T>): Promise<T> => {
   const running = inflight.get(key);
   if (running) return running as Promise<T>;
+  const mine = session;
   const p = fetcher()
-    .then((data) => { cache.set(key, { data, at: Date.now() }); notify(key); return data; })
-    .finally(() => { inflight.delete(key); });
+    .then((data) => {
+      if (mine === session) {
+        const entry = { data, at: Date.now() };
+        cache.set(key, entry);
+        store(key, entry);
+        notify(key);
+      }
+      return data;
+    })
+    .finally(() => { if (inflight.get(key) === p) inflight.delete(key); });
   inflight.set(key, p);
   return p;
 };
@@ -31,10 +104,17 @@ export const fetchCached = <T,>(key: string, fetcher: () => Promise<T>): Promise
 /** Marca como velhas as chaves que começam com o prefixo (ex.: depois de decidir). */
 export const invalidateCached = (prefix: string) => {
   cache.forEach((e, k) => { if (k.startsWith(prefix)) e.at = 0; });
+  eraseStored(prefix);
 };
 
 /** Ao sair da conta. */
-export const clearCached = () => { cache.clear(); inflight.clear(); };
+export const clearCached = () => {
+  session += 1;
+  cache.clear();
+  inflight.clear();
+  eraseStored();
+  try { localStorage.removeItem(OWNER_KEY); } catch { /* sem armazenamento */ }
+};
 
 export interface Cached<T> {
   data: T | undefined;
@@ -50,7 +130,7 @@ export interface Cached<T> {
  * @param staleMs  por quanto tempo o dado conta como fresco e não é buscado de novo
  */
 export function useCached<T>(key: string | null, fetcher: () => Promise<T>, staleMs = 60_000): Cached<T> {
-  const hit = key ? cache.get(key) : undefined;
+  const hit = key ? read(key) : undefined;
   const [data, setData] = useState<T | undefined>(hit?.data as T | undefined);
   const [error, setError] = useState<unknown>(null);
   const [loading, setLoading] = useState(!!key && !hit);
@@ -77,7 +157,7 @@ export function useCached<T>(key: string | null, fetcher: () => Promise<T>, stal
     const set = listeners.get(key) ?? new Set();
     set.add(sync);
     listeners.set(key, set);
-    const entry = cache.get(key);
+    const entry = read(key);
     setData(entry?.data as T | undefined);
     setLoading(!entry);
     if (!entry || Date.now() - entry.at > staleMs) void refresh();
@@ -89,10 +169,10 @@ export function useCached<T>(key: string | null, fetcher: () => Promise<T>, stal
 
 /** Lê uma chave que outra tela já buscou, sem buscar de novo (ex.: contador no menu). */
 export function usePeekCached<T>(key: string | null): T | undefined {
-  const [data, setData] = useState<T | undefined>(key ? cache.get(key)?.data as T | undefined : undefined);
+  const [data, setData] = useState<T | undefined>(key ? read(key)?.data as T | undefined : undefined);
   useEffect(() => {
     if (!key) { setData(undefined); return undefined; }
-    const sync = () => setData(cache.get(key)?.data as T | undefined);
+    const sync = () => setData(read(key)?.data as T | undefined);
     const set = listeners.get(key) ?? new Set();
     set.add(sync);
     listeners.set(key, set);

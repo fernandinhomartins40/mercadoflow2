@@ -115,7 +115,7 @@ public class IndustryAccessService {
      */
     public <T> T asIndustry(Context ctx, Supplier<T> work) {
         return readOnly.execute(status -> {
-            jdbc.queryForList("select set_config('app.is_admin', '', true), set_config('app.current_market', '', true), "
+            jdbc.queryForList("select set_config('transaction_read_only', 'on', true), set_config('app.is_admin', '', true), set_config('app.current_market', '', true), "
                 + "set_config('app.current_industry', :i, true), set_config('app.preview_contract', :c, true)",
                 new MapSqlParameterSource().addValue("i", ctx.industryId().toString())
                     .addValue("c", ctx.preview() ? ctx.contractId().toString() : ""));

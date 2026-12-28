@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { activationService } from '../services/activation.service';
 import { useAuth } from '../context/AuthContext';
-import { fetchCached } from './useCached';
+import { fetchCached, peekCached } from './useCached';
 import { FEATURE_ACTIVATION_CHECKLIST_ENABLED } from '../config/features';
 import type { ActivationStatus } from '../types/activation.types';
 
@@ -21,6 +21,13 @@ export const useActivation = () => {
     }
     let cancelled = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
+
+    // O último estado conhecido abre a tela na hora; a leitura abaixo confirma por trás.
+    const known = peekCached<ActivationStatus>(`ativacao:${marketId}`);
+    if (known) {
+      setStatus(known);
+      setLoading(false);
+    }
 
     const load = async () => {
       try {
