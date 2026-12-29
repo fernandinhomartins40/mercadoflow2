@@ -82,7 +82,10 @@ public class AuthService {
                 "Para criar a conta, aceite os Termos de uso, a Política de privacidade e o Contrato de tratamento de dados.");
         }
         RegisterResponse response = doRegister(request);
-        legalAcceptance.record(response.getUserId(), response.getMarketId(), UserRole.MARKET_OWNER, ip, userAgent);
+        // Só o formulário do site manda adSource, e é ele que mostra a política nova.
+        legalAcceptance.record(response.getUserId(), response.getMarketId(), UserRole.MARKET_OWNER, ip, userAgent,
+            request.getAdSource() == null ? com.pdv2cloud.service.legal.LegalAcceptanceService.VERSION
+                : com.pdv2cloud.service.legal.LegalAcceptanceService.SITE_PRIVACY_VERSION);
         return response;
     }
 
@@ -149,6 +152,10 @@ public class AuthService {
         market.setNotes(request.getIntendedPlan() != null && !request.getIntendedPlan().isBlank()
             ? "Cadastro publico no plano gratuito. Interesse declarado: " + request.getIntendedPlan()
             : "Cadastro publico no plano gratuito.");
+        if (request.getAdSource() != null) {
+            market.setSignupAdSource(com.pdv2cloud.service.billing.SalesPanelService.adSourceJson(
+                request.getAdSource().getFbc(), request.getAdSource().getCampaign()));
+        }
         market = marketRepository.save(market);
         if (subscriptionSync != null) { subscriptionSync.syncFromMarket(market, "cadastro"); }
 

@@ -204,7 +204,7 @@ public class AccountAnonymizer {
             }
         }
         jdbc.update("update markets set name = 'Loja excluída', address = null, contact_name = null, contact_email = null, "
-            + "contact_phone = null, notes = null, account_owner_email = null, branch_label = null, is_active = false, "
+            + "contact_phone = null, notes = null, signup_ad_source = null, account_owner_email = null, branch_label = null, is_active = false, "
             + "updated_at = now() where id in (:m)", m);
         jdbc.update("update network_contracts set contact_name = null, contact_email = null where market_id in (:m)", m);
         jdbc.update("update ai_copilot_prefs set whatsapp_phone = null, whatsapp_opt_in = false, whatsapp_opt_in_ip = null, "

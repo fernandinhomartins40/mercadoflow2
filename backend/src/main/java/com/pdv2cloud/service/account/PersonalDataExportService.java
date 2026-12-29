@@ -164,7 +164,7 @@ public class PersonalDataExportService {
         if (owner && market != null) {
             // Cadastro da loja (e filiais da rede); sem notas internas nem ids de cobrança.
             out.put("store", list("select id, name, cnpj, address, city, state, branch_label, contact_name, contact_email, "
-                + "contact_phone, account_owner_email, plan_type, is_active, created_at from markets "
+                + "contact_phone, account_owner_email, signup_ad_source, plan_type, is_active, created_at from markets "
                 + "where id = :m or parent_market_id = :m order by parent_market_id nulls first, name", Map.of("m", market)));
         }
         return scrub(out);

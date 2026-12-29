@@ -54,4 +54,16 @@ public class RegisterRequest {
      */
     @AssertTrue(message = "Para criar a conta, aceite os Termos de uso, a Política de privacidade e o Contrato de tratamento de dados")
     private Boolean acceptLegal;
+
+    /**
+     * Anúncio que trouxe a pessoa, enviado só pelo formulário do site (vazio
+     * quando não houve anúncio). App, Bipaê e parceiro não mandam o campo.
+     */
+    private AdSource adSource;
+
+    @Data
+    public static class AdSource {
+        private String fbc;
+        private String campaign;
+    }
 }

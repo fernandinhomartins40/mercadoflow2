@@ -103,6 +103,8 @@ services:
       - CATALOG_SERVICE_TOKEN=${CATALOG_SERVICE_TOKEN:-}
       # Porta do Fuse Control (painel do dono). Vazia = desligada.
       - FUSE_ADMIN_KEY=${FUSE_ADMIN_KEY:-}
+      # Painel de campanhas: cadastro pelo site e primeiro pagamento. Vazia = desligado.
+      - SALES_PANEL_KEY=${SALES_PANEL_KEY:-}
       # Contas de teste (TestUsersSeeder). Vazias = seeder nao cria.
       - TEST_ADMIN_PASSWORD=${TEST_ADMIN_PASSWORD:-}
       - TEST_SUPER_ADMIN_PASSWORD=${TEST_SUPER_ADMIN_PASSWORD:-}

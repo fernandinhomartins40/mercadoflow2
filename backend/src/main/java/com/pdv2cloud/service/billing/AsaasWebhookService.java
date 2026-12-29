@@ -57,6 +57,14 @@ public class AsaasWebhookService {
         this.notifications = notifications;
     }
 
+    private SalesPanelService salesPanel;
+
+    /** Primeiro pagamento de quem se cadastrou pelo site: avisa o painel de campanhas. */
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    void setSalesPanel(SalesPanelService salesPanel) {
+        this.salesPanel = salesPanel;
+    }
+
     private final AsaasService asaas;
     private final SubscriptionService subscriptions;
     private final AiWalletService wallets;
@@ -225,6 +233,9 @@ public class AsaasWebhookService {
                 Map.of("valor", java.text.NumberFormat.getCurrencyInstance(new java.util.Locale("pt", "BR")).format(cents / 100.0).replace('\u00a0', ' '),
                     "plano", PlanType.fromString(plan).getDisplayName(),
                     "data", AsaasService.periodEnd(AsaasService.text(payment, "dueDate")).format(java.time.format.DateTimeFormatter.ofPattern("dd/MM"))));
+        }
+        if (salesPanel != null) {
+            salesPanel.subscriptionPaid(root, cents);
         }
         return Outcome.SUBSCRIPTION_PAID;
     }

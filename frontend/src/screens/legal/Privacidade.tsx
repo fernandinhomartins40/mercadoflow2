@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import LegalPage, { CONTROLLER, CONTROLLER_CNPJ, DPO_NAME, LEGAL_VERSION, LegalSection, Mail } from './LegalPage';
+import LegalPage, { CONTROLLER, CONTROLLER_CNPJ, DPO_NAME, LEGAL_VERSION, LegalSection, Mail, PRIVACY_UPDATED_AT, PRIVACY_VERSION } from './LegalPage';
 
 /**
  * Política de privacidade do painel MercadoFlow e do agente do PDV.
@@ -14,6 +14,8 @@ const note: React.CSSProperties = { color: '#4f6159', fontSize: 15 };
 const Privacidade: React.FC = () => (
   <LegalPage
     title="Política de privacidade"
+    updatedAt={PRIVACY_UPDATED_AT}
+    version={PRIVACY_VERSION}
     intro="Vale para o painel MercadoFlow (mercadoflow.com), para o agente instalado no computador do caixa, para o app Bipaê e para os avisos por WhatsApp."
   >
     <LegalSection title="Quem cuida dos dados">
@@ -39,6 +41,7 @@ const Privacidade: React.FC = () => (
         <li><strong>Inteligência artificial:</strong> as perguntas feitas ao assistente e, se a pessoa usar a voz, o áudio. Não guardamos o texto da pergunta nem o áudio; guardamos só um registro de uso (quantidade, custo e erros).</li>
         <li><strong>WhatsApp:</strong> o número cadastrado para receber avisos e o registro das mensagens enviadas. Se o dono conectar o WhatsApp da loja por QR Code, guardamos a chave dessa conexão até ele desconectar e as mensagens que a loja mandou enviar pelo MercadoFlow. Não guardamos as outras conversas nem os contatos.</li>
         <li><strong>Pagamentos:</strong> plano, valores, datas, situação das cobranças e os dados de quem paga (nome, CPF ou CNPJ, e-mail). Não guardamos o número do cartão.</li>
+        <li><strong>Origem do cadastro pelo site:</strong> se você chegou por um anúncio nosso e criou a conta pelo formulário do site, o código do clique no anúncio e o nome da campanha.</li>
         <li><strong>Registros de segurança:</strong> quem fez cada ação importante, quando, o endereço IP e o navegador ou aparelho usado.</li>
       </ul>
       <p style={note}>Não pedimos dados sensíveis (saúde, religião, biometria e outros do art. 5º, II). Não use o campo de perguntas da inteligência artificial para escrever dados pessoais de clientes ou funcionários.</p>
@@ -62,11 +65,12 @@ const Privacidade: React.FC = () => (
         <li><strong>Avisos por WhatsApp:</strong> consentimento (art. 7º, I). Você liga os avisos quando quiser e pode desligar a qualquer momento respondendo "PARAR" ou nas configurações.</li>
         <li><strong>Cobrar o plano e os créditos e emitir os documentos fiscais:</strong> execução do contrato (art. 7º, V) e cumprimento de obrigação legal fiscal e contábil (art. 7º, II).</li>
         <li><strong>Segurança, registros de acesso e prevenção de fraude:</strong> cumprimento de obrigação legal (art. 7º, II, e art. 15 do Marco Civil da Internet, que exige guardar os registros de acesso por 6 meses), legítimo interesse em proteger as contas (art. 7º, IX) e defesa em processos (art. 7º, VI).</li>
+        <li><strong>Saber quais anúncios nossos funcionam:</strong> quando a conta é criada pelo formulário do site a partir de {PRIVACY_UPDATED_AT}, avisamos a Meta (dona do Facebook e do Instagram) do cadastro e do primeiro pagamento da assinatura. A base é o legítimo interesse em medir a nossa divulgação (art. 7º, IX). Veja o que é enviado em "Com quem compartilhamos". Para não participar, escreva para <Mail subject="Não quero medição de anúncios" />.</li>
         <li><strong>Atender pedidos de titulares, da ANPD e de outras autoridades:</strong> cumprimento de obrigação legal (art. 7º, II) e exercício regular de direitos (art. 7º, VI).</li>
         <li><strong>Calcular indicadores de recompra e frequência dos clientes da loja:</strong> é um tratamento que fazemos como operadora, a pedido do mercado, que define a base legal. O CPF é transformado num código que não permite voltar ao número, e os resultados só aparecem em grupos de pelo menos 5 clientes.</li>
         <li><strong>Estudos de mercado:</strong> usamos só números agregados e anonimizados, que não identificam pessoas (art. 12 da LGPD). A etapa de agregação se apoia no legítimo interesse (art. 7º, IX).</li>
       </ul>
-      <p>Quando usamos o legítimo interesse, tratamos só o necessário e você pode se opor (veja "Seus direitos"). Não vendemos dados pessoais e não mostramos anúncios.</p>
+      <p>Quando usamos o legítimo interesse, tratamos só o necessário e você pode se opor (veja "Seus direitos"). Não vendemos dados pessoais e não mostramos anúncios dentro do MercadoFlow.</p>
     </LegalSection>
 
     <LegalSection title="Com quem compartilhamos">
@@ -76,6 +80,7 @@ const Privacidade: React.FC = () => (
         <li><strong>Resend</strong> (Estados Unidos): envio dos e-mails da conta. Recebe nome, e-mail e o texto do e-mail.</li>
         <li><strong>Google</strong> (Gmail, Estados Unidos): caixa de e-mail do encarregado e do suporte. Recebe o que você escrever para nós.</li>
         <li><strong>Meta / WhatsApp</strong> (Estados Unidos): envio dos avisos para o número cadastrado.</li>
+        <li><strong>Meta / medição de anúncios</strong> (Estados Unidos), só para contas criadas pelo formulário do site a partir de {PRIVACY_UPDATED_AT}: recebe o e-mail e o telefone de quem criou a conta e o código da conta, transformados antes do envio em códigos embaralhados (hash); a informação de que houve o cadastro ou o primeiro pagamento, com a data e o valor; e, se a pessoa veio de um anúncio, o código do clique. O envio sai do painel de campanhas da própria {CONTROLLER}. <strong>Nunca</strong> enviamos à Meta, para esse fim, vendas, produtos, notas fiscais, CPF, CNPJ ou dados dos clientes do mercado.</li>
         <li><strong>Inteligência artificial:</strong> OpenRouter e OpenAI (Estados Unidos) e DeepSeek (China), só em planos pagos, com as opções que impedem o uso dos dados para treinar modelos sempre que o provedor as oferece. Eles recebem a pergunta e os números da loja necessários para responder. Não enviamos o CPF dos consumidores. A voz é transcrita pelo Deepgram (Estados Unidos), com a opção de não uso do áudio para melhoria do serviço. Se o mercado cadastrar a própria chave de um provedor, vale o contrato do mercado com ele.</li>
         <li><strong>Sefaz e Meu Danfe:</strong> para buscar notas de entrada (o Meu Danfe recebe só a chave de acesso da nota).</li>
         <li><strong>Parceiros que a loja autorizar:</strong> por exemplo, o sistema de gestão (ERP) conectado em Integrações. Cada um recebe só o que a loja liberou e pode ser desligado a qualquer momento.</li>
@@ -88,7 +93,7 @@ const Privacidade: React.FC = () => (
     <LegalSection id="transferencia-internacional" title="Dados enviados para fora do Brasil">
       <p>Os dados ficam guardados no Brasil. Alguns serviços acima, porém, processam dados em outros países:</p>
       <ul style={ul}>
-        <li><strong>Estados Unidos:</strong> OpenRouter e OpenAI (pergunta e números da loja), Deepgram (áudio da pergunta por voz), Resend (e-mails), Google (caixa de e-mail do encarregado e do suporte) e Meta/WhatsApp (avisos).</li>
+        <li><strong>Estados Unidos:</strong> OpenRouter e OpenAI (pergunta e números da loja), Deepgram (áudio da pergunta por voz), Resend (e-mails), Google (caixa de e-mail do encarregado e do suporte) e Meta (avisos por WhatsApp e, nas contas criadas pelo site, medição de anúncios).</li>
         <li><strong>China:</strong> DeepSeek (pergunta e números da loja).</li>
       </ul>
       <p><strong>Como e por quanto tempo:</strong> o envio é feito por conexão criptografada, no momento do uso (uma pergunta, um e-mail, um aviso, um pagamento), e só com os dados necessários para aquela tarefa. O tempo que cada provedor guarda os dados segue o contrato dele com a {CONTROLLER}; nos provedores de inteligência artificial, usamos só planos pagos e as opções que impedem o uso dos dados para treinar modelos, quando oferecidas.</p>
@@ -116,6 +121,7 @@ const Privacidade: React.FC = () => (
         <li><strong>Notas, vendas e estoque:</strong> enquanto a conta existir, porque formam o histórico da loja.</li>
         <li><strong>CPF do consumidor nas notas de venda:</strong> 5 anos contados da data da nota, que é o prazo em que o Fisco pode rever o imposto (arts. 173 e 174 do Código Tributário Nacional). Depois disso, o CPF é mascarado e fica só o final do número.</li>
         <li><strong>Links de troca de senha, convites e desafios de verificação vencidos:</strong> apagados 90 dias depois de vencer.</li>
+        <li><strong>Origem do cadastro pelo site:</strong> enquanto a conta existir; é apagada junto com os dados pessoais da conta.</li>
         <li><strong>Mensagens de WhatsApp e registros de uso da inteligência artificial:</strong> 2 anos.</li>
         <li><strong>Registros de segurança</strong> (quem fez o quê, IP e navegador): 5 anos. O Marco Civil da Internet exige pelo menos 6 meses; o prazo maior serve para investigar fraudes e para a defesa em processos, que podem ser abertos em até 5 anos.</li>
         <li><strong>Registros de pagamento:</strong> pelo prazo exigido pela lei fiscal e contábil, mesmo depois da exclusão da conta.</li>
@@ -151,11 +157,12 @@ const Privacidade: React.FC = () => (
     </LegalSection>
 
     <LegalSection title="Armazenamento no navegador e no aparelho">
-      <p>O painel e o Bipaê guardam no navegador ou no aparelho só o necessário para funcionar, como a sessão de login, preferências da tela e contagens feitas sem internet. Não usamos cookies de publicidade nem ferramentas de rastreamento de terceiros.</p>
+      <p>O painel e o Bipaê guardam no navegador ou no aparelho só o necessário para funcionar, como a sessão de login, preferências da tela e contagens feitas sem internet. Se você chegar ao site por um anúncio nosso, o navegador guarda por até 28 dias o código do clique e o nome da campanha, que só saem dele se você criar a conta pelo formulário do site. Não usamos cookies de publicidade nem colocamos no site programas de rastreamento de terceiros.</p>
     </LegalSection>
 
     <LegalSection title="Mudanças nesta política">
-      <p>Esta é a versão {LEGAL_VERSION}. Quando a política mudar, a data e a versão no topo desta página serão atualizadas. Mudanças importantes serão avisadas no painel ou por e-mail com pelo menos 15 dias de antecedência, salvo quando a mudança for exigida por lei ou necessária para corrigir um problema de segurança. Se a mudança envolver um uso que dependa do seu consentimento, pediremos de novo (art. 9º, § 2º, e art. 8º, § 6º, da LGPD).</p>
+      <p><strong>O que mudou em {PRIVACY_UPDATED_AT}:</strong> incluímos a medição dos nossos anúncios na Meta. Ela vale só para contas criadas pelo formulário do site a partir dessa data. Para quem já tinha conta, ou criou a conta pelo aplicativo ou pelo Bipaê, nada muda: continua valendo o que estava na versão {LEGAL_VERSION}, sem nenhum envio para esse fim.</p>
+      <p>Esta é a versão {PRIVACY_VERSION}. Quando a política mudar, a data e a versão no topo desta página serão atualizadas. Mudanças importantes serão avisadas no painel ou por e-mail com pelo menos 15 dias de antecedência, salvo quando a mudança for exigida por lei ou necessária para corrigir um problema de segurança. Se a mudança envolver um uso que dependa do seu consentimento, pediremos de novo (art. 9º, § 2º, e art. 8º, § 6º, da LGPD).</p>
       <p>Esta política é regida pela lei brasileira. Veja também os <Link to="/termos" style={{ color: '#045e48' }}>Termos de uso</Link>.</p>
     </LegalSection>
   </LegalPage>

@@ -68,6 +68,17 @@ class LegalAcceptanceTest {
 
     @Test
     void cadastroComAceiteGravaAsTresLinhasDoDonoComAVersaoVigente() {
+        cadastra(null, LegalAcceptanceService.VERSION, null);
+    }
+
+    @Test
+    void cadastroPeloSiteGravaAPoliticaNovaEAOrigemDoAnuncio() {
+        RegisterRequest.AdSource source = new RegisterRequest.AdSource();
+        source.setCampaign("lancamento");
+        cadastra(source, LegalAcceptanceService.SITE_PRIVACY_VERSION, "{\"campaign\":\"lancamento\"}");
+    }
+
+    private void cadastra(RegisterRequest.AdSource source, String privacyVersion, String savedSource) {
         AuthService auth = new AuthService();
         UserRepository users = mock(UserRepository.class);
         MarketRepository markets = mock(MarketRepository.class);
@@ -95,14 +106,21 @@ class LegalAcceptanceTest {
         accepted(List.of());
         when(jdbc.update(anyString(), any(SqlParameterSource.class))).thenReturn(1);
 
-        auth.register(request(true), "200.1.2.3", "Mozilla/5.0");
+        RegisterRequest request = request(true);
+        request.setAdSource(source);
+        auth.register(request, "200.1.2.3", "Mozilla/5.0");
+
+        ArgumentCaptor<Market> saved = ArgumentCaptor.forClass(Market.class);
+        verify(markets, times(2)).save(saved.capture());
+        assertThat(saved.getValue().getSignupAdSource()).isEqualTo(savedSource);
 
         ArgumentCaptor<SqlParameterSource> params = ArgumentCaptor.forClass(SqlParameterSource.class);
         verify(jdbc, times(3)).update(anyString(), params.capture());
         assertThat(params.getAllValues()).extracting(p -> p.getValue("d"))
             .containsExactly(LegalAcceptanceService.TERMS, LegalAcceptanceService.PRIVACY, LegalAcceptanceService.DPA);
         for (SqlParameterSource p : params.getAllValues()) {
-            assertThat(p.getValue("v")).isEqualTo(LegalAcceptanceService.VERSION);
+            assertThat(p.getValue("v")).isEqualTo(
+                LegalAcceptanceService.PRIVACY.equals(p.getValue("d")) ? privacyVersion : LegalAcceptanceService.VERSION);
             assertThat(p.getValue("u")).isEqualTo(userId);
             assertThat(p.getValue("m")).isEqualTo(marketId);
             assertThat(p.getValue("ip")).isEqualTo("200.1.2.3");
@@ -139,6 +157,19 @@ class LegalAcceptanceTest {
             Map.of("document", "PRIVACY", "version", LegalAcceptanceService.VERSION),
             Map.of("document", "DPA", "version", LegalAcceptanceService.VERSION)));
         assertThat(legal.required(userId, UserRole.MARKET_OWNER)).isFalse();
+    }
+
+    @Test
+    void politicaNovaDoSiteTambemValeMasSoParaAPrivacidade() {
+        String nova = LegalAcceptanceService.SITE_PRIVACY_VERSION;
+        accepted(List.of(
+            Map.of("document", "TERMS", "version", LegalAcceptanceService.VERSION),
+            Map.of("document", "PRIVACY", "version", nova),
+            Map.of("document", "DPA", "version", LegalAcceptanceService.VERSION)));
+        assertThat(legal.required(UUID.randomUUID(), UserRole.MARKET_OWNER)).isFalse();
+
+        accepted(List.of(Map.of("document", "TERMS", "version", nova), Map.of("document", "PRIVACY", "version", nova)));
+        assertThat(legal.missing(UUID.randomUUID(), UserRole.MARKET_MANAGER)).containsExactly("TERMS");
     }
 
     @Test

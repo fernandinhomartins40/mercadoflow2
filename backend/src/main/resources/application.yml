@@ -82,6 +82,11 @@ app:
   whatsapp:
     service-url: ${WHATSAPP_SERVICE_URL:http://mercadoflow-whatsapp:8090}
     service-token: ${WHATSAPP_SERVICE_TOKEN:}
+  # Painel de campanhas da Fuse Agência: cadastro pelo site e primeiro pagamento
+  # (SalesPanelService). Chave vazia = nada é enviado.
+  sales-panel:
+    url: ${SALES_PANEL_URL:https://painel.fuseagencia.com.br/campanhas/api/vendas/evento}
+    key: ${SALES_PANEL_KEY:}
   # Porta do Fuse Control, o painel do dono (FuseAdminFilter). Vazia = desligada.
   fuse-admin:
     key: ${FUSE_ADMIN_KEY:}

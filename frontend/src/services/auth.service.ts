@@ -37,6 +37,8 @@ export interface RegisterRequest {
   intendedPlan?: string;
   /** Caixa "Li e aceito os Termos, a Política de privacidade e o Contrato de operador". Obrigatória. */
   acceptLegal: boolean;
+  /** Só o formulário do site manda (vazio = sem anúncio). App e Bipaê nunca mandam. */
+  adSource?: { fbc?: string; campaign?: string };
 }
 
 export interface RegisterResponse {

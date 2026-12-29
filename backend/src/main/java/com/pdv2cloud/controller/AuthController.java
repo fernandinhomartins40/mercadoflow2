@@ -35,6 +35,9 @@ public class AuthController {
     private com.pdv2cloud.service.EmailConfirmationService emailConfirmation;
 
 
+    @org.springframework.beans.factory.annotation.Autowired
+    private com.pdv2cloud.service.billing.SalesPanelService salesPanel;
+
     private static final String COOKIE_NAME = "pdv2cloud_token";
 
     @Autowired
@@ -57,6 +60,10 @@ public class AuthController {
         TenantContext.runAsSystem(() -> authService.sendWelcome(response.getMarketId(), request.getName()));
         // Fora da requisição: provedor de e-mail lento não segura o cadastro.
         java.util.concurrent.CompletableFuture.runAsync(() -> emailConfirmation.send(response.getUserId()));
+        // Só cadastro do formulário do site, também fora da requisição.
+        if (request.getAdSource() != null) {
+            salesPanel.signup(response.getMarketId());
+        }
         return ResponseEntity.status(HttpStatus.ACCEPTED).body(response);
     }
 

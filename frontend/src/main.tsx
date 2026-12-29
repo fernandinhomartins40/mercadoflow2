@@ -6,9 +6,12 @@ import { DialogHost } from './components/common/Dialogs';
 import { AuthProvider } from './context/AuthContext';
 import { SuperAdminAuthProvider } from './context/SuperAdminAuthContext';
 import { loadNativeSession } from './lib/nativeApp';
+import { saveAdSource } from './lib/adSource';
 // CSS global mínimo (Tailwind, base e diálogos). O do painel vem com PanelStyles.
 import './tailwind.css';
 import './styles/flow-core.css';
+
+saveAdSource(window.location.search);
 
 document.documentElement.lang = 'pt-BR';
 document.documentElement.setAttribute('dir', 'ltr');

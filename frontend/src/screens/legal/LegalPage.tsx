@@ -10,6 +10,13 @@ export const PRIVACY_EMAIL = 'fuseagencia10@gmail.com';
 export const UPDATED_AT = '22/10/2026';
 /** Versão dos textos legais. Mude junto com UPDATED_AT; é a versão registrada no aceite. */
 export const LEGAL_VERSION = '2026-10-22';
+/**
+ * Versão própria da Política de privacidade: a mudança de 29/12/2026 (medição de
+ * anúncios) só vale para contas criadas pelo site a partir dela, e por isso não
+ * pede novo aceite. Igual à SITE_PRIVACY_VERSION do LegalAcceptanceService.
+ */
+export const PRIVACY_VERSION = '2026-12-29';
+export const PRIVACY_UPDATED_AT = '29/12/2026';
 
 export const LegalSection: React.FC<{ id?: string; title: string; children: React.ReactNode; highlight?: boolean }> = ({ id, title, children, highlight }) => (
   <section
@@ -35,7 +42,7 @@ export const Mail: React.FC<{ subject?: string }> = ({ subject }) => (
   </a>
 );
 
-const LegalPage: React.FC<{ title: string; intro: string; children: React.ReactNode }> = ({ title, intro, children }) => {
+const LegalPage: React.FC<{ title: string; intro: string; updatedAt?: string; version?: string; children: React.ReactNode }> = ({ title, intro, updatedAt = UPDATED_AT, version = LEGAL_VERSION, children }) => {
   useEffect(() => {
     document.title = `${title} · MercadoFlow`;
   }, [title]);
@@ -50,7 +57,7 @@ const LegalPage: React.FC<{ title: string; intro: string; children: React.ReactN
       <main style={{ maxWidth: 820, margin: '0 auto', padding: '24px 16px 64px', display: 'flex', flexDirection: 'column', gap: 14 }}>
         <div>
           <h1 style={{ margin: 0, fontSize: 'clamp(26px, 4vw, 38px)', letterSpacing: '-.02em', lineHeight: 1.15, color: '#10231c' }}>{title}</h1>
-          <p style={{ margin: '8px 0 0', color: '#4f6159' }}>{intro} Atualizada em {UPDATED_AT} (versão {LEGAL_VERSION}).</p>
+          <p style={{ margin: '8px 0 0', color: '#4f6159' }}>{intro} Atualizada em {updatedAt} (versão {version}).</p>
         </div>
         {children}
         <p style={{ margin: '8px 0 0', fontSize: 14, color: '#4f6159', textAlign: 'center' }}>

@@ -25,6 +25,14 @@ public class LegalAcceptanceService {
     /** Versão vigente. Mantenha igual à LEGAL_VERSION de frontend/src/screens/legal/LegalPage.tsx. */
     public static final String VERSION = "2026-10-22";
 
+    /**
+     * Versão da Política de privacidade mostrada no cadastro pelo site desde
+     * 29/12/2026 (medição de anúncios). A mudança só vale para essas contas:
+     * quem aceitou a VERSION continua em dia e não vê a tela de aceite. Mantenha
+     * igual à PRIVACY_VERSION de frontend/src/screens/legal/LegalPage.tsx.
+     */
+    public static final String SITE_PRIVACY_VERSION = "2026-12-29";
+
     public static final String TERMS = "TERMS";
     public static final String PRIVACY = "PRIVACY";
     public static final String DPA = "DPA";
@@ -58,7 +66,8 @@ public class LegalAcceptanceService {
         for (Map<String, Object> row : jdbc.queryForList(
             "select document, version from legal_acceptances where user_id = :u",
             new MapSqlParameterSource("u", userId))) {
-            if (VERSION.equals(row.get("version"))) {
+            if (VERSION.equals(row.get("version"))
+                || (PRIVACY.equals(row.get("document")) && SITE_PRIVACY_VERSION.equals(row.get("version")))) {
                 accepted.add((String) row.get("document"));
             }
         }
@@ -80,6 +89,11 @@ public class LegalAcceptanceService {
      * quantas linhas entraram. Quem chama roda em TenantContext.runAsSystem.
      */
     public int record(UUID userId, UUID marketId, UserRole role, String ip, String userAgent) {
+        return record(userId, marketId, role, ip, userAgent, VERSION);
+    }
+
+    /** Igual, dizendo qual versão da Política de privacidade a pessoa viu. */
+    public int record(UUID userId, UUID marketId, UserRole role, String ip, String userAgent, String privacyVersion) {
         int count = 0;
         for (String doc : missing(userId, role)) {
             count += jdbc.update(
@@ -89,7 +103,7 @@ public class LegalAcceptanceService {
                     .addValue("u", userId)
                     .addValue("m", marketId)
                     .addValue("d", doc)
-                    .addValue("v", VERSION)
+                    .addValue("v", PRIVACY.equals(doc) ? privacyVersion : VERSION)
                     .addValue("ip", cut(ip, 64))
                     .addValue("ua", cut(userAgent, 500)));
         }

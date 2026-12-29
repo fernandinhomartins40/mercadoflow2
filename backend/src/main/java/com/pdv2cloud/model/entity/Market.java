@@ -205,6 +205,11 @@ public class Market {
     @Column(length = 4000)
     private String notes;
 
+    /** Origem do cadastro pelo site (JSON); nulo = conta que não veio do site. Ver SalesPanelService. */
+    @com.fasterxml.jackson.annotation.JsonIgnore
+    @Column(name = "signup_ad_source")
+    private String signupAdSource;
+
     @CreatedDate
     private LocalDateTime createdAt;
 

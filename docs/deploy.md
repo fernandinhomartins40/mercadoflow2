@@ -22,6 +22,7 @@
 - `INSTALLER_DIR` (diretorio com `PDV2Cloud-Setup.exe` para download)
 - `APP_PUBLIC_BASE_URL` (URL publica usada em QR code/setup do agente)
 - `JOBS_ENABLED` (padrao `false`; no profile `jobs` ja fica `true`)
+- `SALES_PANEL_KEY` (chave do painel de campanhas da Fuse Agencia; vazia = nada e enviado). So existe no `.env` do servidor, e o `deploy-web.sh` a preserva. Avisa cadastro pelo formulario do site e primeiro pagamento da assinatura (`SalesPanelService`), e o painel repassa a Meta. So conta com `markets.signup_ad_source` preenchido. Para atender quem pedir para sair da medicao: `update markets set signup_ad_source = null where id = '...'`.
 
 ## Certificados
 Coloque `fullchain.pem` e `privkey.pem` em `./certs/`.

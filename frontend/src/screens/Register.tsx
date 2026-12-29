@@ -20,6 +20,7 @@ import {
   onlyDigits,
 } from '../utils/formMasks';
 import { IS_GESTAO_APP } from '../lib/nativeApp';
+import { readAdSource } from '../lib/adSource';
 
 /**
  * Cadastro do supermercadista.
@@ -137,6 +138,8 @@ const Register: React.FC = () => {
         password: form.password,
         intendedPlan: selectedPlan,
         acceptLegal,
+        // Quem vem do app ou do Bipaê não entra na medição de anúncios.
+        ...(!IS_GESTAO_APP && !pending && { adSource: readAdSource() }),
       });
 
       // Entra direto: a conta já está ativa, e pedir para o usuário logar de
